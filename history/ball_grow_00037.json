@@ -1,0 +1,55 @@
+{
+  "format": "ball_grow",
+  "seed": 37,
+  "title": "Bigger every bounce... until there is no room left #shorts",
+  "description": "Every bounce plays a note and makes the ball bigger. It ends when there is no room left.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "IT GROWS EVERY BOUNCE",
+  "duration": 24.58,
+  "finish_t": 22.77,
+  "bounces": 65,
+  "params": {
+    "seed": 37,
+    "attempt": 0,
+    "n_rings": 1,
+    "radii": [
+      440.0
+    ],
+    "gaps": [
+      0.0
+    ],
+    "omegas": [
+      0.0
+    ],
+    "phases": [
+      0.0
+    ],
+    "thickness": 10.0,
+    "gravity": 2200.0,
+    "ball_r": 18.0,
+    "v0": [
+      -498.29479323372385,
+      -41.25892674513474
+    ],
+    "speedup": 1.01,
+    "vmax": 1500.0,
+    "hue0": 0.9484229771099658,
+    "hue_span": 0.0,
+    "fmt": "ball_grow",
+    "growth": 6.439128424662331
+  },
+  "uploaded": {
+    "id": "arvswQcns1I",
+    "url": "https://youtube.com/shorts/arvswQcns1I",
+    "at": "2026-11-28T19:26:30.731304+00:00",
+    "privacy": "private",
+    "publish_at": "2026-11-29T15:00:00Z"
+  }
+}
