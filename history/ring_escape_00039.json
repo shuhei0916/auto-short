@@ -1,0 +1,79 @@
+{
+  "format": "ring_escape",
+  "seed": 39,
+  "title": "Guess how long until it escapes (7 rings) #shorts",
+  "description": "Every bounce plays a note. Every gap it finds destroys a ring.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "7 RINGS. ONE BALL.",
+  "duration": 25.73,
+  "finish_t": 23.91,
+  "bounces": 42,
+  "params": {
+    "seed": 39,
+    "attempt": 19,
+    "n_rings": 7,
+    "radii": [
+      120.0,
+      181.66666666666666,
+      243.33333333333331,
+      305.0,
+      366.66666666666663,
+      428.3333333333333,
+      490.0
+    ],
+    "gaps": [
+      0.8236780382732156,
+      0.7273262903185488,
+      0.6662717181157654,
+      0.6226183390455118,
+      0.5891561713451813,
+      0.5623119311438638,
+      0.5400737092243107
+    ],
+    "omegas": [
+      0.6071075288246401,
+      -0.6537793798697192,
+      0.6770007588989716,
+      -0.5677447008675796,
+      0.5960713786081687,
+      -0.546406609605053,
+      0.7241751668832224
+    ],
+    "phases": [
+      4.604011086786376,
+      5.591704522790612,
+      1.8368976419349694,
+      2.7016147755281947,
+      4.9674093216716075,
+      3.4845699669678303,
+      1.4908718250564232
+    ],
+    "thickness": 9.0,
+    "gravity": 1800.0,
+    "ball_r": 16.0,
+    "v0": [
+      323.10530444718665,
+      381.57956213362735
+    ],
+    "speedup": 1.012,
+    "vmax": 1500.0,
+    "hue0": 0.6747946208922044,
+    "hue_span": 0.25,
+    "fmt": "ring_escape",
+    "growth": 0.0
+  },
+  "uploaded": {
+    "id": "JRRGH9O4zwY",
+    "url": "https://youtube.com/shorts/JRRGH9O4zwY",
+    "at": "2026-11-29T19:47:54.802572+00:00",
+    "privacy": "private",
+    "publish_at": "2026-11-30T15:00:00Z"
+  }
+}
