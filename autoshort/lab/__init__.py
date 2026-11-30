@@ -17,6 +17,8 @@ LAB_FORMATS = (
     "spirograph",
     "race_to_100",
     "sword",
+    "fortune_war",
+    "fortune_mbti",
 )
 # Formats that end with "<TEAM> WINS!" (comment bait: viewers guess the winner).
 WINNER_FORMATS = ("elimination", "color_war", "battle_royale", "race_to_100")

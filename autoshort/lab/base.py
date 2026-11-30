@@ -7,6 +7,7 @@ Nothing here is wired into the daily schedule; `FORMATS` in sim.py is untouched.
 from __future__ import annotations
 
 import colorsys
+import functools
 import math
 import subprocess
 from dataclasses import dataclass, field
@@ -16,7 +17,23 @@ from typing import Callable
 import imageio_ffmpeg
 from PIL import Image, ImageDraw
 
-from ..render import _font
+from ..render import _font as _latin_font
+
+JP_FONT = Path(__file__).resolve().parents[2] / "assets/fonts/MPLUSRounded1c-ExtraBold.ttf"
+
+
+@functools.lru_cache(maxsize=None)
+def _jp_font(size: int):
+    from PIL import ImageFont
+
+    return ImageFont.truetype(str(JP_FONT), size)
+
+
+def _font(size: int, s: str = ""):
+    """Anton for Latin text (house style); a rounded Japanese font when the text needs it."""
+    if any(ord(ch) > 0x2FFF for ch in s):
+        return _jp_font(size)
+    return _latin_font(size)
 
 W, H = 1080, 1920
 FPS = 60
@@ -116,11 +133,11 @@ class Text:
         self.d = ImageDraw.Draw(img)
 
     def __call__(self, x, y, s, size=54, fill=WHITE, anchor="mm", stroke=5, max_w=1000):
-        f = _font(size)
+        f = _font(size, s)
         if max_w:
             while size > 30 and f.getlength(s) > max_w:
                 size -= 4
-                f = _font(size)
+                f = _font(size, s)
         self.d.text((x, y), s, font=f, fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=(0, 0, 0))
 
     def hook(self, s):
