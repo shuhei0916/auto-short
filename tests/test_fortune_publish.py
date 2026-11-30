@@ -1,0 +1,94 @@
+import json
+from datetime import date, datetime, timezone
+
+import pytest
+
+from autoshort import fortune
+
+
+def utc(*a):
+    return datetime(*a, tzinfo=timezone.utc)
+
+
+def test_publish_slot_is_the_next_7am_jst_with_a_margin():
+    # 22:30 JST on 11-30 -> 07:00 JST on 12-01 (= 22:00 UTC on 11-30)
+    assert fortune.publish_slot(utc(2026, 11, 30, 13, 30)) == utc(2026, 11, 30, 22, 0)
+    # A late run at 06:30 JST is too close to 07:00, so it goes to the next morning.
+    assert fortune.publish_slot(utc(2026, 11, 30, 21, 30)) == utc(2026, 12, 1, 22, 0)
+    # 03:00 JST still makes the same morning.
+    assert fortune.publish_slot(utc(2026, 11, 30, 18, 0)) == utc(2026, 11, 30, 22, 0)
+
+
+def test_jst_date_of_a_slot_and_its_label():
+    slot = utc(2026, 11, 30, 22, 0)
+    assert fortune.jst_date(slot) == date(2026, 12, 1)
+    assert fortune.day_label(date(2026, 12, 1)) == "12月1日(火)"
+    assert fortune.day_label(date(2026, 12, 6)) == "12月6日(日)"
+
+
+def test_seed_is_the_date_so_every_day_is_different_and_reproducible():
+    assert fortune.seed_for(date(2026, 12, 1)) == 20261201
+    assert fortune.seed_for(date(2026, 12, 2)) != fortune.seed_for(date(2026, 12, 1))
+
+
+def test_check_channel_refuses_the_wrong_channel():
+    fortune.check_channel({"snippet": {"customUrl": "@運勢バトル占い", "title": "運勢バトル占い"}})
+    with pytest.raises(SystemExit, match="bouncetheory"):
+        fortune.check_channel({"snippet": {"customUrl": "@bouncetheory-x7k", "title": "Bounce Theory"}})
+
+
+@pytest.fixture(scope="module")
+def made(tmp_path_factory):
+    out = tmp_path_factory.mktemp("out")
+    hist = tmp_path_factory.mktemp("hist")
+    d = date(2026, 12, 1)
+    sim = fortune.find_sim(d)
+    meta = fortune.metadata(sim, d)
+    return sim, meta, d, out, hist
+
+
+def test_sim_is_deterministic_per_date_and_shows_the_date(made):
+    sim, _, d, _, _ = made
+    again = fortune.find_sim(d)
+    assert (sim.attempt, sim.events, sim.info["ranking"]) == (again.attempt, again.events, again.info["ranking"])
+    assert "12月1日(火)" in sim.hook
+
+
+def test_metadata_is_japanese_with_date_and_full_ranking(made):
+    sim, meta, _, _, _ = made
+    assert "12月1日" in meta["title"] and "#shorts" in meta["title"]
+    assert len(meta["title"]) <= 100
+    names = sim.info["teams"]
+    first = names[sim.info["ranking"][0]]
+    last = names[sim.info["ranking"][-1]]
+    assert f"1位 {first}" in meta["description"] and f"12位 {last}" in meta["description"]
+    assert all(f in meta["description"] for f in sim.info["fortunes"])
+    assert "占い" in meta["tags"] and meta["date"] == "2026-12-01"
+    assert meta["uploaded"] is None
+
+
+def test_daily_skips_a_date_that_is_already_uploaded(tmp_path, monkeypatch):
+    hist = tmp_path / "hist"
+    hist.mkdir()
+    (hist / "2026-12-01.json").write_text(json.dumps({"uploaded": {"id": "x"}}), encoding="utf-8")
+
+    def boom(*a, **k):
+        raise AssertionError("should not render")
+
+    monkeypatch.setattr(fortune, "make", boom)
+    assert fortune.daily(utc(2026, 11, 30, 13, 30), tmp_path / "out", hist, upload=boom) is None
+
+
+def test_daily_renders_and_uploads_with_the_slot(tmp_path, monkeypatch):
+    hist = tmp_path / "hist"
+    calls = []
+
+    def fake_make(d, out, history):
+        history.mkdir(parents=True, exist_ok=True)
+        (history / f"{d.isoformat()}.json").write_text(json.dumps({"uploaded": None}), encoding="utf-8")
+        return out / "v.mp4"
+
+    monkeypatch.setattr(fortune, "make", fake_make)
+    fortune.daily(utc(2026, 11, 30, 13, 30), tmp_path / "out", hist,
+                  upload=lambda video, meta_path, publish_at: calls.append((video.name, meta_path.name, publish_at)))
+    assert calls == [("v.mp4", "2026-12-01.json", "2026-11-30T22:00:00Z")]

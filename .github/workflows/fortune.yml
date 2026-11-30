@@ -1,0 +1,50 @@
+name: fortune
+
+# Daily fortune short for the 運勢バトル占い channel. Separate from daily.yml
+# (Bounce Theory): its own token secret, its own history folder.
+# 13:30 UTC = 22:30 JST. The video is scheduled for 07:00 JST the next morning.
+on:
+  schedule:
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: fortune
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      FORTUNE_YT_TOKEN_JSON: ${{ secrets.FORTUNE_YT_TOKEN_JSON }}
+    steps:
+      - name: Stop if the channel is not connected yet
+        if: env.FORTUNE_YT_TOKEN_JSON == ''
+        run: echo "::notice::FORTUNE_YT_TOKEN_JSON is not set; nothing to do."
+      - uses: actions/checkout@v4
+        if: env.FORTUNE_YT_TOKEN_JSON != ''
+      - uses: actions/setup-python@v5
+        if: env.FORTUNE_YT_TOKEN_JSON != ''
+        with:
+          python-version: "3.12"
+          cache: pip
+      - if: env.FORTUNE_YT_TOKEN_JSON != ''
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - if: env.FORTUNE_YT_TOKEN_JSON != ''
+        run: python -m pytest -q
+      - name: Render and schedule
+        if: env.FORTUNE_YT_TOKEN_JSON != ''
+        run: python -m autoshort fortune daily
+      - name: Commit history
+        if: always() && env.FORTUNE_YT_TOKEN_JSON != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fortune_history
+          git diff --cached --quiet || git commit -m "fortune: daily upload [skip ci]"
+          git pull --rebase
+          git push

@@ -115,6 +115,17 @@ def main() -> None:
     d.add_argument("--out", type=Path, default=Path("out"))
     d.add_argument("--no-upload", action="store_true")
 
+    lb = sub.add_parser("lab", help="render trial videos of the experimental formats (not scheduled)")
+    lb.add_argument("--format", action="append", help="lab format name (repeatable); default: all")
+    lb.add_argument("--seed", type=int, default=90001)
+    lb.add_argument("--out", type=Path, default=Path("preview"))
+
+    ft = sub.add_parser("fortune", help="daily fortune short for the 運勢バトル占い channel")
+    ft.add_argument("action", choices=["daily", "make", "auth"])
+    ft.add_argument("--date", help="YYYY-MM-DD for make (default: next publish date)")
+    ft.add_argument("--out", type=Path, default=Path("out"))
+    ft.add_argument("--no-upload", action="store_true")
+
     sub.add_parser("analytics", help="write analytics/latest.json from YouTube stats")
     sub.add_parser("auth", help="redo the YouTube sign-in and refresh secrets/token.json")
 
@@ -143,6 +154,23 @@ def main() -> None:
                 from .upload import upload
 
                 upload(video, publish_at=to_rfc3339(slot))
+    elif a.cmd == "lab":
+        from .lab.make import LAB_FORMATS, make_lab
+
+        for fmt in a.format or LAB_FORMATS:
+            make_lab(fmt, a.seed, a.out)
+    elif a.cmd == "fortune":
+        from datetime import date, datetime, timezone
+
+        from . import fortune
+
+        if a.action == "auth":
+            fortune.auth()
+        elif a.action == "make":
+            d = date.fromisoformat(a.date) if a.date else fortune.jst_date(fortune.publish_slot(datetime.now(timezone.utc)))
+            fortune.make(d, a.out, a.out / "fortune_history")
+        else:
+            fortune.daily(datetime.now(timezone.utc), a.out, upload=None if a.no_upload else fortune.upload)
     elif a.cmd == "auth":
         from .upload import reauthenticate
 
