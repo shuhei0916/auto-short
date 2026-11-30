@@ -115,6 +115,11 @@ def main() -> None:
     d.add_argument("--out", type=Path, default=Path("out"))
     d.add_argument("--no-upload", action="store_true")
 
+    lb = sub.add_parser("lab", help="render trial videos of the experimental formats (not scheduled)")
+    lb.add_argument("--format", action="append", help="lab format name (repeatable); default: all")
+    lb.add_argument("--seed", type=int, default=90001)
+    lb.add_argument("--out", type=Path, default=Path("preview"))
+
     sub.add_parser("analytics", help="write analytics/latest.json from YouTube stats")
     sub.add_parser("auth", help="redo the YouTube sign-in and refresh secrets/token.json")
 
@@ -143,6 +148,11 @@ def main() -> None:
                 from .upload import upload
 
                 upload(video, publish_at=to_rfc3339(slot))
+    elif a.cmd == "lab":
+        from .lab.make import LAB_FORMATS, make_lab
+
+        for fmt in a.format or LAB_FORMATS:
+            make_lab(fmt, a.seed, a.out)
     elif a.cmd == "auth":
         from .upload import reauthenticate
 
