@@ -113,7 +113,7 @@ def _make_lab(seed: int, out_dir: Path, fmt: str, history: Path, t0: float) -> P
         "hook": sim.hook,
         "duration": round(sim.duration, 2),
         "finish_t": round(sim.finish_t, 2),
-        "bounces": sum(e["kind"] in ("hit", "tick") for e in sim.events),
+        "bounces": sum(e["kind"] in ("hit", "tick", "twang") for e in sim.events),
         "params": {"attempt": sim.attempt, **{k: v for k, v in sim.info.items() if isinstance(v, (int, float, str))}},
         "uploaded": None,
     }

@@ -20,7 +20,7 @@ def sim_for(fmt):
 
 def test_fifteen_lab_formats_and_only_the_adopted_ones_in_the_daily_rotation():
     assert len(LAB_FORMATS) == len(set(LAB_FORMATS)) == 15
-    assert set(LAB_FORMATS) & set(FORMATS) == {"many_rings", "shrinking_circle"}
+    assert set(LAB_FORMATS) & set(FORMATS) == {"many_rings", "shrinking_circle", "sword"}
     assert set(WINNER_FORMATS) <= set(LAB_FORMATS)
 
 
