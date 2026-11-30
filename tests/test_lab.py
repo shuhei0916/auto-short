@@ -18,9 +18,9 @@ def sim_for(fmt):
     return _cache[fmt]
 
 
-def test_fifteen_lab_formats_and_none_in_the_daily_rotation():
+def test_fifteen_lab_formats_and_only_the_adopted_ones_in_the_daily_rotation():
     assert len(LAB_FORMATS) == len(set(LAB_FORMATS)) == 15
-    assert not set(LAB_FORMATS) & set(FORMATS)
+    assert set(LAB_FORMATS) & set(FORMATS) == {"many_rings", "shrinking_circle"}
     assert set(WINNER_FORMATS) <= set(LAB_FORMATS)
 
 
