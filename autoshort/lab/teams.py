@@ -14,6 +14,7 @@ from dataclasses import dataclass
 class Member:
     name: str
     color: tuple[int, int, int]
+    icon: str = ""  # drawn in the team's ball on the ranking (zodiac symbol, or short label)
 
 
 @dataclass(frozen=True)
@@ -24,38 +25,38 @@ class TeamSet:
 
 
 ZODIAC = TeamSet("zodiac", "12星座", (
-    Member("おひつじ座", (255, 72, 72)),
-    Member("おうし座", (120, 200, 80)),
-    Member("ふたご座", (255, 220, 60)),
-    Member("かに座", (190, 200, 230)),
-    Member("しし座", (255, 150, 30)),
-    Member("おとめ座", (255, 150, 200)),
-    Member("てんびん座", (110, 230, 210)),
-    Member("さそり座", (150, 40, 170)),
-    Member("いて座", (90, 120, 255)),
-    Member("やぎ座", (150, 110, 70)),
-    Member("みずがめ座", (40, 200, 255)),
-    Member("うお座", (200, 140, 255)),
+    Member("おひつじ座", (255, 72, 72), "♈"),
+    Member("おうし座", (120, 200, 80), "♉"),
+    Member("ふたご座", (255, 220, 60), "♊"),
+    Member("かに座", (190, 200, 230), "♋"),
+    Member("しし座", (255, 150, 30), "♌"),
+    Member("おとめ座", (255, 150, 200), "♍"),
+    Member("てんびん座", (110, 230, 210), "♎"),
+    Member("さそり座", (150, 40, 170), "♏"),
+    Member("いて座", (90, 120, 255), "♐"),
+    Member("やぎ座", (150, 110, 70), "♑"),
+    Member("みずがめ座", (40, 200, 255), "♒"),
+    Member("うお座", (200, 140, 255), "♓"),
 ))
 
 MBTI = TeamSet("mbti", "MBTI16タイプ", (
     # Analysts (purple), diplomats (green), sentinels (blue), explorers (yellow), with shades.
-    Member("INTJ", (150, 90, 220)),
-    Member("INTP", (190, 140, 255)),
-    Member("ENTJ", (120, 60, 180)),
-    Member("ENTP", (225, 120, 240)),
-    Member("INFJ", (60, 170, 90)),
-    Member("INFP", (130, 220, 110)),
-    Member("ENFJ", (40, 210, 170)),
-    Member("ENFP", (190, 240, 90)),
-    Member("ISTJ", (50, 110, 220)),
-    Member("ISFJ", (100, 180, 255)),
-    Member("ESTJ", (30, 70, 160)),
-    Member("ESFJ", (60, 220, 240)),
-    Member("ISTP", (240, 190, 40)),
-    Member("ISFP", (255, 140, 60)),
-    Member("ESTP", (255, 80, 70)),
-    Member("ESFP", (255, 120, 180)),
+    Member("INTJ", (150, 90, 220), "NT"),
+    Member("INTP", (190, 140, 255), "NT"),
+    Member("ENTJ", (120, 60, 180), "NT"),
+    Member("ENTP", (225, 120, 240), "NT"),
+    Member("INFJ", (60, 170, 90), "NF"),
+    Member("INFP", (130, 220, 110), "NF"),
+    Member("ENFJ", (40, 210, 170), "NF"),
+    Member("ENFP", (190, 240, 90), "NF"),
+    Member("ISTJ", (50, 110, 220), "ST"),
+    Member("ISFJ", (100, 180, 255), "SF"),
+    Member("ESTJ", (30, 70, 160), "ST"),
+    Member("ESFJ", (60, 220, 240), "SF"),
+    Member("ISTP", (240, 190, 40), "ST"),
+    Member("ISFP", (255, 140, 60), "SF"),
+    Member("ESTP", (255, 80, 70), "ST"),
+    Member("ESFP", (255, 120, 180), "SF"),
 ))
 
 TEAM_SETS = {"zodiac": ZODIAC, "mbti": MBTI}

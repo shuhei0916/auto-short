@@ -20,18 +20,18 @@ from . import length_ok
 from .base import FPS, SS, TAU, WHITE, LabSim, lerp
 from .teams import TEAM_SETS, fortunes_for
 
-NC, NR = 25, 37  # board cells (tall board, live ranking beside it)
-CELL = 24.0
-BW, BH = NC * CELL, NR * CELL  # 600 x 888
+NC, NR = 25, 33  # board cells (tall board, live ranking beside it)
+CELL = 29.0
+BW, BH = NC * CELL, NR * CELL  # 725 x 957
 X0, Y0 = 22.0, 420.0
-RANK_X0, RANK_X1 = X0 + BW + 16, 1044.0
+RANK_X0, RANK_X1 = X0 + BW + 14, 1058.0
 SUB = 5
-BR = 9.0
+BR = 11.0
 BATTLE = 24.0
 RESULT = 9.5
 REVEAL0, REVEAL_STEP = 1.6, 0.32
 MAX_BALLS = 5  # per team
-STAR_R = 16.0
+STAR_R = 19.0
 FIRST_STAR, STAR_EVERY, MAX_STARS = 1.5, 0.9, 4
 BG_BOARD = (16, 14, 30)
 GOLD = (255, 215, 90)
@@ -75,6 +75,7 @@ def simulate(seed: int, attempt: int = 0, team_set: str = "zodiac"):
     ts = TEAM_SETS[team_set]
     n = len(ts.members)
     names = [m.name for m in ts.members]
+    icons = [m.icon for m in ts.members]
     cols = [m.color for m in ts.members]
     rng = random.Random(seed * 7919 + attempt + 4545)
     gc, gr = _blocks(n)
@@ -127,7 +128,7 @@ def simulate(seed: int, attempt: int = 0, team_set: str = "zodiac"):
         if t >= next_star and len(stars) < MAX_STARS and t < BATTLE - 2.0:
             stars.append([rng.uniform(STAR_R * 2, BW - STAR_R * 2), rng.uniform(STAR_R * 2, BH - STAR_R * 2), t])
             next_star = t + STAR_EVERY
-        speed = 520 + 14 * t
+        speed = 630 + 17 * t
         for b in list(balls):
             k = b[0]
             b[1] += b[3] * speed * dt
@@ -238,7 +239,7 @@ def simulate(seed: int, attempt: int = 0, team_set: str = "zodiac"):
             for k in range(n):
                 y = Y0 + slots_f[i][k] * rows
                 c.rect(RANK_X0, y + 3, RANK_X1, y + rows - 3, fill=lerp(BG_BOARD, cols[k], 0.32), radius=8)
-                c.circle(RANK_X0 + 58, y + rows / 2, rows * 0.36, fill=cols[k])
+                c.circle(RANK_X0 + 64, y + rows / 2, rows * 0.37, fill=cols[k])
         else:
             # result card background
             c.rect(30, 400, 1050, 1640, fill=(24, 20, 44), outline=GOLD, width=3, radius=24)
@@ -253,25 +254,19 @@ def simulate(seed: int, attempt: int = 0, team_set: str = "zodiac"):
                 f = min(1.0, shown / 0.2)
                 fill = lerp((24, 20, 44), lerp((24, 20, 44), cols[k], 0.35 if rank else 0.6), f)
                 c.rect(54, y + 4, 1026, y + rows - 4, fill=fill, radius=12)
-                c.circle(100, y + rows / 2, rows * 0.3, fill=cols[k])
+                c.circle(100, y + rows / 2, rows * 0.33, fill=cols[k])
 
     def overlay(txt, i):
         tt = i / FPS
         txt(540, 372, "陣地が多いほど運気アップ！", size=40, fill=GOLD)
         if tt < finish + REVEAL0 - 0.3:
             rows = _rank_rows(n)
-            cnt = counts_f[i]
-            total = sum(cnt)
-            nb = [0] * n
-            for k, _, _ in frames[i]:
-                nb[k] += 1
             fs = int(rows * 0.42)
             for k in range(n):
                 y = Y0 + slots_f[i][k] * rows + rows / 2
                 txt(RANK_X0 + 24, y, f"{order_f[i].index(k) + 1}", size=fs, anchor="mm", stroke=4)
-                txt(RANK_X0 + 58, y, f"{nb[k]}", size=int(rows * 0.38), anchor="mm", stroke=3)
-                txt(RANK_X0 + 86, y, names[k], size=fs, anchor="lm", stroke=4, max_w=190)
-                txt(RANK_X1 - 8, y, f"{100 * cnt[k] / total:.0f}%", size=fs, anchor="rm", stroke=4)
+                txt(RANK_X0 + 64, y, icons[k], size=int(rows * 0.46), anchor="mm", stroke=3, max_w=rows * 0.62)
+                txt(RANK_X0 + 102, y, names[k], size=fs, anchor="lm", stroke=4, max_w=RANK_X1 - RANK_X0 - 110)
             yb = Y0 + BH + 50
             if tt < finish:
                 txt(540, yb + 30, f"{max(0.0, finish - tt):.1f}", size=100, fill=(220, 220, 235))
@@ -297,6 +292,7 @@ def simulate(seed: int, attempt: int = 0, team_set: str = "zodiac"):
                 k = ranking[rank]
                 y = 500 + rank * rows
                 fill = GOLD if rank == 0 else WHITE
+                txt(100, y + rows / 2, icons[k], size=int(rows * 0.4), anchor="mm", stroke=3, max_w=rows * 0.5)
                 txt(150, y + rows * 0.32, f"{rank + 1}位", size=big, anchor="lm", fill=fill, stroke=4)
                 txt(270, y + rows * 0.32, names[k], size=big, anchor="lm", fill=fill, stroke=4, max_w=300)
                 txt(150, y + rows * 0.72, fortunes[rank], size=small, anchor="lm", stroke=3, max_w=850)

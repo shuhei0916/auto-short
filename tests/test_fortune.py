@@ -32,6 +32,15 @@ def test_team_sets_are_swappable_and_well_formed():
         names = [m.name for m in ts.members]
         assert len(set(names)) == len(names)
         assert len({m.color for m in ts.members}) == len(names)
+    assert "".join(m.icon for m in ZODIAC.members) == "♈♉♊♋♌♍♎♏♐♑♒♓"
+
+
+def test_zodiac_icons_render_with_the_symbol_font():
+    from autoshort.lab.base import SYMBOL_FONT, _font
+
+    f = _font(40, "♌")
+    assert f.path == str(SYMBOL_FONT)
+    assert f.getmask("♌").getbbox() is not None
 
 
 def test_fortunes_are_one_per_rank_unique_and_tiered():

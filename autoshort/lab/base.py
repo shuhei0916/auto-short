@@ -29,8 +29,23 @@ def _jp_font(size: int):
     return ImageFont.truetype(str(JP_FONT), size)
 
 
+SYMBOL_FONT = Path(__file__).resolve().parents[2] / "assets/fonts/NotoSansSymbols-wght.ttf"
+
+
+@functools.lru_cache(maxsize=None)
+def _symbol_font(size: int):
+    from PIL import ImageFont
+
+    f = ImageFont.truetype(str(SYMBOL_FONT), size)
+    f.set_variation_by_name("Black")
+    return f
+
+
 def _font(size: int, s: str = ""):
-    """Anton for Latin text (house style); a rounded Japanese font when the text needs it."""
+    """Anton for Latin text (house style); a rounded Japanese font when the text needs it;
+    a symbol font for strings made only of symbols such as the zodiac signs."""
+    if s and all(0x2600 <= ord(ch) <= 0x26FF for ch in s):
+        return _symbol_font(size)
     if any(ord(ch) > 0x2FFF for ch in s):
         return _jp_font(size)
     return _latin_font(size)
