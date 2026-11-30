@@ -35,7 +35,7 @@ STAR_R = 19.0
 FIRST_STAR, STAR_EVERY, MAX_STARS = 1.5, 0.9, 4
 BG_BOARD = (16, 14, 30)
 GOLD = (255, 215, 90)
-HOOKS = ["今日の運勢 {label}バトル"]
+HOOKS = ["{day}の運勢 {label}バトル"]
 TITLES = ["【{label}占い】今日の運勢ランキング 1位は…？ #shorts",
           "{label}で陣取りバトル！今日の運勢ランキング #shorts"]
 
@@ -71,7 +71,8 @@ def _live_order(counts, prev, margin=2):
     return order
 
 
-def simulate(seed: int, attempt: int = 0, team_set: str = "zodiac"):
+def simulate(seed: int, attempt: int = 0, team_set: str = "zodiac", day: str = "今日"):
+    """`day` is the label on screen, e.g. "12月1日(月)" for the daily channel."""
     ts = TEAM_SETS[team_set]
     n = len(ts.members)
     names = [m.name for m in ts.members]
@@ -184,7 +185,7 @@ def simulate(seed: int, attempt: int = 0, team_set: str = "zodiac"):
     events.sort(key=lambda e: e["t"])
     nf = len(frames)
     dark = [lerp(BG_BOARD, c, 0.58) for c in cols]
-    hook = random.Random(seed).choice(HOOKS).format(label=ts.label)
+    hook = random.Random(seed).choice(HOOKS).format(label=ts.label, day=day)
     title = random.Random(seed + 1).choice(TITLES).format(label=ts.label)
 
     # --- drawing -----------------------------------------------------------------
@@ -278,10 +279,10 @@ def simulate(seed: int, attempt: int = 0, team_set: str = "zodiac"):
                     txt(540, yb + 140, "★をとるとボールが増える！", size=56, fill=GOLD)
             else:
                 k = ranking[0]
-                txt(540, yb + 20, "今日の1位は…", size=56)
+                txt(540, yb + 20, f"{day}の1位は…", size=56)
                 txt(540, yb + 130, f"{names[k]}！", size=110, fill=cols[k])
         else:
-            txt(540, 455, f"今日の運勢ランキング（{ts.label}）", size=50, fill=GOLD)
+            txt(540, 455, f"{day}の運勢ランキング（{ts.label}）", size=50, fill=GOLD)
             rows = (1560 - 500) / n
             big = min(52, int(rows * 0.46))
             small = min(36, int(rows * 0.32))

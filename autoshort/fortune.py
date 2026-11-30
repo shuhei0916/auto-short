@@ -1,0 +1,242 @@
+"""Daily fortune short for the second channel (運勢バトル占い).
+
+Kept apart from the Bounce Theory pipeline on purpose:
+- its own YouTube token (secrets/fortune_token.json locally, FORTUNE_YT_TOKEN_JSON in CI),
+- its own history folder (fortune_history/, one JSON per date),
+- a channel check before every upload, so a mixed-up token can never post here
+  to Bounce Theory or the other way round.
+
+The video for a date is fully determined by that date (seed = YYYYMMDD).
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import time
+import unicodedata
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+from .lab.fortune_war import quality_ok, simulate
+
+CHANNEL_HANDLE = "@運勢バトル占い"
+JST = timezone(timedelta(hours=9))
+PUBLISH_HOUR_JST = 7
+MARGIN = timedelta(hours=1)
+HISTORY = Path("fortune_history")
+SECRETS = Path("secrets")
+TOKEN_FILE = SECRETS / "fortune_token.json"
+TOKEN_ENV = "FORTUNE_YT_TOKEN_JSON"
+WEEKDAYS = "月火水木金土日"
+TAGS = ["占い", "星座占い", "12星座", "今日の運勢", "運勢ランキング", "星座ランキング", "shorts"]
+
+
+# --- dates and metadata ---------------------------------------------------------
+
+def publish_slot(now: datetime) -> datetime:
+    """The next 07:00 JST that is at least MARGIN away, in UTC."""
+    day = now.astimezone(JST).date()
+    while True:
+        slot = datetime(day.year, day.month, day.day, PUBLISH_HOUR_JST, tzinfo=JST)
+        if slot >= now + MARGIN:
+            return slot.astimezone(timezone.utc)
+        day += timedelta(days=1)
+
+
+def jst_date(t: datetime) -> date:
+    return t.astimezone(JST).date()
+
+
+def day_label(d: date) -> str:
+    return f"{d.month}月{d.day}日({WEEKDAYS[d.weekday()]})"
+
+
+def seed_for(d: date) -> int:
+    return int(d.strftime("%Y%m%d"))
+
+
+def find_sim(d: date, max_attempts: int = 60):
+    seed = seed_for(d)
+    for attempt in range(max_attempts):
+        sim = simulate(seed, attempt, day=day_label(d))
+        if quality_ok(sim)[0]:
+            return sim
+    raise RuntimeError(f"{d}: no acceptable run in {max_attempts} attempts")
+
+
+def metadata(sim, d: date) -> dict:
+    names, ranking, fortunes = sim.info["teams"], sim.info["ranking"], sim.info["fortunes"]
+    label = f"{d.month}月{d.day}日"
+    title = f"【12星座占い】{label}の運勢ランキング 1位は…？ #shorts"
+    lines = [f"{r + 1}位 {names[k]}：{fortunes[r]}" for r, k in enumerate(ranking)]
+    description = "\n".join([
+        f"{day_label(d)}の12星座運勢ランキング。",
+        "12星座が陣取りバトル！★を取るとボールが増える。陣地が広いほど運気アップ。",
+        "毎朝7時に更新。あなたの星座は何位だった？コメントで教えてね。",
+        "",
+        "▼今日のランキング",
+        *lines,
+        "",
+        "#占い #星座占い #今日の運勢 #12星座 #shorts",
+    ])
+    return {
+        "format": sim.fmt,
+        "date": d.isoformat(),
+        "seed": sim.seed,
+        "attempt": sim.attempt,
+        "title": title,
+        "description": description,
+        "tags": TAGS,
+        "hook": sim.hook,
+        "duration": round(sim.duration, 2),
+        "ranking": [names[k] for k in ranking],
+        "uploaded": None,
+    }
+
+
+def history_path(d: date, history: Path = HISTORY) -> Path:
+    return history / f"{d.isoformat()}.json"
+
+
+# --- render ---------------------------------------------------------------------
+
+def make(d: date, out_dir: Path, history: Path = HISTORY) -> Path:
+    from .lab.audio import build_lab_audio
+    from .lab.base import render_lab
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    history.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    sim = find_sim(d)
+    base = out_dir / f"fortune_{d.isoformat()}"
+    wav, mp4 = base.with_suffix(".wav"), base.with_suffix(".mp4")
+    build_lab_audio(sim, wav)
+    render_lab(sim, wav, mp4)
+    wav.unlink()
+    history_path(d, history).write_text(json.dumps(metadata(sim, d), ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{mp4}  {sim.duration:.1f}s  (rendered in {time.time() - t0:.0f}s)")
+    return mp4
+
+
+def daily(now: datetime, out_dir: Path, history: Path = HISTORY, upload=None) -> Path | None:
+    """Render tomorrow morning's video and schedule it. Does nothing if that date is already uploaded."""
+    slot = publish_slot(now)
+    d = jst_date(slot)
+    meta_path = history_path(d, history)
+    if meta_path.exists() and json.loads(meta_path.read_text(encoding="utf-8")).get("uploaded"):
+        print(f"{d}: already uploaded")
+        return None
+    video = make(d, out_dir, history)
+    if upload is not None:
+        upload(video, meta_path, publish_at=slot.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    return video
+
+
+# --- YouTube (separate token, channel check) -------------------------------------
+
+def _norm(s: str) -> str:
+    return unicodedata.normalize("NFKC", s or "").strip().lower()
+
+
+def check_channel(channel: dict) -> None:
+    got = channel["snippet"].get("customUrl", "")
+    if _norm(got) != _norm(CHANNEL_HANDLE):
+        raise SystemExit(f"Token belongs to {got} ({channel['snippet'].get('title')}), "
+                         f"not {CHANNEL_HANDLE}. Refusing to upload.")
+
+
+def _credentials(interactive: bool = False):
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from google_auth_oauthlib.flow import InstalledAppFlow
+
+    from .upload import SCOPES
+
+    env = os.environ.get(TOKEN_ENV)
+    if env:
+        creds = Credentials.from_authorized_user_info(json.loads(env), SCOPES)
+        if not creds.valid:
+            creds.refresh(Request())
+        return creds
+    if interactive:
+        client = SECRETS / "client_secret.json"
+        if not client.exists():
+            raise SystemExit(f"Missing {client} (the same OAuth client file Bounce Theory uses).")
+        # prompt=consent + select_account so Google shows the account/channel picker.
+        flow = InstalledAppFlow.from_client_secrets_file(str(client), SCOPES)
+        creds = flow.run_local_server(port=0, prompt="consent select_account")
+        TOKEN_FILE.write_text(creds.to_json(), encoding="utf-8")
+        return creds
+    if not TOKEN_FILE.exists():
+        raise SystemExit(f"No {TOKEN_FILE}. Run: python -m autoshort fortune auth")
+    creds = Credentials.from_authorized_user_file(str(TOKEN_FILE), SCOPES)
+    if not creds.valid:
+        creds.refresh(Request())
+        TOKEN_FILE.write_text(creds.to_json(), encoding="utf-8")
+    return creds
+
+
+def _service(interactive: bool = False):
+    from googleapiclient.discovery import build
+
+    return build("youtube", "v3", credentials=_credentials(interactive))
+
+
+def _my_channel(yt) -> dict:
+    items = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
+    if not items:
+        raise SystemExit("This Google sign-in has no YouTube channel.")
+    return items[0]
+
+
+def auth() -> None:
+    """Sign in for the fortune channel and save secrets/fortune_token.json (Bounce Theory's token is untouched)."""
+    if os.environ.get(TOKEN_ENV):
+        raise SystemExit(f"Unset {TOKEN_ENV} first.")
+    SECRETS.mkdir(exist_ok=True)
+    TOKEN_FILE.unlink(missing_ok=True)
+    channel = _my_channel(_service(interactive=True))
+    print(f"Signed in. Channel: {channel['snippet'].get('customUrl')} ({channel['snippet'].get('title')})")
+    try:
+        check_channel(channel)
+    except SystemExit as e:
+        TOKEN_FILE.unlink(missing_ok=True)
+        raise SystemExit(f"{e}\nRun auth again and pick the 運勢バトル占い channel in the Google screen.")
+    print(f"Token saved to {TOKEN_FILE.resolve()}")
+    print(f"Copy its contents into the GitHub secret {TOKEN_ENV}.")
+
+
+def upload(video: Path, meta_path: Path, publish_at: str | None = None) -> str:
+    from googleapiclient.http import MediaFileUpload
+
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    if meta.get("uploaded"):
+        raise SystemExit(f"Already uploaded: {meta['uploaded']['url']}")
+    yt = _service()
+    check_channel(_my_channel(yt))
+    status = {"privacyStatus": "private" if publish_at else "public", "selfDeclaredMadeForKids": False}
+    if publish_at:
+        status["publishAt"] = publish_at
+    body = {
+        "snippet": {
+            "title": meta["title"][:100],
+            "description": meta["description"],
+            "tags": meta["tags"],
+            "categoryId": "24",  # Entertainment
+            "defaultLanguage": "ja",
+            "defaultAudioLanguage": "ja",
+        },
+        "status": status,
+    }
+    req = yt.videos().insert(part="snippet,status", body=body,
+                             media_body=MediaFileUpload(str(video), mimetype="video/mp4", resumable=True))
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    url = f"https://youtube.com/shorts/{resp['id']}"
+    meta["uploaded"] = {"id": resp["id"], "url": url, "at": dt.datetime.now(dt.timezone.utc).isoformat(),
+                        "publish_at": publish_at}
+    meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(url)
+    return url
