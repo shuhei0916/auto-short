@@ -1,0 +1,75 @@
+{
+  "format": "ring_escape",
+  "seed": 42,
+  "title": "Can the ball escape 6 spinning rings? #shorts",
+  "description": "Every bounce plays a note. Every gap it finds destroys a ring.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "CAN IT ESCAPE 6 RINGS?",
+  "duration": 20.38,
+  "finish_t": 18.57,
+  "bounces": 30,
+  "params": {
+    "seed": 42,
+    "attempt": 8,
+    "n_rings": 6,
+    "radii": [
+      120.0,
+      194.0,
+      268.0,
+      342.0,
+      416.0,
+      490.0
+    ],
+    "gaps": [
+      0.7417686863785365,
+      0.6422178178295157,
+      0.5828843987562179,
+      0.5417701060371936,
+      0.5108517322232299,
+      0.48636693856588864
+    ],
+    "omegas": [
+      0.7075097321508325,
+      -0.6938405655604294,
+      0.9293329789999286,
+      -0.8572647708420204,
+      0.873916733269811,
+      -0.6677469079388928
+    ],
+    "phases": [
+      3.653710814043253,
+      5.003243033242145,
+      1.4858260826055958,
+      1.8703942762950931,
+      3.2506877705811603,
+      1.701596451143845
+    ],
+    "thickness": 9.0,
+    "gravity": 1400.0,
+    "ball_r": 16.0,
+    "v0": [
+      -96.65245683876753,
+      490.569365724186
+    ],
+    "speedup": 1.012,
+    "vmax": 1500.0,
+    "hue0": 0.21863797480360336,
+    "hue_span": 0.25,
+    "fmt": "ring_escape",
+    "growth": 0.0
+  },
+  "uploaded": {
+    "id": "GZxgeqtUW8c",
+    "url": "https://youtube.com/shorts/GZxgeqtUW8c",
+    "at": "2026-12-01T00:49:24.713699+00:00",
+    "privacy": "private",
+    "publish_at": "2026-12-01T23:00:00Z"
+  }
+}
