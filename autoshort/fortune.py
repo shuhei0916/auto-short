@@ -119,14 +119,41 @@ def make(d: date, out_dir: Path, history: Path = HISTORY) -> Path:
     return mp4
 
 
+CATCH_UP_UNTIL_JST = 18  # a missed 07:00 video is still worth publishing until this hour
+
+
+def _uploaded(meta_path: Path) -> bool:
+    return meta_path.exists() and bool(json.loads(meta_path.read_text(encoding="utf-8")).get("uploaded"))
+
+
+def missed_today(now: datetime, history: Path = HISTORY) -> date | None:
+    """Today's JST date if its 07:00 video was never uploaded and it is still worth publishing now."""
+    local = now.astimezone(JST)
+    if not PUBLISH_HOUR_JST <= local.hour < CATCH_UP_UNTIL_JST:
+        return None
+    d = local.date()
+    return None if _uploaded(history_path(d, history)) else d
+
+
 def daily(now: datetime, out_dir: Path, history: Path = HISTORY, upload=None) -> Path | None:
-    """Render tomorrow morning's video and schedule it. Does nothing if that date is already uploaded."""
+    """Render tomorrow morning's video and schedule it. Does nothing if that date is already uploaded.
+
+    GitHub's cron can fire hours late or not at all. If this morning's video is missing,
+    it is rendered and published right away first.
+    """
+    video = None
+    today = missed_today(now, history)
+    if today is not None:
+        print(f"{today}: missed this morning, publishing now")
+        video = make(today, out_dir, history)
+        if upload is not None:
+            upload(video, history_path(today, history), publish_at=None)
     slot = publish_slot(now)
     d = jst_date(slot)
     meta_path = history_path(d, history)
-    if meta_path.exists() and json.loads(meta_path.read_text(encoding="utf-8")).get("uploaded"):
+    if _uploaded(meta_path):
         print(f"{d}: already uploaded")
-        return None
+        return video
     video = make(d, out_dir, history)
     if upload is not None:
         upload(video, meta_path, publish_at=slot.strftime("%Y-%m-%dT%H:%M:%SZ"))
