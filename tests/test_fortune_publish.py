@@ -92,3 +92,39 @@ def test_daily_renders_and_uploads_with_the_slot(tmp_path, monkeypatch):
     fortune.daily(utc(2026, 11, 30, 13, 30), tmp_path / "out", hist,
                   upload=lambda video, meta_path, publish_at: calls.append((video.name, meta_path.name, publish_at)))
     assert calls == [("v.mp4", "2026-12-01.json", "2026-11-30T22:00:00Z")]
+
+
+def _fake_make(d, out, history):
+    history.mkdir(parents=True, exist_ok=True)
+    (history / f"{d.isoformat()}.json").write_text(json.dumps({"uploaded": None}), encoding="utf-8")
+    return out / f"{d.isoformat()}.mp4"
+
+
+def test_daily_catches_up_a_missed_morning_by_publishing_today_now(tmp_path, monkeypatch):
+    # The 22:30 JST cron never fired; the next run comes at 13:00 JST on 12/2.
+    hist = tmp_path / "hist"
+    calls = []
+    monkeypatch.setattr(fortune, "make", _fake_make)
+    fortune.daily(utc(2026, 12, 2, 4, 0), tmp_path / "out", hist,
+                  upload=lambda video, meta_path, publish_at: calls.append((meta_path.name, publish_at)))
+    assert calls == [("2026-12-02.json", None), ("2026-12-03.json", "2026-12-02T22:00:00Z")]
+
+
+def test_daily_does_not_catch_up_today_in_the_evening(tmp_path, monkeypatch):
+    hist = tmp_path / "hist"
+    calls = []
+    monkeypatch.setattr(fortune, "make", _fake_make)
+    fortune.daily(utc(2026, 12, 2, 13, 30), tmp_path / "out", hist,
+                  upload=lambda video, meta_path, publish_at: calls.append((meta_path.name, publish_at)))
+    assert calls == [("2026-12-03.json", "2026-12-02T22:00:00Z")]
+
+
+def test_daily_does_not_redo_today_when_it_is_already_uploaded(tmp_path, monkeypatch):
+    hist = tmp_path / "hist"
+    hist.mkdir()
+    (hist / "2026-12-02.json").write_text(json.dumps({"uploaded": {"id": "x"}}), encoding="utf-8")
+    calls = []
+    monkeypatch.setattr(fortune, "make", _fake_make)
+    fortune.daily(utc(2026, 12, 2, 4, 0), tmp_path / "out", hist,
+                  upload=lambda video, meta_path, publish_at: calls.append((meta_path.name, publish_at)))
+    assert calls == [("2026-12-03.json", "2026-12-02T22:00:00Z")]
