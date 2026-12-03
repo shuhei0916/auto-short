@@ -1,0 +1,83 @@
+{
+  "format": "ring_escape",
+  "seed": 45,
+  "title": "The last ring is the hardest... (8 rings) #shorts",
+  "description": "Every bounce plays a note. Every gap it finds destroys a ring.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "HOW FAST CAN IT BREAK OUT?",
+  "duration": 35.6,
+  "finish_t": 33.77,
+  "bounces": 73,
+  "params": {
+    "seed": 45,
+    "attempt": 4,
+    "n_rings": 8,
+    "radii": [
+      120.0,
+      172.85714285714286,
+      225.71428571428572,
+      278.57142857142856,
+      331.42857142857144,
+      384.2857142857143,
+      437.14285714285717,
+      490.0
+    ],
+    "gaps": [
+      0.8788400161766443,
+      0.7876948356664264,
+      0.727103915141477,
+      0.6826266288179171,
+      0.6479585334064992,
+      0.6198233389549698,
+      0.5963169872983799,
+      0.5762426157996399
+    ],
+    "omegas": [
+      -0.7677810195858895,
+      0.6711423792247885,
+      -0.6489063256357562,
+      0.7478717126442495,
+      -0.6876017021045738,
+      0.7577343465592642,
+      -0.9146026436994451,
+      0.6578734626688266
+    ],
+    "phases": [
+      5.381295364005813,
+      2.453646626456058,
+      3.06068661033699,
+      3.479764763773782,
+      6.006185442314396,
+      3.0804605770430045,
+      5.512398155959888,
+      4.03518402976685
+    ],
+    "thickness": 9.0,
+    "gravity": 2200.0,
+    "ball_r": 16.0,
+    "v0": [
+      499.8118360149253,
+      -13.715997207255695
+    ],
+    "speedup": 1.012,
+    "vmax": 1500.0,
+    "hue0": 0.06663298707463705,
+    "hue_span": 0.6,
+    "fmt": "ring_escape",
+    "growth": 0.0
+  },
+  "uploaded": {
+    "id": "XlgcW3Lr3sw",
+    "url": "https://youtube.com/shorts/XlgcW3Lr3sw",
+    "at": "2026-12-03T14:19:01.451821+00:00",
+    "privacy": "private",
+    "publish_at": "2026-12-03T23:00:00Z"
+  }
+}
