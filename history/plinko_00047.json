@@ -1,0 +1,35 @@
+{
+  "format": "plinko",
+  "seed": 47,
+  "title": "Where will 110 balls land? Guess the shape #shorts",
+  "description": "Balls fall through a field of pegs and pile up. Which slot wins? It always ends as a bell curve.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "GUESS THE SHAPE",
+  "duration": 21.63,
+  "finish_t": 18.63,
+  "bounces": 9529,
+  "params": {
+    "seed": 47,
+    "attempt": 0,
+    "rows": 8,
+    "n_balls": 110,
+    "hue0": 0.06672755033645861,
+    "hue_span": 0.45,
+    "bounce_jitter": 0.07105881141394109,
+    "fmt": "plinko"
+  },
+  "uploaded": {
+    "id": "NxrFEjVp-UY",
+    "url": "https://youtube.com/shorts/NxrFEjVp-UY",
+    "at": "2026-12-04T20:11:39.907747+00:00",
+    "privacy": "private",
+    "publish_at": "2026-12-04T23:00:00Z"
+  }
+}
