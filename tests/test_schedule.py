@@ -52,4 +52,5 @@ def test_taken_slots_come_from_uploaded_metadata(tmp_path):
 def test_formats_alternate_by_seed():
     from autoshort.__main__ import format_for
 
-    assert [format_for(s) for s in (3, 4, 5, 6)] == ["ring_escape", "ball_grow", "plinko", "ring_escape"]
+    assert [format_for(s) for s in (6, 7, 8, 9, 10, 11, 12)] == [
+        "ring_escape", "ball_grow", "plinko", "many_rings", "shrinking_circle", "sword", "ring_escape"]

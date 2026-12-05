@@ -10,7 +10,10 @@ from pathlib import Path
 from .audio import build_audio
 from .render import render_video
 from .schedule import HISTORY_DIR, meta_path_for
-from .sim import FORMATS, find_good_sim
+from .lab import find_lab_sim
+from .lab.audio import build_lab_audio
+from .lab.base import render_lab
+from .sim import FORMATS, LAB_DAILY, find_good_sim
 
 HOOKS = {"ring_escape": [
     "CAN IT ESCAPE {n} RINGS?",
@@ -60,6 +63,8 @@ def make(seed: int, out_dir: Path, fmt: str | None = None, history: Path = HISTO
     history.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     fmt = fmt or format_for(seed)
+    if fmt in LAB_DAILY:
+        return _make_lab(seed, out_dir, fmt, history, t0)
     sim = find_good_sim(seed, fmt)
     p = sim.params
     rng = random.Random(seed)
@@ -84,6 +89,32 @@ def make(seed: int, out_dir: Path, fmt: str | None = None, history: Path = HISTO
         "finish_t": round(sim.finish_t, 2),
         "bounces": sum(e["kind"] == "bounce" for e in sim.events),
         "params": p.to_dict(),
+        "uploaded": None,
+    }
+    meta_path_for(mp4, history).write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(f"{mp4}  {sim.duration:.1f}s  (rendered in {time.time() - t0:.0f}s)")
+    return mp4
+
+
+def _make_lab(seed: int, out_dir: Path, fmt: str, history: Path, t0: float) -> Path:
+    sim = find_lab_sim(fmt, seed)
+    base = out_dir / f"{fmt}_{seed:05d}"
+    wav, mp4 = base.with_suffix(".wav"), base.with_suffix(".mp4")
+    build_lab_audio(sim, wav)
+    render_lab(sim, wav, mp4)
+    wav.unlink()
+    meta = {
+        "format": fmt,
+        "seed": seed,
+        "title": sim.title[:100],
+        "description": sim.blurb + "\n"
+        "A new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+        "tags": ["satisfying", "simulation", "bouncing ball", "physics", "asmr", "shorts"],
+        "hook": sim.hook,
+        "duration": round(sim.duration, 2),
+        "finish_t": round(sim.finish_t, 2),
+        "bounces": sum(e["kind"] in ("hit", "tick", "twang") for e in sim.events),
+        "params": {"attempt": sim.attempt, **{k: v for k, v in sim.info.items() if isinstance(v, (int, float, str))}},
         "uploaded": None,
     }
     meta_path_for(mp4, history).write_text(json.dumps(meta, indent=2), encoding="utf-8")

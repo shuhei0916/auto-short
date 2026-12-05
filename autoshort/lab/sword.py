@@ -17,8 +17,10 @@ TOP = 760.0
 SPACING = 430.0
 L = 420.0  # sword length, pommel to tip
 G = 2000.0
-K = 420.0  # band stiffness per unit mass
-C = 3.0
+K = 130.0  # band stiffness per unit mass: soft, so it stretches a long way
+C = 0.8
+WOBBLE_HZ = 4.2  # the band keeps vibrating after it lets go
+WOBBLE_DECAY = 3.0
 SUB = 10
 TAIL = 2.6
 SCREEN_Y = 820.0  # where the camera keeps the sword
@@ -44,7 +46,7 @@ def cuts_band(th: float, vtip: float, tries: int) -> bool:
     """
     tip_low = math.sin(th) >= 0
     dev = abs(wrap(th - math.pi / 2))
-    return tip_low and dev < math.radians(24 + 9 * tries) and vtip > 250
+    return tip_low and dev < math.radians(14 + 7 * tries) and vtip > 250
 
 
 def first_contact_outcome(th: float, vy: float, tries: int = 0) -> str:
@@ -54,7 +56,7 @@ def first_contact_outcome(th: float, vy: float, tries: int = 0) -> str:
 def simulate(seed: int, attempt: int = 0, max_t: float = 38.0):
     style = random.Random(seed + 140_000)
     rng = random.Random(seed * 7919 + attempt + 140)
-    n = style.choice([8, 9, 10])
+    n = style.choice([5, 6])
     hue0 = style.random()
     bands = [TOP + SPACING * k for k in range(n)]
     ground = bands[-1] + SPACING * 0.9
@@ -67,6 +69,8 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 38.0):
     in_contact = False
     tries = 0  # bounces on the current band
     frames, events, cuts, bounces = [], [], [], []
+    wobbles = []  # (release time, band, amplitude, x of the contact)
+    max_depth, contact_x = 0.0, 540.0
     finish = None
     step, t = 0, 0.0
     cam = y - SCREEN_Y
@@ -118,12 +122,18 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 38.0):
             if contacts:
                 vy += fy_tot * dt
                 om += tq / inertia * dt
-            elif in_contact:  # just left the band: make sure it flies and spins
+                deepest = max(contacts, key=lambda q: q[1])
+                if deepest[1] > max_depth:
+                    max_depth, contact_x = deepest[1], deepest[0][0]
+            elif in_contact:  # just left the band: it flings the sword high, spinning
                 in_contact = False
-                if vy > -950:
-                    vy = -950 - rng.uniform(0, 250)
-                om += rng.uniform(-4, 4)
-                vx += rng.uniform(-120, 120)
+                wobbles.append((t, cur, max_depth, contact_x))
+                events.append({"t": t, "kind": "boing", "note": 9 - cur % 5, "amp": min(1.0, max_depth / 150)})
+                max_depth = 0.0
+                if vy > -1450:
+                    vy = -1450 - rng.uniform(0, 300)
+                om += rng.uniform(-6, 6)
+                vx += rng.uniform(-150, 150)
         else:
             if max(tip[1], pom[1]) >= ground:
                 finish = t
@@ -150,11 +160,21 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 38.0):
     hook = random.Random(seed).choice(HOOKS).format(n=n)
     title = random.Random(seed + 1).choice(TITLES).format(n=n)
 
-    def band_points(k, sx, sy, sth):
+    def band_points(k, sx, sy, sth, t):
         yb = bands[k]
         tip, pom = ends(sx, sy, sth)
         pts = sorted([p for p in (tip, pom) if p[1] > yb and AX0 < p[0] < AX1])
-        return [(AX0, yb)] + pts + [(AX1, yb)]
+        if pts:  # held down by the sword: a taut V
+            return [(AX0, yb)] + pts + [(AX1, yb)]
+        # free: ring out after the last release (fundamental mode, decaying)
+        amp = 0.0
+        for wt, wk, wa, wx in wobbles:
+            if wk == k and wt <= t:
+                age = t - wt
+                amp = -wa * math.exp(-WOBBLE_DECAY * age) * math.sin(math.tau * WOBBLE_HZ * age + math.pi / 2) * 0.8
+        if abs(amp) < 0.5:
+            return [(AX0, yb), (AX1, yb)]
+        return [(AX0 + (AX1 - AX0) * j / 24, yb + amp * math.sin(math.pi * j / 24)) for j in range(25)]
 
     def draw_sword(c, sx, sy, sth, cam):
         ux, uy = math.cos(sth), math.sin(sth)
@@ -191,7 +211,7 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 38.0):
                     tipx = end if f < 1 else stub
                     c.line([(a0, yb), ((a0 + tipx) / 2, yb + wob), (tipx, yb + 6 * (1 - f))], cols[j], 10)
             else:
-                pts = band_points(j, sx, sy, sth) if j == k else [(AX0, bands[j]), (AX1, bands[j])]
+                pts = band_points(j, sx, sy, sth, t) if j == k else [(AX0, bands[j]), (AX1, bands[j])]
                 c.line([(px, py - cam) for px, py in pts], cols[j], 10)
             c.circle(AX0, yb, 13, (90, 90, 110))
             c.circle(AX1, yb, 13, (90, 90, 110))

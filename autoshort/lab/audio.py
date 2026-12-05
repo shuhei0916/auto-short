@@ -17,6 +17,15 @@ def _twang(freq: float, dur: float, amp: float) -> np.ndarray:
     return amp * s * np.exp(-t * 4.5) * np.minimum(1.0, t / 0.003)
 
 
+def _boing(freq: float, dur: float, amp: float) -> np.ndarray:
+    """Rubber-band release: pitch drops and wobbles."""
+    t = np.arange(int(SR * dur)) / SR
+    f = freq * (1.0 - 0.35 * (1 - np.exp(-t * 5))) * (1 + 0.08 * np.exp(-t * 3) * np.sin(2 * np.pi * 9 * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    s = np.sin(ph) + 0.4 * np.sin(2 * ph)
+    return amp * s * np.exp(-t * 3.2) * np.minimum(1.0, t / 0.004)
+
+
 def build_lab_audio(sim, path: Path) -> None:
     rng = np.random.default_rng(sim.seed)
     buf = np.zeros(int(SR * sim.duration) + SR, dtype=np.float64)
@@ -39,6 +48,8 @@ def build_lab_audio(sim, path: Path) -> None:
             _add(buf, t, _tone(_freq(step), dur, decay, 0.5 * amp))
         elif kind == "twang":
             _add(buf, t, _twang(_freq(e.get("note", 0)) / 2, 0.8, 0.45 * amp))
+        elif kind == "boing":
+            _add(buf, t, _boing(_freq(e.get("note", 0)) / 2, 0.9, 0.5 * amp))
         elif kind == "boom":
             root = e.get("note", 0) % 5
             for off, a in ((0, 0.5), (2, 0.4), (4, 0.35)):
