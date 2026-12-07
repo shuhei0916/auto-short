@@ -9,7 +9,7 @@ import math
 import random
 
 from . import length_ok
-from .base import BG, FPS, TAU, TEAMS, LabSim, draw_particles, lerp, particles_burst
+from .base import BG, FPS, TAU, TEAMS, LabSim, draw_particles, lerp, particles_burst, rgb
 from .physics import Ball, angle_in_gap, collide, inside_circle
 
 CX, CY = 540.0, 930.0
@@ -28,6 +28,7 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 38.0):
     n = 8
     gap0 = math.radians(style.uniform(18, 22))
     omega = style.choice([1, -1]) * style.uniform(0.8, 1.2)
+    hue0 = style.random()
     phase = rng.uniform(0, TAU)
     balls = []
     for k in range(n):
@@ -100,36 +101,45 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 38.0):
     hook = random.Random(seed).choice(HOOKS)
     title = random.Random(seed + 1).choice(TITLES)
 
-    out_order = sorted(out_t, key=out_t.get)
-
     def col(k):
         return TEAMS[k][1]
 
-    def solid(c, x, y, color):  # neon: soft glow, bright colour, small hot core
-        c.circle(x, y, BR + 9, lerp(BG, color, 0.22))
-        c.circle(x, y, BR + 4, lerp(BG, color, 0.45))
-        c.circle(x, y, BR, color)
-        c.circle(x, y, BR * 0.45, lerp(color, (255, 255, 255), 0.75))
+    def ring_col(i):  # house style: the ring's hue steps on with every elimination
+        gone = 8 - sum(al for _, _, al in frames[i])
+        return rgb(hue0 + 0.11 * gone, 0.75)
+
+    def bg_at(i):  # brief flash in the eliminated ball's colour, like ring_escape
+        t = i / FPS
+        last = [ot for ot in out_t.values() if 0 <= t - ot < 0.15]
+        if not last:
+            return BG
+        k = max(out_t, key=lambda q: out_t[q] if out_t[q] <= t else -1)
+        return lerp(BG, col(k), 0.22 * (1 - (t - out_t[k]) / 0.15))
 
     def draw(c, i):
         t = i / FPS
         tt = min(t, finish)
         gap = gaps[i]
+        bg = bg_at(i)
         st = math.degrees(phase + omega * tt + gap)
-        c.arc(CX, CY, R, st, st + 360 - math.degrees(gap), (235, 235, 245), 10)  # the gap is background
-        draw_particles(c, parts, t)
+        c.arc(CX, CY, R, st, st + 360 - math.degrees(gap), ring_col(i), 10)  # the gap is background
+        draw_particles(c, parts, t, bg=bg)
+        lo = max(0, i - 16)
         for k, (x, y, alive) in enumerate(frames[i]):
-            if alive or (k in out_t and t - out_t[k] < 0.05):
-                solid(c, CX + x, CY + y, col(k))
-            elif k in out_t and y < 1200:
-                c.circle(CX + x, CY + y, BR, lerp(BG, col(k), 0.35))
+            if not (alive or (k in out_t and t - out_t[k] < 0.6)):
+                continue
+            for j in range(lo, i):  # fading trail in the ball's colour
+                f = (j - lo + 1) / (i - lo + 1)
+                tx, ty, _ = frames[j][k]
+                c.circle(CX + tx, CY + ty, BR * (0.35 + 0.6 * f), lerp(bg, col(k), 0.5 * f))
+            c.ball(CX + x, CY + y, BR, col(k))
 
     def overlay(txt, i):
         t = i / FPS
         recent = [(k, ot) for k, ot in out_t.items() if 0 <= t - ot < 1.2]
         if t < finish:
             left = sum(a for _, _, a in frames[i])
-            txt.counter("BALLS LEFT", str(left))
+            txt.counter("BALLS LEFT", str(left), ring_col(i))
             for k, ot in sorted(recent, key=lambda q: q[1])[-1:]:  # newest only, no overlap
                 txt(540, 1760, f"{TEAMS[k][0]} IS OUT", size=60, fill=col(k))
         else:
@@ -137,7 +147,7 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 38.0):
 
     return LabSim("elimination", seed, attempt, nf, finish, events, draw, overlay, hook, title + " #shorts",
                   "8 balls, one spinning gap. Fall out and you are eliminated. Last ball inside wins.",
-                  winner=TEAMS[winner][0], info={"out_order": sorted(out_t, key=out_t.get)})
+                  winner=TEAMS[winner][0], info={"out_order": sorted(out_t, key=out_t.get)}, bg=bg_at)
 
 
 def quality_ok(sim):
