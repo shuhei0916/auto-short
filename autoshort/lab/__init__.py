@@ -1,4 +1,4 @@
-"""Experimental formats for trial videos. Not part of the daily rotation (sim.FORMATS)."""
+"""Experimental formats for trial videos. Adopted ones are listed in sim.LAB_DAILY and join the daily rotation."""
 from __future__ import annotations
 
 import importlib
