@@ -13,7 +13,7 @@ import math
 import random
 
 from . import length_ok
-from .base import BG, FPS, GREY, WHITE, LabSim, draw_particles, lerp, particles_burst, rgb
+from .base import BG, FPS, GREY, TAU, WHITE, LabSim, draw_particles, lerp, particles_burst, rgb
 
 CX, CY, R_FLASK = 540.0, 950.0, 455.0  # the round body of the flask
 NECK = 108.0  # half width of the neck
@@ -24,7 +24,8 @@ TOP_TIER = 7  # 2 ** (7 + 1) = 256
 R_BASE, R_GROW = 36.0, 1.3
 SUB, ITER = 8, 2
 G = 2600.0
-TAIL = 3.0
+TAIL = 3.6
+FILL_START, FILL_DUR = 0.3, 0.75  # after the 256 forms it swells to fill the flask
 GROW_T = 0.2  # a merged orb grows to full size over this time
 HOOKS = ["CAN IT MAKE 256?", "4 + 4 ... ALL THE WAY TO 256", "MERGE UNTIL IT'S GIANT"]
 TITLES = ["Merging balls all the way to 256", "Every match merges - can it reach the giant 256?",
@@ -44,7 +45,7 @@ def tier_color(hue0: float, tier: int):
 
 
 class Orb:
-    __slots__ = ("x", "y", "px", "py", "tier", "born", "id", "landed", "t0", "over")
+    __slots__ = ("x", "y", "px", "py", "tier", "born", "id", "landed", "t0", "over", "wob")
 
     def __init__(self, x, y, tier, born, id, vx=0.0, vy=0.0):
         self.x, self.y, self.tier, self.born, self.id = x, y, tier, born, id
@@ -52,6 +53,7 @@ class Orb:
         self.landed = False
         self.t0 = born
         self.over = 0
+        self.wob = None  # (start, axis angle, amount) of the jelly wobble
 
     def r(self, t: float) -> float:
         full = radius(self.tier)
@@ -111,7 +113,7 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 34.0):
 
     while True:
         if step % SUB == 0:
-            frames.append([(o.x, o.y, o.r(t), o.tier, o.born, o.id) for o in orbs])
+            frames.append([(o.x, o.y, o.r(t), o.tier, o.born, o.id, o.wob) for o in orbs])
             info_frames.append([(o.x, o.y, o.r(t), o.tier) for o in orbs])
             hang.append((hold_x, hold_tier) if finish is None else None)
             if finish is not None and t >= finish + TAIL:
@@ -180,9 +182,11 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 34.0):
                     if not A.landed or not B.landed:
                         if not A.landed and A.born < 0:
                             A.landed = True
+                            A.wob = (t, math.atan2(dy, dx) + math.pi / 2, 0.16)
                             events.append({"t": t, "kind": "tick", "note": 2 + A.tier})
                         if not B.landed and B.born < 0:
                             B.landed = True
+                            B.wob = (t, math.atan2(dy, dx) + math.pi / 2, 0.16)
                             events.append({"t": t, "kind": "tick", "note": 2 + B.tier})
                         A.landed = B.landed = True
             for o in orbs:
@@ -199,6 +203,7 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 34.0):
                     o.py += (o.y - o.py) * 0.04
                     if not o.landed:
                         o.landed = True
+                        o.wob = (t, math.atan2(dy, dx) + math.pi / 2, 0.16)
                         events.append({"t": t, "kind": "tick", "note": 2 + o.tier})
         if finish is not None:
             continue
@@ -220,6 +225,7 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 34.0):
                     vy = ((A.y - A.py) + (B.y - B.py)) / 2
                     new = Orb(x, y, A.tier + 1, t, next_id, vx * 0.5, vy * 0.5)
                     new.landed = True
+                    new.wob = (t, math.atan2(B.y - A.y, B.x - A.x), 0.34)  # starts squeezed along the pair
                     next_id += 1
                     orbs.remove(B)
                     orbs.remove(A)
@@ -231,12 +237,16 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 34.0):
                         final_pieces = [{"tier": o.tier, "x": o.x, "y": o.y} for o in orbs]
                         events.append({"t": t, "kind": "boom", "note": 0, "x": x, "y": y})
                     else:
-                        events.append({"t": t, "kind": "hit", "note": 3 + 2 * new.tier, "amp": 0.8 + 0.05 * new.tier})
+                        events.append({"t": t, "kind": "hit", "note": 3 + 2 * new.tier, "amp": 0.7 + 0.05 * new.tier})
+                        events.append({"t": t, "kind": "plop", "note": 3 + 2 * new.tier, "amp": 0.8})
                     merged = finish is None
                     break
                 if merged or finish is not None:
                     break
 
+    fill_t = finish + FILL_START + FILL_DUR
+    events.append({"t": fill_t, "kind": "boing", "note": 0, "amp": 1.0})
+    events.append({"t": fill_t, "kind": "plop", "note": 0, "amp": 1.0})
     events.sort(key=lambda e: e["t"])
     nf = len(frames)
     cols = [tier_color(hue0, k) for k in range(TOP_TIER + 1)]
@@ -262,45 +272,91 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 34.0):
         biggest.append(max([best] + [p[3] for p in frames[i]]))
 
     merge_ts = [m["t"] for m in merges]
+    gm_id = giant.id
     neck_y = CY - math.sqrt(R_FLASK ** 2 - NECK ** 2)
 
     def bg(i):
         t = i / FPS
         j = bisect.bisect_right(merge_ts, t) - 1
+        if t >= fill_t and t - fill_t < 0.2:
+            return lerp(BG, cols[TOP_TIER], 0.25 * (1 - (t - fill_t) / 0.2))
         if j >= 0 and t - merge_ts[j] < 0.15:  # brief flash on a merge, like a ring break
             return lerp(BG, cols[merges[j]["into"]], 0.18 * (1 - (t - merge_ts[j]) / 0.15))
         return BG
 
-    def ball(c, x, y, r, k, pulse=0.0):
-        if pulse:
+    R_FULL = R_FLASK - 3
+
+    def jelly(wob, t):
+        """Squash-and-stretch factor along the wobble axis (1 = round)."""
+        if wob is None:
+            return 1.0, 0.0
+        a = t - wob[0]
+        if a < 0 or a > 1.0:
+            return 1.0, wob[1]
+        return 1 + wob[2] * math.exp(-5.5 * a) * math.cos(TAU * 4.2 * a), wob[1]
+
+    def giant_view(x, y, r, wob, t):
+        """After the finish the 256 ball glides to the middle and swells until it fills the flask."""
+        a = (t - finish - FILL_START) / FILL_DUR
+        if a <= 0:
+            return x, y, r, wob
+        f = min(1.0, a)
+        f = 1 - (1 - f) ** 3
+        if a >= 1:
+            wob = (fill_t, 0.0, 0.05)  # a last jiggle as it touches the glass all round
+        return x + (CX - x) * f, y + (CY - y) * f, r + (R_FULL - r) * f, wob
+
+    def view(item, t):
+        x, y, r, k, born, oid, wob = item
+        if finish is not None and oid == gm_id and t >= finish:
+            return giant_view(x, y, r, wob, t)
+        return x, y, r, wob
+
+    def ellipse(c, x, y, r, sx, ang, fill):
+        if abs(sx - 1) < 0.005:
+            c.circle(x, y, r, fill)
+            return
+        ca, sa = math.cos(ang), math.sin(ang)
+        n = max(24, int(r / 3))
+        pts = []
+        for j in range(n):
+            th = TAU * j / n
+            u, v = r * sx * math.cos(th), r / sx * math.sin(th)
+            pts.append((x + u * ca - v * sa, y + u * sa + v * ca))
+        c.poly(pts, fill=fill)
+
+    def ball(c, x, y, r, k, pulse=0.0, wob=None, t=0.0):
+        sx, ang = jelly(wob, t)
+        if pulse and abs(sx - 1) < 0.03:
             c.circle(x, y, r + 10 + 12 * pulse, outline=lerp(BG, cols[k], 0.35 + 0.4 * pulse), width=5)
-        c.circle(x, y, r, cols[k])
-        c.circle(x, y, max(r * 0.72, r - 14), WHITE)
+        ellipse(c, x, y, r, sx, ang, cols[k])
+        ellipse(c, x, y, max(r * 0.72, r - 14), sx, ang, WHITE)
 
     def draw(c, i):
         t = i / FPS
         ring = cols[biggest[i]]
-        w = 14
-        gap = math.degrees(math.asin(NECK / R_FLASK))
-        c.arc(CX, CY, R_FLASK + w / 2, -90 + gap, 270 - gap, ring, w)
-        for sx in (-1, 1):
-            c.line([(CX + sx * (NECK + w / 2), neck_y + 4), (CX + sx * (NECK + w / 2), NECK_TOP)], ring, w)
+        if t >= fill_t:  # the glass flashes white when the giant ball touches it all round
+            ring = lerp(WHITE, ring, min(1.0, (t - fill_t) / 0.5))
+        draw_particles(c, parts, t)  # under the balls, so sparks never dirty a ball's white core
         h = hang[i]
         if h is not None:
             ball(c, h[0], RAIL, radius(h[1]), h[1])
         big = biggest[i]
-        for (x, y, r, k, born, _id) in frames[i]:
-            pop = 1.0
-            if born >= 0 and t - born < 0.25:
-                pop = 1 + 0.2 * math.sin(math.pi * (t - born) / 0.25)
+        for item in frames[i]:
+            k = item[3]
+            x, y, r, wob = view(item, t)
             pulse = 0.0
-            if k == big and k >= 3:
+            if k == big and k >= 3 and (finish is None or t < finish + FILL_START):
                 pulse = 1.0 if finish is not None and t >= finish else 0.5 + 0.5 * math.sin(t * 7)
-            ball(c, x, y, r * pop, k, pulse)
+            ball(c, x, y, r, k, pulse, wob, t)
         if finish is not None and finish <= t < finish + 0.3:
             f = 1 - (t - finish) / 0.3
             c.circle(gm["x"], gm["y"], radius(TOP_TIER) + 500 * (1 - f), outline=lerp(BG, WHITE, f), width=12)
-        draw_particles(c, parts, t)
+        w = 14  # the glass goes on top: the final jiggle squashes against it
+        gap = math.degrees(math.asin(NECK / R_FLASK))
+        c.arc(CX, CY, R_FLASK + w / 2, -90 + gap, 270 - gap, ring, w)
+        for sx in (-1, 1):
+            c.line([(CX + sx * (NECK + w / 2), neck_y + 4), (CX + sx * (NECK + w / 2), NECK_TOP)], ring, w)
 
     def label(txt, x, y, r, k):
         core = max(r * 0.72, r - 14)
@@ -313,9 +369,9 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 34.0):
         h = hang[i]
         if h is not None:
             label(txt, h[0], RAIL, radius(h[1]), h[1])
-        for (x, y, r, k, born, _id) in frames[i]:
-            pop = 1 + 0.2 * math.sin(math.pi * (t - born) / 0.25) if born >= 0 and t - born < 0.25 else 1.0
-            label(txt, x, y, r * pop, k)
+        for item in frames[i]:
+            x, y, r, _wob = view(item, t)
+            label(txt, x, y, r, item[3])
         if finish is not None and t >= finish:
             txt(540, 1500, "MADE IT!", size=54, fill=GREY)
             txt(540, 1610, str(value(TOP_TIER)), size=150)

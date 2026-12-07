@@ -26,6 +26,14 @@ def _boing(freq: float, dur: float, amp: float) -> np.ndarray:
     return amp * s * np.exp(-t * 3.2) * np.minimum(1.0, t / 0.004)
 
 
+def _plop(freq: float, dur: float, amp: float) -> np.ndarray:
+    """A soft jelly "plop": a short sine whose pitch springs upward."""
+    t = np.arange(int(SR * dur)) / SR
+    f = freq * (0.55 + 0.45 * (1 - np.exp(-t * 40))) * (1 + 0.06 * np.sin(2 * np.pi * 18 * t) * np.exp(-t * 12))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return amp * np.sin(ph) * np.exp(-t * 16) * np.minimum(1.0, t / 0.002)
+
+
 def build_lab_audio(sim, path: Path) -> None:
     rng = np.random.default_rng(sim.seed)
     buf = np.zeros(int(SR * sim.duration) + SR, dtype=np.float64)
@@ -50,6 +58,8 @@ def build_lab_audio(sim, path: Path) -> None:
             _add(buf, t, _twang(_freq(e.get("note", 0)) / 2, 0.8, 0.45 * amp))
         elif kind == "boing":
             _add(buf, t, _boing(_freq(e.get("note", 0)) / 2, 0.9, 0.5 * amp))
+        elif kind == "plop":
+            _add(buf, t, _plop(_freq(e.get("note", 0)), 0.3, 0.45 * amp))
         elif kind == "boom":
             root = e.get("note", 0) % 5
             for off, a in ((0, 0.5), (2, 0.4), (4, 0.35)):

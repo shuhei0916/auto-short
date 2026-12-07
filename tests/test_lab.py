@@ -67,7 +67,7 @@ def test_first_and_last_frames_render(fmt):
     assert [im.size for im in shots] == [(1080, 1920)] * 3
 
 
-@pytest.mark.parametrize("fmt", ["sword", "elimination"])
+@pytest.mark.parametrize("fmt", ["sword", "elimination", "merge_drop"])
 def test_lab_audio_matches_video_length(fmt, tmp_path):
     from autoshort.lab.audio import build_lab_audio
 
