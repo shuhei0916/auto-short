@@ -295,6 +295,16 @@ def report(metas: list[dict], stats: dict, retention: dict, today: str, channel:
     return rep
 
 
+def _fetch_by_day(analytics, start: str, end: str) -> list[dict]:
+    """Channel views and subscribers gained/lost per day (YouTube Analytics lags 2-3 days)."""
+    resp = analytics.reports().query(
+        ids="channel==MINE", startDate=start, endDate=end, dimensions="day",
+        metrics="views,subscribersGained,subscribersLost", sort="day",
+    ).execute()
+    cols = [h["name"] for h in resp.get("columnHeaders", [])]
+    return [dict(zip(cols, row)) for row in resp.get("rows", [])]
+
+
 def collect_analytics(history: Path = HISTORY, out_dir: Path = ANALYTICS_DIR) -> Path:
     from googleapiclient.discovery import build
 
@@ -310,6 +320,7 @@ def collect_analytics(history: Path = HISTORY, out_dir: Path = ANALYTICS_DIR) ->
     rep = report(metas, _fetch_stats(yt, ids),
                  _fetch_retention(build("youtubeAnalytics", "v2", credentials=creds), "2026-11-25", today),
                  today, channel)
+    rep["by_day"] = _fetch_by_day(build("youtubeAnalytics", "v2", credentials=creds), "2026-11-30", today)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "latest.json"
     path.write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
