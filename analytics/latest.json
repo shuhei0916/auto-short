@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-07",
   "channel": {
-    "subscribers": 109,
+    "subscribers": 108,
     "views": 125454
   },
   "videos": [
@@ -488,7 +488,7 @@
       "title": "Can the ball escape 6 spinning rings? #shorts",
       "published": "2026-12-01T23:00:00Z",
       "url": "https://youtube.com/shorts/GZxgeqtUW8c",
-      "views": 1401,
+      "views": 1403,
       "likes": 8,
       "comments": 0,
       "avg_view_pct": 89.3,
@@ -572,7 +572,7 @@
       "title": "Guess how long until it escapes (10 rings) #shorts",
       "published": "2026-12-05T15:00:00Z",
       "url": "https://youtube.com/shorts/6sVwVI3X7Pg",
-      "views": 1166,
+      "views": 1164,
       "likes": 15,
       "comments": 0,
       "avg_view_pct": null,
@@ -600,7 +600,7 @@
       "title": "90 balls, one peg board - which slot wins? #shorts",
       "published": "2026-12-06T15:00:00Z",
       "url": "https://youtube.com/shorts/7bx7LuWICmY",
-      "views": 1435,
+      "views": 1430,
       "likes": 12,
       "comments": 1,
       "avg_view_pct": null,
@@ -614,7 +614,7 @@
       "title": "7 rings vs 1 ball - how long does it take? #shorts",
       "published": "2026-12-06T23:00:00Z",
       "url": "https://youtube.com/shorts/Hhcc5msyOhA",
-      "views": 1023,
+      "views": 1076,
       "likes": 7,
       "comments": 0,
       "avg_view_pct": null,
@@ -639,7 +639,7 @@
   "by_format": {
     "ring_escape": {
       "videos": 16,
-      "views": 54842,
+      "views": 54895,
       "avg_view_pct": 86.1,
       "subs_gained": 65
     },
@@ -651,7 +651,7 @@
     },
     "plinko": {
       "videos": 13,
-      "views": 17636,
+      "views": 17631,
       "avg_view_pct": 78.9,
       "subs_gained": 14
     }
