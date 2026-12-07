@@ -59,7 +59,8 @@ def fetch_rows(youtube, video_ids: list[str], owner_channel_id: str | None = Non
                 resp = youtube.commentThreads().list(part="snippet,replies", videoId=vid, maxResults=100,
                                                      textFormat="plainText", pageToken=token).execute()
             except HttpError as e:  # comments disabled, video removed, ...
-                print(f"comments: skip {vid}: {e.status_code if hasattr(e, 'status_code') else e}")
+                reason = e.error_details[0].get("reason") if getattr(e, "error_details", None) else ""
+                print(f"comments: skip {vid}: {e.resp.status} {reason}")
                 break
             for t in resp.get("items", []):
                 rows.extend(parse_thread(t, owner_channel_id))
@@ -69,10 +70,22 @@ def fetch_rows(youtube, video_ids: list[str], owner_channel_id: str | None = Non
     return rows
 
 
+def _log_hidden(youtube, ids: list[str], stats: dict) -> None:
+    """Counted comments the API does not return are usually held for review or on made-for-kids videos."""
+    for i in range(0, len(ids), 50):
+        resp = youtube.videos().list(part="status", id=",".join(ids[i : i + 50])).execute()
+        for item in resp.get("items", []):
+            st = item["status"]
+            print(f"comments: none returned for {item['id']} (count {stats[item['id']]['comments']}, "
+                  f"madeForKids={st.get('madeForKids')}, selfDeclared={st.get('selfDeclaredMadeForKids')})")
+
+
 def collect(youtube, metas: list[dict], stats: dict, today: str, out_dir: Path) -> Path:
     me = youtube.channels().list(part="id", mine=True).execute()["items"][0]["id"]
     ids = [vid for vid, s in stats.items() if s.get("comments")]
-    rep = build_comments(metas, fetch_rows(youtube, ids, me), today)
+    rows = fetch_rows(youtube, ids, me)
+    _log_hidden(youtube, [v for v in ids if not any(r["video"] == v for r in rows)], stats)
+    rep = build_comments(metas, rows, today)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "comments.json"
     path.write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
