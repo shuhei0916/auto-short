@@ -1,29 +1,33 @@
-"""Merge drop: neon orbs drop into a jar; two equal orbs touching merge into the next size.
+"""Merge drop: numbered balls fall into a round flask; two equal balls touching merge.
 
-A drop-and-merge puzzle that plays itself. Orbs carry doubling numbers
-(2, 4, 8 ... 256) and grow with each merge. The biggest orb on the board gets a
-pulsing halo so there is always one thing to watch. The run ends the moment the
-giant 256 orb forms: every other orb bursts into sparks and the giant one stays.
+A drop-and-merge puzzle that plays itself, drawn in the house style (solid ring,
+solid balls with a white core, grey label + big coloured counter). Random 4, 8
+and 16 balls drop through the flask's neck; equal balls merge into the next
+number (2x) and grow. The biggest ball pulses so there is one thing to watch.
+It ends the moment the giant 256 ball forms: every other ball bursts.
 """
 from __future__ import annotations
 
+import bisect
 import math
 import random
 
 from . import length_ok
-from .base import BG, FPS, TAU, WHITE, LabSim, draw_particles, lerp, particles_burst, rgb
+from .base import BG, FPS, GREY, WHITE, LabSim, draw_particles, lerp, particles_burst, rgb
 
-X0, X1 = 105.0, 975.0  # jar inner walls
-TOP, FLOOR = 600.0, 1440.0  # jar rim (danger line) and floor
-RAIL = 470.0  # where the next orb hangs before it drops
+CX, CY, R_FLASK = 540.0, 950.0, 455.0  # the round body of the flask
+NECK = 108.0  # half width of the neck
+NECK_TOP = 395.0
+RAIL = 440.0  # where the next ball hangs before it drops
+DROP_TIERS = (1, 2, 3)  # 4, 8, 16
 TOP_TIER = 7  # 2 ** (7 + 1) = 256
 R_BASE, R_GROW = 36.0, 1.3
 SUB, ITER = 8, 2
 G = 2600.0
 TAIL = 3.0
 GROW_T = 0.2  # a merged orb grows to full size over this time
-HOOKS = ["CAN IT MAKE THE 256 ORB?", "2 + 2 ... ALL THE WAY TO 256", "MERGE UNTIL IT'S GIANT"]
-TITLES = ["Merging orbs all the way to 256", "Every match merges - can it reach the giant orb?",
+HOOKS = ["CAN IT MAKE 256?", "4 + 4 ... ALL THE WAY TO 256", "MERGE UNTIL IT'S GIANT"]
+TITLES = ["Merging balls all the way to 256", "Every match merges - can it reach the giant 256?",
           "Drop, merge, repeat... until 256"]
 
 
@@ -36,7 +40,7 @@ def value(tier: int) -> int:
 
 
 def tier_color(hue0: float, tier: int):
-    return rgb(hue0 + 0.11 * tier, 0.78)
+    return rgb(hue0 + 0.11 * tier, 0.75)
 
 
 class Orb:
@@ -59,7 +63,7 @@ class Orb:
 
 def first_hit(orbs, x: float, r: float, t: float):
     """The orb a drop of radius r at column x would land on first (None: the floor)."""
-    best, best_y = None, FLOOR - r
+    best, best_y = None, CY + math.sqrt(max(0.0, (R_FLASK - r) ** 2 - (x - CX) ** 2))
     for o in orbs:
         dx = abs(o.x - x)
         rr = r + o.r(t)
@@ -87,29 +91,23 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 34.0):
     pops: list[tuple[float, float, float, int]] = []  # t, x, y, tier of orbs burst at the end
     giant = None
 
-    hold_tier = rng.choice((0, 0, 1, 1, 2))
-    hold_x = 540.0
-    target_x = 540.0
+    hold_tier = rng.choice(DROP_TIERS[:2])
+    hold_x = CX
+    target_x = CX
     last_drop = -1.0
     plan_t = 0.0
     step, t = 0, 0.0
 
     def plan(t):
         nonlocal hold_tier, target_x
-        exposed = []
-        for o in orbs:
-            if o.tier <= 3 and t - o.born > 0.2:
-                if first_hit(orbs, o.x, radius(o.tier), t) is o:
-                    exposed.append(o)
-        if exposed and rng.random() < aim:
-            o = rng.choice(exposed)
-            hold_tier = o.tier
-            target_x = o.x + rng.uniform(-6, 6)
-        else:
-            hold_tier = rng.choices((0, 1, 2, 3), (3, 3, 2, 2))[0]
-            target_x = rng.uniform(X0 + radius(hold_tier), X1 - radius(hold_tier))
+        # a random spot in the neck; usually the ball's number matches what it will land on
+        hold_tier = rng.choices(DROP_TIERS, (4, 3, 2))[0]
+        target_x = CX + rng.uniform(-1, 1) * (NECK - radius(hold_tier) - 2)
+        below = first_hit(orbs, target_x, radius(hold_tier), t)
+        if below is not None and below.tier in DROP_TIERS and rng.random() < aim:
+            hold_tier = below.tier
         r = radius(hold_tier)
-        target_x = min(X1 - r, max(X0 + r, target_x))
+        target_x = min(CX + NECK - r - 2, max(CX - NECK + r + 2, target_x))
 
     while True:
         if step % SUB == 0:
@@ -122,8 +120,8 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 34.0):
                 return None
             if finish is None:
                 # the dropper glides to its target, then lets go
-                hold_x += (target_x - hold_x) * 0.16
-                if t - last_drop >= gap and abs(hold_x - target_x) < 3 and t >= plan_t + 0.25:
+                hold_x += (target_x - hold_x) * 0.2
+                if t - last_drop >= gap and abs(hold_x - target_x) < 2 and t >= plan_t + 0.25:
                     orbs.append(Orb(hold_x, RAIL, hold_tier, -1.0, next_id, vy=300 * dt))
                     orbs[-1].t0 = t
                     next_id += 1
@@ -131,8 +129,8 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 34.0):
                     last_drop = t
                     plan_t = t
                     plan(t)
-                for o in orbs:  # resting above the rim for a full second: the jar overflowed
-                    o.over = o.over + 1 if o.landed and t - o.t0 > 1.0 and o.y - o.r(t) < TOP - 4 else 0
+                for o in orbs:  # stuck in the neck for a full second: the flask is full
+                    o.over = o.over + 1 if o.landed and t - o.t0 > 1.0 and o.y < CY - R_FLASK + o.r(t) - 2 else 0
                     if o.over > FPS:
                         return None  # the jar overflowed
             else:
@@ -189,13 +187,16 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 34.0):
                         A.landed = B.landed = True
             for o in orbs:
                 r = o.r(t)
-                if o.x < X0 + r:
-                    o.x = X0 + r
-                elif o.x > X1 - r:
-                    o.x = X1 - r
-                if o.y > FLOOR - r:
-                    o.y = FLOOR - r
-                    o.px += (o.x - o.px) * 0.05  # floor friction
+                if o.y < CY - (R_FLASK - r) and r < NECK:  # in the neck: straight walls
+                    o.x = min(CX + NECK - r, max(CX - NECK + r, o.x))
+                    continue
+                dx, dy = o.x - CX, o.y - CY
+                d = math.hypot(dx, dy)
+                if d > R_FLASK - r:
+                    k = (R_FLASK - r) / d
+                    o.x, o.y = CX + dx * k, CY + dy * k
+                    o.px += (o.x - o.px) * 0.04  # wall friction
+                    o.py += (o.y - o.py) * 0.04
                     if not o.landed:
                         o.landed = True
                         events.append({"t": t, "kind": "tick", "note": 2 + o.tier})
@@ -260,67 +261,73 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 34.0):
             mi += 1
         biggest.append(max([best] + [p[3] for p in frames[i]]))
 
-    def orb(c, x, y, r, k, glow=0.0):
-        col = cols[k]
-        for gr, f in ((r + 16 + 30 * glow, 0.10 + 0.12 * glow), (r + 9 + 14 * glow, 0.2 + 0.15 * glow),
-                      (r + 4, 0.38)):
-            c.circle(x, y, gr, outline=lerp(BG, col, f), width=5)
-        c.circle(x, y, r, fill=lerp(BG, col, 0.2), outline=col, width=7)
-        c.circle(x, y, r * 0.78, outline=lerp(col, WHITE, 0.45), width=2)
-        c.circle(x - r * 0.35, y - r * 0.38, r * 0.14, fill=lerp(col, WHITE, 0.6))
+    merge_ts = [m["t"] for m in merges]
+    neck_y = CY - math.sqrt(R_FLASK ** 2 - NECK ** 2)
+
+    def bg(i):
+        t = i / FPS
+        j = bisect.bisect_right(merge_ts, t) - 1
+        if j >= 0 and t - merge_ts[j] < 0.15:  # brief flash on a merge, like a ring break
+            return lerp(BG, cols[merges[j]["into"]], 0.18 * (1 - (t - merge_ts[j]) / 0.15))
+        return BG
+
+    def ball(c, x, y, r, k, pulse=0.0):
+        if pulse:
+            c.circle(x, y, r + 10 + 12 * pulse, outline=lerp(BG, cols[k], 0.35 + 0.4 * pulse), width=5)
+        c.circle(x, y, r, cols[k])
+        c.circle(x, y, max(r * 0.72, r - 14), WHITE)
 
     def draw(c, i):
         t = i / FPS
-        # the jar: neon walls with a soft glow and a dashed rim line
-        jar = (255, 255, 255)
-        for w, f in ((26, 0.12), (14, 0.3), (5, 1.0)):
-            col = lerp(BG, lerp(cols[biggest[i]], jar, 0.5), f)
-            c.line([(X0 - 8, TOP - 40), (X0 - 8, FLOOR + 8), (X1 + 8, FLOOR + 8), (X1 + 8, TOP - 40)], col, w)
-        for xx in range(int(X0) + 10, int(X1) - 10, 44):
-            c.line([(xx, TOP), (xx + 22, TOP)], lerp(BG, (255, 80, 90), 0.35), 3)
+        ring = cols[biggest[i]]
+        w = 14
+        gap = math.degrees(math.asin(NECK / R_FLASK))
+        c.arc(CX, CY, R_FLASK + w / 2, -90 + gap, 270 - gap, ring, w)
+        for sx in (-1, 1):
+            c.line([(CX + sx * (NECK + w / 2), neck_y + 4), (CX + sx * (NECK + w / 2), NECK_TOP)], ring, w)
         h = hang[i]
         if h is not None:
-            hx, ht = h
-            r = radius(ht)
-            for yy in range(int(RAIL + r + 14), int(FLOOR), 36):
-                c.line([(hx, yy), (hx, yy + 14)], lerp(BG, cols[ht], 0.3), 3)
-            orb(c, hx, RAIL, r, ht)
+            ball(c, h[0], RAIL, radius(h[1]), h[1])
         big = biggest[i]
         for (x, y, r, k, born, _id) in frames[i]:
             pop = 1.0
             if born >= 0 and t - born < 0.25:
-                pop = 1 + 0.25 * math.sin(math.pi * (t - born) / 0.25)
-            glow = 0.0
-            if k == big:
-                glow = 0.5 + 0.5 * math.sin(t * 7)
-                if finish is not None and t >= finish:
-                    glow = 1.0
-            orb(c, x, y, r * pop, k, glow)
-        if finish is not None and finish <= t < finish + 0.25:
-            f = 1 - (t - finish) / 0.25
-            gx, gy = gm["x"], gm["y"]
-            c.circle(gx, gy, radius(TOP_TIER) + 400 * (1 - f), outline=lerp(BG, WHITE, f), width=12)
+                pop = 1 + 0.2 * math.sin(math.pi * (t - born) / 0.25)
+            pulse = 0.0
+            if k == big and k >= 3:
+                pulse = 1.0 if finish is not None and t >= finish else 0.5 + 0.5 * math.sin(t * 7)
+            ball(c, x, y, r * pop, k, pulse)
+        if finish is not None and finish <= t < finish + 0.3:
+            f = 1 - (t - finish) / 0.3
+            c.circle(gm["x"], gm["y"], radius(TOP_TIER) + 500 * (1 - f), outline=lerp(BG, WHITE, f), width=12)
         draw_particles(c, parts, t)
+
+    def label(txt, x, y, r, k):
+        core = max(r * 0.72, r - 14)
+        s = str(value(k))
+        txt(x, y, s, size=int(core * (1.5 if len(s) == 1 else 1.15 if len(s) == 2 else 0.85)), fill=cols[k],
+            stroke=0, max_w=0)
 
     def overlay(txt, i):
         t = i / FPS
         h = hang[i]
         if h is not None:
-            txt(h[0], RAIL, str(value(h[1])), size=int(radius(h[1]) * 0.9), stroke=4)
+            label(txt, h[0], RAIL, radius(h[1]), h[1])
         for (x, y, r, k, born, _id) in frames[i]:
-            pop = 1 + 0.25 * math.sin(math.pi * (t - born) / 0.25) if born >= 0 and t - born < 0.25 else 1.0
-            txt(x, y, str(value(k)), size=int(r * pop * (0.9 if k < 6 else 0.75)), stroke=max(3, int(r / 12)))
+            pop = 1 + 0.2 * math.sin(math.pi * (t - born) / 0.25) if born >= 0 and t - born < 0.25 else 1.0
+            label(txt, x, y, r * pop, k)
         if finish is not None and t >= finish:
-            txt(540, 1590, "MAX!", size=160, fill=cols[TOP_TIER])
+            txt(540, 1500, "MADE IT!", size=54, fill=GREY)
+            txt(540, 1610, str(value(TOP_TIER)), size=150)
         else:
             k = biggest[i]
-            txt(540, 1530, "BIGGEST", size=50, fill=(200, 200, 210))
-            txt(540, 1630, f"{value(k)} / {value(TOP_TIER)}", size=120, fill=cols[k])
+            txt(540, 1500, "BIGGEST", size=54, fill=GREY)
+            txt(540, 1610, f"{value(k)} / {value(TOP_TIER)}", size=150, fill=cols[k])
 
     return LabSim("merge_drop", seed, attempt, nf, finish, events, draw, overlay, hook, title + " #shorts",
-                  "Equal orbs merge into the next size: 2, 4, 8 ... all the way to the giant 256 orb.",
+                  "Random 4, 8 and 16 balls drop into a round flask. Equal balls merge into the next number, all the way to 256.",
                   info={"drops": drops, "merges": merges, "final_pieces": final_pieces, "top_tier": TOP_TIER,
-                        "jar": (X0, X1, FLOOR), "frames": info_frames})
+                        "flask": (CX, CY, R_FLASK, NECK), "frames": info_frames}, bg=bg)
 
 
 def quality_ok(sim):

@@ -1,3 +1,4 @@
+import math
 import wave
 from collections import Counter
 
@@ -162,10 +163,18 @@ def test_merge_drop_ends_when_the_giant_orb_forms():
     assert all(m["into"] < top for m in info["merges"] if m["t"] < s.finish_t)
 
 
-def test_merge_drop_pieces_stay_inside_the_jar():
+def test_merge_drop_pieces_stay_inside_the_round_flask():
     s = sim_for("merge_drop")
-    x0, x1, floor = s.info["jar"]
+    cx, cy, R, neck = s.info["flask"]
     for frame in s.info["frames"][:: FPS // 4]:
         for x, y, r, tier in frame:
-            assert x0 - 2 <= x - r and x + r <= x1 + 2
-            assert y + r <= floor + 2
+            in_body = math.hypot(x - cx, y - cy) + r <= R + 2
+            in_neck = abs(x - cx) + r <= neck + 2 and y < cy
+            assert in_body or in_neck
+
+
+def test_merge_drop_drops_random_small_balls_through_the_neck():
+    s = sim_for("merge_drop")
+    drops = s.info["drops"]
+    assert set(drops) <= {1, 2, 3}  # 4, 8 and 16
+    assert len(set(drops)) == 3
