@@ -90,6 +90,16 @@ def _fetch_retention(analytics, start: str, end: str) -> dict:
     return out
 
 
+def _collect_comments(youtube, metas, stats, today, out_dir) -> None:
+    """Comments are a bonus: a failure here must not stop the numbers from being saved."""
+    from .comments import collect as collect_comments
+
+    try:
+        collect_comments(youtube, metas, stats, today, out_dir)
+    except Exception as e:  # noqa: BLE001
+        print(f"comments: not collected: {e}")
+
+
 def collect(history: Path = HISTORY_DIR, out_dir: Path = ANALYTICS_DIR) -> Path:
     from .upload import _analytics_service, _service
 
@@ -98,6 +108,7 @@ def collect(history: Path = HISTORY_DIR, out_dir: Path = ANALYTICS_DIR) -> Path:
     today = dt.date.today().isoformat()
     youtube = _service()
     stats = _fetch_stats(youtube, ids)
+    _collect_comments(youtube, metas, stats, today, out_dir)
     channel = _fetch_channel(youtube)
     retention = _fetch_retention(_analytics_service(), "2026-11-01", today)
     report = build_report(metas, stats, retention, today, channel)

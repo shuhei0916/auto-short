@@ -308,7 +308,7 @@ def _fetch_by_day(analytics, start: str, end: str) -> list[dict]:
 def collect_analytics(history: Path = HISTORY, out_dir: Path = ANALYTICS_DIR) -> Path:
     from googleapiclient.discovery import build
 
-    from .analytics import _fetch_channel, _fetch_retention, _fetch_stats, upsert_daily
+    from .analytics import _collect_comments, _fetch_channel, _fetch_retention, _fetch_stats, upsert_daily
 
     metas = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(history.glob("*.json"))]
     ids = [m["uploaded"]["id"] for m in metas if m.get("uploaded")]
@@ -317,7 +317,9 @@ def collect_analytics(history: Path = HISTORY, out_dir: Path = ANALYTICS_DIR) ->
     yt = build("youtube", "v3", credentials=creds)
     check_channel(_my_channel(yt))
     channel = _fetch_channel(yt)
-    rep = report(metas, _fetch_stats(yt, ids),
+    stats = _fetch_stats(yt, ids)
+    _collect_comments(yt, metas, stats, today, out_dir)
+    rep = report(metas, stats,
                  _fetch_retention(build("youtubeAnalytics", "v2", credentials=creds), "2026-11-25", today),
                  today, channel)
     rep["by_day"] = _fetch_by_day(build("youtubeAnalytics", "v2", credentials=creds), "2026-11-30", today)
