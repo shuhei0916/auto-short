@@ -19,7 +19,7 @@ def no_render(monkeypatch):
     return calls
 
 
-@pytest.mark.parametrize("fmt", ["many_rings", "shrinking_circle", "sword"])
+@pytest.mark.parametrize("fmt", ["many_rings", "shrinking_circle", "sword", "elimination"])
 def test_make_renders_an_adopted_lab_format_with_upload_metadata(fmt, tmp_path, no_render):
     mp4 = cli.make(7, tmp_path / "out", fmt, history=tmp_path / "history")
     assert no_render == [fmt]
@@ -36,6 +36,7 @@ def test_make_renders_an_adopted_lab_format_with_upload_metadata(fmt, tmp_path, 
 
 
 def test_rotation_picks_the_adopted_lab_formats():
-    assert cli.format_for(9) == "many_rings"
-    assert cli.format_for(10) == "shrinking_circle"
-    assert cli.format_for(11) == "sword"
+    assert cli.format_for(10) == "many_rings"
+    assert cli.format_for(11) == "shrinking_circle"
+    assert cli.format_for(12) == "sword"
+    assert cli.format_for(13) == "elimination"

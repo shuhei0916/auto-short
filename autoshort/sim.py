@@ -14,9 +14,9 @@ CX, CY = 540.0, 930.0
 FPS = 60
 SUBSTEPS = 8
 TAU = math.tau
-FORMATS = ("ring_escape", "ball_grow", "plinko", "many_rings", "shrinking_circle", "sword")
+FORMATS = ("ring_escape", "ball_grow", "plinko", "many_rings", "shrinking_circle", "sword", "elimination")
 # Formats from autoshort/lab adopted into the daily rotation (rendered by the lab engine).
-LAB_DAILY = ("many_rings", "shrinking_circle", "sword")
+LAB_DAILY = ("many_rings", "shrinking_circle", "sword", "elimination")
 
 
 @dataclass
