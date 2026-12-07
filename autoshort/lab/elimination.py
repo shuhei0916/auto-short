@@ -111,9 +111,7 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 38.0):
         st = math.degrees(phase + omega * tt + gap)
         ring = (235, 235, 245)
         if shut:
-            c.circle(CX, CY, R, outline=ring, width=10)
-            gs = math.degrees(phase + omega * tt)
-            c.arc(CX, CY, R, gs, gs + math.degrees(gap), (255, 90, 90), 10)  # closed gate
+            c.circle(CX, CY, R, outline=ring, width=10)  # gap closed: plain full ring
         else:
             c.arc(CX, CY, R, st, st + 360 - math.degrees(gap), ring, 10)
         draw_particles(c, parts, t)
@@ -125,9 +123,6 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 38.0):
 
     def overlay(txt, i):
         t = i / FPS
-        for k, (x, y, alive) in enumerate(frames[i]):
-            if alive:
-                txt(CX + x, CY + y - 48, TEAMS[k][0], size=26, stroke=3)
         recent = [(k, ot) for k, ot in out_t.items() if 0 <= t - ot < 1.2]
         if t < finish:
             left = sum(a for _, _, a in frames[i])
