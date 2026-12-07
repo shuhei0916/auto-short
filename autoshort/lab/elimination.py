@@ -1,7 +1,7 @@
 """Elimination: 8 coloured balls in a spinning ring with one gap.
 
 The gap is a real hole in the ring: whoever falls out through it is eliminated
-and takes the lowest open place in the ranking. Last ball inside wins: "<COLOUR> WINS!".
+Last ball inside wins: "<COLOUR> WINS!".
 """
 from __future__ import annotations
 
@@ -17,11 +17,6 @@ R = 430.0
 SUB = 8
 TAIL = 2.6
 BR = 30.0
-# Solid, high-contrast colours (team names from TEAMS, so comments still say "RED", "BLUE"...)
-COLORS = {
-    "RED": (235, 35, 45), "BLUE": (30, 95, 255), "GREEN": (30, 200, 60), "YELLOW": (255, 225, 0),
-    "PURPLE": (145, 55, 225), "ORANGE": (255, 135, 0), "PINK": (255, 110, 225), "CYAN": (0, 225, 255),
-}
 HOOKS = ["LAST ONE INSIDE WINS", "PICK YOUR COLOUR", "WHO SURVIVES?"]
 TITLES = ["Last ball inside wins - pick your colour", "8 balls, 1 gap - who survives?",
           "Comment your colour before it ends"]
@@ -108,11 +103,13 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 38.0):
     out_order = sorted(out_t, key=out_t.get)
 
     def col(k):
-        return COLORS[TEAMS[k][0]]
+        return TEAMS[k][1]
 
-    def solid(c, x, y, color):
-        c.circle(x, y, BR, (255, 255, 255))
-        c.circle(x, y, BR - 4, color)
+    def solid(c, x, y, color):  # neon: soft glow, bright colour, small hot core
+        c.circle(x, y, BR + 9, lerp(BG, color, 0.22))
+        c.circle(x, y, BR + 4, lerp(BG, color, 0.45))
+        c.circle(x, y, BR, color)
+        c.circle(x, y, BR * 0.45, lerp(color, (255, 255, 255), 0.75))
 
     def draw(c, i):
         t = i / FPS
@@ -129,24 +126,14 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 38.0):
 
     def overlay(txt, i):
         t = i / FPS
-        # ranking board: places 1-8, filled from 8th upward as balls fall out
-        placed = {n - j: k for j, k in enumerate(out_order) if out_t[k] <= t}
-        if t >= finish:
-            placed[1] = winner
-        for place in range(1, n + 1):
-            row, colm = divmod(place - 1, 4)
-            x, y = 165 + 250 * colm, 1450 + 120 * row
-            k = placed.get(place)
-            fresh = k is not None and t - (finish if place == 1 else out_t[k]) < 0.35
-            r = 40 if fresh else 34
-            if k is None:
-                txt.d.ellipse([x - 34, y - 34, x + 34, y + 34], outline=(80, 80, 100), width=4)
-            else:
-                txt.d.ellipse([x - r, y - r, x + r, y + r], fill=col(k), outline=(255, 255, 255), width=4)
-            txt(x - 62, y, f"{place}", size=46, fill=(200, 200, 210) if k is None else (255, 255, 255), anchor="rm")
-        if t >= finish:
-            name = TEAMS[winner][0]
-            txt(540, 1740, f"{name} WINS!", size=130, fill=col(winner), max_w=980)
+        recent = [(k, ot) for k, ot in out_t.items() if 0 <= t - ot < 1.2]
+        if t < finish:
+            left = sum(a for _, _, a in frames[i])
+            txt.counter("BALLS LEFT", str(left))
+            for k, ot in sorted(recent, key=lambda q: q[1])[-1:]:  # newest only, no overlap
+                txt(540, 1760, f"{TEAMS[k][0]} IS OUT", size=60, fill=col(k))
+        else:
+            txt(540, 1530, f"{TEAMS[winner][0]} WINS!", size=150, fill=col(winner), max_w=980)
 
     return LabSim("elimination", seed, attempt, nf, finish, events, draw, overlay, hook, title + " #shorts",
                   "8 balls, one spinning gap. Fall out and you are eliminated. Last ball inside wins.",
