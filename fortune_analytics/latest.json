@@ -125,5 +125,37 @@
       "avg_view_pct": 63.3,
       "subs_gained": 3
     }
-  }
+  },
+  "by_day": [
+    {
+      "day": "2026-11-30",
+      "views": 29,
+      "subscribersGained": 0,
+      "subscribersLost": 0
+    },
+    {
+      "day": "2026-12-01",
+      "views": 810,
+      "subscribersGained": 1,
+      "subscribersLost": 0
+    },
+    {
+      "day": "2026-12-02",
+      "views": 110,
+      "subscribersGained": 2,
+      "subscribersLost": 0
+    },
+    {
+      "day": "2026-12-03",
+      "views": 407,
+      "subscribersGained": 1,
+      "subscribersLost": 0
+    },
+    {
+      "day": "2026-12-04",
+      "views": 25,
+      "subscribersGained": 0,
+      "subscribersLost": 0
+    }
+  ]
 }
