@@ -127,19 +127,23 @@ def _uploaded(meta_path: Path) -> bool:
 
 
 def missed_today(now: datetime, history: Path = HISTORY) -> date | None:
-    """Today's JST date if its 07:00 video was never uploaded and it is still worth publishing now."""
+    """Today's JST date if its 07:00 video is not uploaded and can no longer be scheduled
+    (07:00 is past or less than MARGIN away) but is still worth publishing now."""
     local = now.astimezone(JST)
-    if not PUBLISH_HOUR_JST <= local.hour < CATCH_UP_UNTIL_JST:
-        return None
     d = local.date()
+    slot = datetime(d.year, d.month, d.day, PUBLISH_HOUR_JST, tzinfo=JST)
+    if slot >= now + MARGIN or local.hour >= CATCH_UP_UNTIL_JST:
+        return None
     return None if _uploaded(history_path(d, history)) else d
 
 
 def daily(now: datetime, out_dir: Path, history: Path = HISTORY, upload=None) -> Path | None:
-    """Render tomorrow morning's video and schedule it. Does nothing if that date is already uploaded.
+    """Make sure today and tomorrow both have a video. Safe to run any number of times a day.
 
-    GitHub's cron can fire hours late or not at all. If this morning's video is missing,
-    it is rendered and published right away first.
+    GitHub's cron can fire many hours late or not at all, so every run checks both dates:
+    - today's 07:00 video, if missing and 07:00 is past (or too close), is published right away;
+    - the next 07:00 slot (today's if still far enough away, else tomorrow's) is scheduled
+      unless it is already uploaded.
     """
     video = None
     today = missed_today(now, history)
@@ -149,14 +153,18 @@ def daily(now: datetime, out_dir: Path, history: Path = HISTORY, upload=None) ->
         if upload is not None:
             upload(video, history_path(today, history), publish_at=None)
     slot = publish_slot(now)
-    d = jst_date(slot)
-    meta_path = history_path(d, history)
-    if _uploaded(meta_path):
-        print(f"{d}: already uploaded")
-        return video
-    video = make(d, out_dir, history)
-    if upload is not None:
-        upload(video, meta_path, publish_at=slot.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    for _ in range(2):  # the next slot and, if it is today's, tomorrow's too
+        d = jst_date(slot)
+        meta_path = history_path(d, history)
+        if _uploaded(meta_path):
+            print(f"{d}: already uploaded")
+        else:
+            video = make(d, out_dir, history)
+            if upload is not None:
+                upload(video, meta_path, publish_at=slot.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        if d != now.astimezone(JST).date():
+            break
+        slot += timedelta(days=1)
     return video
 
 
@@ -267,3 +275,47 @@ def upload(video: Path, meta_path: Path, publish_at: str | None = None) -> str:
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(url)
     return url
+
+
+# --- analytics -------------------------------------------------------------------
+
+ANALYTICS_DIR = Path("fortune_analytics")
+
+
+def report(metas: list[dict], stats: dict, retention: dict, today: str, channel: dict | None = None) -> dict:
+    """Per-video numbers for the fortune channel, with each video's date and No.1 sign."""
+    from .analytics import build_report
+
+    rep = build_report(metas, stats, retention, today, channel)
+    by_id = {m["uploaded"]["id"]: m for m in metas if m.get("uploaded")}
+    for v in rep["videos"]:
+        m = by_id[v["id"]]
+        v["date"] = m.get("date")
+        v["first"] = (m.get("ranking") or [None])[0]
+    return rep
+
+
+def collect_analytics(history: Path = HISTORY, out_dir: Path = ANALYTICS_DIR) -> Path:
+    from googleapiclient.discovery import build
+
+    from .analytics import _fetch_channel, _fetch_retention, _fetch_stats, upsert_daily
+
+    metas = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(history.glob("*.json"))]
+    ids = [m["uploaded"]["id"] for m in metas if m.get("uploaded")]
+    today = dt.date.today().isoformat()
+    creds = _credentials()
+    yt = build("youtube", "v3", credentials=creds)
+    check_channel(_my_channel(yt))
+    channel = _fetch_channel(yt)
+    rep = report(metas, _fetch_stats(yt, ids),
+                 _fetch_retention(build("youtubeAnalytics", "v2", credentials=creds), "2026-11-25", today),
+                 today, channel)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "latest.json"
+    path.write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
+    daily_csv = out_dir / "channel_daily.csv"
+    old = daily_csv.read_text(encoding="utf-8") if daily_csv.exists() else ""
+    daily_csv.write_text(upsert_daily(old, today, channel["subscribers"], channel["views"], len(ids)),
+                         encoding="utf-8")
+    print(f"{path}: {len(rep['videos'])} videos, {channel['subscribers']} subscribers")
+    return path

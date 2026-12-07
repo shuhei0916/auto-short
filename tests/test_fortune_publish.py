@@ -128,3 +128,73 @@ def test_daily_does_not_redo_today_when_it_is_already_uploaded(tmp_path, monkeyp
     fortune.daily(utc(2026, 12, 2, 4, 0), tmp_path / "out", hist,
                   upload=lambda video, meta_path, publish_at: calls.append((meta_path.name, publish_at)))
     assert calls == [("2026-12-03.json", "2026-12-02T22:00:00Z")]
+
+
+def test_daily_publishes_today_now_when_a_late_run_lands_just_before_7am(tmp_path, monkeypatch):
+    # 12/5: the 22:30 JST cron fired at 06:30 JST, too close to 07:00 to schedule.
+    # Today must still go out (now), and tomorrow gets scheduled.
+    hist = tmp_path / "hist"
+    calls = []
+    monkeypatch.setattr(fortune, "make", _fake_make)
+    fortune.daily(utc(2026, 12, 4, 21, 30), tmp_path / "out", hist,
+                  upload=lambda video, meta_path, publish_at: calls.append((meta_path.name, publish_at)))
+    assert calls == [("2026-12-05.json", None), ("2026-12-06.json", "2026-12-05T22:00:00Z")]
+
+
+def test_daily_before_dawn_schedules_today_and_tomorrow(tmp_path, monkeypatch):
+    # A run at 03:00 JST that finds this morning's video missing schedules it and tomorrow's.
+    hist = tmp_path / "hist"
+    calls = []
+    monkeypatch.setattr(fortune, "make", _fake_make)
+    fortune.daily(utc(2026, 12, 4, 18, 0), tmp_path / "out", hist,
+                  upload=lambda video, meta_path, publish_at: calls.append((meta_path.name, publish_at)))
+    assert calls == [("2026-12-05.json", "2026-12-04T22:00:00Z"), ("2026-12-06.json", "2026-12-05T22:00:00Z")]
+
+
+def test_daily_runs_many_times_a_day_without_duplicates(tmp_path, monkeypatch):
+    # Backup cron slots: every run of the day after the first one finds nothing to do.
+    hist = tmp_path / "hist"
+    calls = []
+    monkeypatch.setattr(fortune, "make", _fake_make)
+
+    def up(video, meta_path, publish_at):
+        calls.append((meta_path.name, publish_at))
+        meta_path.write_text(json.dumps({"uploaded": {"id": meta_path.stem}}), encoding="utf-8")
+
+    for hour in (0, 3, 9, 14, 21):  # 09:00, 12:00, 18:00, 23:00, 06:00(+1) JST
+        fortune.daily(utc(2026, 12, 4, hour, 0), tmp_path / "out", hist, upload=up)
+    assert calls == [("2026-12-04.json", None), ("2026-12-05.json", "2026-12-04T22:00:00Z"),
+                     ("2026-12-06.json", "2026-12-05T22:00:00Z")]
+
+
+def test_no_date_is_ever_skipped_with_one_run_a_day_at_any_hour(tmp_path, monkeypatch):
+    # Whatever hour the run lands each day (even drifting), every date gets a video.
+    hist = tmp_path / "hist"
+    done = {}
+    monkeypatch.setattr(fortune, "make", _fake_make)
+
+    def up(video, meta_path, publish_at):
+        done[meta_path.stem] = publish_at
+        meta_path.write_text(json.dumps({"uploaded": {"id": meta_path.stem}}), encoding="utf-8")
+
+    hours = [13, 21, 5, 22, 16, 3, 9, 15, 20, 1]  # UTC, one run per UTC day
+    for i, h in enumerate(hours):
+        fortune.daily(utc(2026, 12, 1 + i, h, 30), tmp_path / "out", hist, upload=up)
+    dates = sorted(done)
+    assert dates[0] <= "2026-12-02"
+    assert dates == [f"2026-12-{d:02d}" for d in range(int(dates[0][-2:]), int(dates[-1][-2:]) + 1)]
+
+
+def test_report_adds_date_and_first_place_sign():
+    metas = [
+        {"seed": 20261202, "format": "fortune_war", "title": "b", "date": "2026-12-02",
+         "ranking": ["獅子座", "牡羊座"], "uploaded": {"id": "B", "at": "2026-12-02T04:14:00+00:00", "publish_at": None}},
+        {"seed": 20261201, "format": "fortune_war", "title": "a", "date": "2026-12-01",
+         "ranking": ["蠍座", "獅子座"], "uploaded": {"id": "A", "at": "2026-11-30T14:49:00+00:00",
+                                                     "publish_at": "2026-11-30T22:00:00Z"}},
+    ]
+    rep = fortune.report(metas, {"A": {"views": 10, "likes": 1, "comments": 0}}, {}, "2026-12-07",
+                         {"subscribers": 3, "views": 10})
+    assert [(v["id"], v["date"], v["first"], v["views"]) for v in rep["videos"]] == [
+        ("A", "2026-12-01", "蠍座", 10), ("B", "2026-12-02", "獅子座", 0)]
+    assert rep["channel"] == {"subscribers": 3, "views": 10}

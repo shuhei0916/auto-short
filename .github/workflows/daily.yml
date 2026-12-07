@@ -1,11 +1,13 @@
 name: daily
 
-# 12:00 UTC = 21:00 JST. The video is scheduled for the next free slot
-# (normally 15:00 UTC = 00:00 JST). GitHub may start cron runs late; the slot
-# logic copes with that.
+# 12:00 UTC = 21:00 JST, plus two backup runs because GitHub's cron often fires
+# hours late or not at all. Each run fills free slots (15:00 / 23:00 UTC) up to
+# ~40 h ahead, at most 2; a run that finds the queue full uploads nothing.
 on:
   schedule:
     - cron: "0 12 * * *"
+    - cron: "17 2 * * *"
+    - cron: "17 19 * * *"
   workflow_dispatch:
     inputs:
       count:

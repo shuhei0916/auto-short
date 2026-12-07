@@ -2,9 +2,14 @@ name: fortune
 
 # Daily fortune short for the 運勢バトル占い channel. Separate from daily.yml
 # (Bounce Theory): its own token secret, its own history folder.
-# 13:30 UTC = 22:30 JST. The video is scheduled for 07:00 JST the next morning.
+# GitHub's cron often fires ~8 h late or not at all, so it runs three times a day.
+# Every run makes sure today and tomorrow have a video (today's is published at once
+# if 07:00 JST has passed); later runs of the same day find nothing to do.
+# 00:17 / 06:17 / 13:30 UTC = 09:17 / 15:17 / 22:30 JST.
 on:
   schedule:
+    - cron: "17 0 * * *"
+    - cron: "17 6 * * *"
     - cron: "30 13 * * *"
   workflow_dispatch:
 
@@ -39,12 +44,17 @@ jobs:
       - name: Render and schedule
         if: env.FORTUNE_YT_TOKEN_JSON != ''
         run: python -m autoshort fortune daily
+      - name: Collect analytics
+        if: always() && env.FORTUNE_YT_TOKEN_JSON != ''
+        continue-on-error: true
+        run: python -m autoshort fortune analytics
       - name: Commit history
         if: always() && env.FORTUNE_YT_TOKEN_JSON != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add fortune_history
+          mkdir -p fortune_analytics
+          git add fortune_history fortune_analytics
           git diff --cached --quiet || git commit -m "fortune: daily upload [skip ci]"
           git pull --rebase
           git push

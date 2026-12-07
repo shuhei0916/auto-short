@@ -53,6 +53,24 @@ BLURBS = {
 }
 
 
+# Keep the queue filled this far ahead so a late or missing cron run never leaves a slot empty.
+QUEUE_AHEAD_HOURS = 40
+
+
+def due_slots(now, count: int, taken=frozenset(), ahead_hours: int = QUEUE_AHEAD_HOURS) -> list:
+    """Free publish slots within the next `ahead_hours`, at most `count`.
+
+    The daily workflow runs several times a day as a backup; runs after the first
+    find the queue full and add nothing, so the posting rate stays at 2 a day.
+    """
+    from datetime import timedelta
+
+    from .schedule import next_slots
+
+    limit = now + timedelta(hours=ahead_hours)
+    return [s for s in next_slots(now, count, taken=taken) if s <= limit]
+
+
 def format_for(seed: int) -> str:
     """Formats alternate by seed so each gets equal exposure for comparison."""
     return FORMATS[seed % len(FORMATS)]
@@ -152,7 +170,7 @@ def main() -> None:
     lb.add_argument("--out", type=Path, default=Path("preview"))
 
     ft = sub.add_parser("fortune", help="daily fortune short for the 運勢バトル占い channel")
-    ft.add_argument("action", choices=["daily", "make", "auth"])
+    ft.add_argument("action", choices=["daily", "make", "auth", "analytics"])
     ft.add_argument("--date", help="YYYY-MM-DD for make (default: next publish date)")
     ft.add_argument("--out", type=Path, default=Path("out"))
     ft.add_argument("--no-upload", action="store_true")
@@ -175,10 +193,12 @@ def main() -> None:
     elif a.cmd == "daily":
         from datetime import datetime, timezone
 
-        from .schedule import next_seed, next_slots, taken_slots, to_rfc3339
+        from .schedule import next_seed, taken_slots, to_rfc3339
 
         seed = next_seed(HISTORY_DIR)
-        slots = next_slots(datetime.now(timezone.utc), a.count, taken=taken_slots(HISTORY_DIR))
+        slots = due_slots(datetime.now(timezone.utc), a.count, taken=taken_slots(HISTORY_DIR))
+        if not slots:
+            print(f"Queue already filled for the next {QUEUE_AHEAD_HOURS} h; nothing to do.")
         for i, slot in enumerate(slots):
             video = make(seed + i, a.out)
             if not a.no_upload:
@@ -197,6 +217,8 @@ def main() -> None:
 
         if a.action == "auth":
             fortune.auth()
+        elif a.action == "analytics":
+            fortune.collect_analytics()
         elif a.action == "make":
             d = date.fromisoformat(a.date) if a.date else fortune.jst_date(fortune.publish_slot(datetime.now(timezone.utc)))
             fortune.make(d, a.out, a.out / "fortune_history")
