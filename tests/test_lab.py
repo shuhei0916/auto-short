@@ -18,8 +18,8 @@ def sim_for(fmt):
     return _cache[fmt]
 
 
-def test_fifteen_lab_formats_and_only_the_adopted_ones_in_the_daily_rotation():
-    assert len(LAB_FORMATS) == len(set(LAB_FORMATS)) == 15
+def test_sixteen_lab_formats_and_only_the_adopted_ones_in_the_daily_rotation():
+    assert len(LAB_FORMATS) == len(set(LAB_FORMATS)) == 16
     assert set(LAB_FORMATS) & set(FORMATS) == {"many_rings", "shrinking_circle", "sword"}
     assert set(WINNER_FORMATS) <= set(LAB_FORMATS)
 
@@ -138,3 +138,34 @@ def test_sword_tip_first_cuts_and_hilt_first_bounces():
     assert first_contact(math.pi / 2) == "cut"  # tip pointing straight down
     assert first_contact(-math.pi / 2) == "bounce"  # hilt down
     assert first_contact(0.0) == "bounce"  # flat
+
+
+def test_merge_drop_only_merges_equal_pieces_and_conserves_value():
+    s = sim_for("merge_drop")
+    info = s.info
+    # every merge takes two pieces of one tier and makes one of the next tier
+    dropped = sum(2 ** (k + 1) for k in info["drops"])
+    for m in info["merges"]:
+        assert m["into"] == m["tier"] + 1
+    # value on the board = value dropped (merging 2+2 -> 4 keeps the sum)
+    final = info["final_pieces"]
+    assert sum(2 ** (p["tier"] + 1) for p in final) == dropped
+
+
+def test_merge_drop_ends_when_the_giant_orb_forms():
+    s = sim_for("merge_drop")
+    info = s.info
+    top = info["top_tier"]
+    assert max(m["into"] for m in info["merges"]) == top
+    first_top = min(m["t"] for m in info["merges"] if m["into"] == top)
+    assert first_top == pytest.approx(s.finish_t)
+    assert all(m["into"] < top for m in info["merges"] if m["t"] < s.finish_t)
+
+
+def test_merge_drop_pieces_stay_inside_the_jar():
+    s = sim_for("merge_drop")
+    x0, x1, floor = s.info["jar"]
+    for frame in s.info["frames"][:: FPS // 4]:
+        for x, y, r, tier in frame:
+            assert x0 - 2 <= x - r and x + r <= x1 + 2
+            assert y + r <= floor + 2
