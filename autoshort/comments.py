@@ -1,11 +1,14 @@
 """Collects viewer comments into <analytics dir>/comments.json (read by the weekly report).
 
-Uses commentThreads.list per video, which the youtube.readonly scope already allows.
+commentThreads.list needs the youtube.force-ssl scope, which our OAuth tokens do not
+have (youtube.readonly gets 403 insufficientPermissions). Public comments can instead
+be read with a plain API key: set YT_API_KEY. Without it nothing is fetched.
 Only videos whose statistics show comments are queried, to save API quota.
 """
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 
@@ -80,10 +83,16 @@ def _log_hidden(youtube, ids: list[str], stats: dict) -> None:
                   f"madeForKids={st.get('madeForKids')}, selfDeclared={st.get('selfDeclaredMadeForKids')})")
 
 
-def collect(youtube, metas: list[dict], stats: dict, today: str, out_dir: Path) -> Path:
+def collect(youtube, metas: list[dict], stats: dict, today: str, out_dir: Path) -> Path | None:
+    key = os.environ.get("YT_API_KEY")
+    if not key:
+        print("comments: YT_API_KEY not set; skipped (OAuth token lacks the comments scope)")
+        return None
+    from googleapiclient.discovery import build
+
     me = youtube.channels().list(part="id", mine=True).execute()["items"][0]["id"]
     ids = [vid for vid, s in stats.items() if s.get("comments")]
-    rows = fetch_rows(youtube, ids, me)
+    rows = fetch_rows(build("youtube", "v3", developerKey=key), ids, me)
     _log_hidden(youtube, [v for v in ids if not any(r["video"] == v for r in rows)], stats)
     rep = build_comments(metas, rows, today)
     out_dir.mkdir(parents=True, exist_ok=True)
