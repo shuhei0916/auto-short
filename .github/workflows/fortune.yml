@@ -47,6 +47,8 @@ jobs:
       - name: Collect analytics
         if: always() && env.FORTUNE_YT_TOKEN_JSON != ''
         continue-on-error: true
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: python -m autoshort fortune analytics
       - name: Commit history
         if: always() && env.FORTUNE_YT_TOKEN_JSON != ''
