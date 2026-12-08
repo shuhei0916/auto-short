@@ -1,8 +1,8 @@
 {
   "generated": "2026-12-08",
   "channel": {
-    "subscribers": 108,
-    "views": 134568
+    "subscribers": 109,
+    "views": 134664
   },
   "videos": [
     {
@@ -141,7 +141,7 @@
       "views": 1373,
       "likes": 11,
       "comments": 0,
-      "avg_view_pct": 84.0,
+      "avg_view_pct": 83.9,
       "avg_view_s": 23.0,
       "subs_gained": 1
     },
@@ -449,8 +449,8 @@
       "views": 1534,
       "likes": 19,
       "comments": 1,
-      "avg_view_pct": 84.4,
-      "avg_view_s": 21.0,
+      "avg_view_pct": 84.6,
+      "avg_view_s": 22.0,
       "subs_gained": 1
     },
     {
@@ -491,7 +491,7 @@
       "views": 1403,
       "likes": 8,
       "comments": 0,
-      "avg_view_pct": 89.2,
+      "avg_view_pct": 89.4,
       "avg_view_s": 18.0,
       "subs_gained": 0
     },
@@ -519,7 +519,7 @@
       "views": 1313,
       "likes": 7,
       "comments": 0,
-      "avg_view_pct": 58.5,
+      "avg_view_pct": 58.6,
       "avg_view_s": 16.0,
       "subs_gained": 1
     },
@@ -544,12 +544,12 @@
       "title": "How many bounces until it fills the circle? #shorts",
       "published": "2026-12-04T15:00:00Z",
       "url": "https://youtube.com/shorts/WQGX_r6l_bA",
-      "views": 1285,
+      "views": 1293,
       "likes": 15,
       "comments": 2,
-      "avg_view_pct": 127.0,
+      "avg_view_pct": 125.8,
       "avg_view_s": 39.0,
-      "subs_gained": 1
+      "subs_gained": 2
     },
     {
       "id": "NxrFEjVp-UY",
@@ -558,10 +558,10 @@
       "title": "Where will 110 balls land? Guess the shape #shorts",
       "published": "2026-12-04T23:00:00Z",
       "url": "https://youtube.com/shorts/NxrFEjVp-UY",
-      "views": 1396,
+      "views": 1397,
       "likes": 5,
       "comments": 1,
-      "avg_view_pct": 73.0,
+      "avg_view_pct": 72.9,
       "avg_view_s": 16.0,
       "subs_gained": 5
     },
@@ -572,7 +572,7 @@
       "title": "Guess how long until it escapes (10 rings) #shorts",
       "published": "2026-12-05T15:00:00Z",
       "url": "https://youtube.com/shorts/6sVwVI3X7Pg",
-      "views": 1185,
+      "views": 1187,
       "likes": 15,
       "comments": 0,
       "avg_view_pct": 69.7,
@@ -586,12 +586,12 @@
       "title": "How many bounces until it fills the circle? #shorts",
       "published": "2026-12-05T23:00:00Z",
       "url": "https://youtube.com/shorts/ZdyLS1NnBug",
-      "views": 7701,
+      "views": 7703,
       "likes": 31,
       "comments": 1,
-      "avg_view_pct": 84.7,
-      "avg_view_s": 18.0,
-      "subs_gained": 1
+      "avg_view_pct": 89.2,
+      "avg_view_s": 19.0,
+      "subs_gained": 3
     },
     {
       "id": "7bx7LuWICmY",
@@ -600,12 +600,12 @@
       "title": "90 balls, one peg board - which slot wins? #shorts",
       "published": "2026-12-06T15:00:00Z",
       "url": "https://youtube.com/shorts/7bx7LuWICmY",
-      "views": 1552,
+      "views": 1565,
       "likes": 13,
       "comments": 1,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null
+      "avg_view_pct": 69.6,
+      "avg_view_s": 17.0,
+      "subs_gained": 1
     },
     {
       "id": "Hhcc5msyOhA",
@@ -614,12 +614,12 @@
       "title": "7 rings vs 1 ball - how long does it take? #shorts",
       "published": "2026-12-06T23:00:00Z",
       "url": "https://youtube.com/shorts/Hhcc5msyOhA",
-      "views": 1141,
+      "views": 1150,
       "likes": 8,
       "comments": 0,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null
+      "avg_view_pct": 89.8,
+      "avg_view_s": 19.0,
+      "subs_gained": 1
     },
     {
       "id": "EgRrY-GsqXM",
@@ -628,7 +628,7 @@
       "title": "The ball grows every bounce - guess the final count #shorts",
       "published": "2026-12-07T15:00:00Z",
       "url": "https://youtube.com/shorts/EgRrY-GsqXM",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0,
       "avg_view_pct": null,
@@ -642,8 +642,8 @@
       "title": "The circle shrinks every bounce - until POP #shorts",
       "published": "2026-12-08T15:00:00Z",
       "url": "https://youtube.com/shorts/vKOExiqqbXI",
-      "views": 0,
-      "likes": 0,
+      "views": 1048,
+      "likes": 8,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -695,25 +695,25 @@
   "by_format": {
     "ring_escape": {
       "videos": 17,
-      "views": 54985,
-      "avg_view_pct": 85.7,
-      "subs_gained": 67
+      "views": 54996,
+      "avg_view_pct": 85.8,
+      "subs_gained": 68
     },
     "ball_grow": {
       "videos": 16,
-      "views": 62888,
-      "avg_view_pct": 93.3,
-      "subs_gained": 68
+      "views": 62899,
+      "avg_view_pct": 93.8,
+      "subs_gained": 71
     },
     "plinko": {
       "videos": 13,
-      "views": 17763,
-      "avg_view_pct": 78.9,
-      "subs_gained": 14
+      "views": 17777,
+      "avg_view_pct": 78.1,
+      "subs_gained": 15
     },
     "shrinking_circle": {
       "videos": 1,
-      "views": 0,
+      "views": 1048,
       "avg_view_pct": null,
       "subs_gained": 0
     },
