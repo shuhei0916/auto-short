@@ -2,7 +2,7 @@
   "generated": "2026-12-08",
   "channel": {
     "subscribers": 108,
-    "views": 134445
+    "views": 134568
   },
   "videos": [
     {
@@ -222,7 +222,7 @@
       "title": "Can the ball escape 7 spinning rings? #shorts",
       "published": "2026-11-18T23:00:00Z",
       "url": "https://youtube.com/shorts/WIRreBhogGA",
-      "views": 23531,
+      "views": 23534,
       "likes": 300,
       "comments": 0,
       "avg_view_pct": 83.6,
@@ -544,7 +544,7 @@
       "title": "How many bounces until it fills the circle? #shorts",
       "published": "2026-12-04T15:00:00Z",
       "url": "https://youtube.com/shorts/WQGX_r6l_bA",
-      "views": 1276,
+      "views": 1281,
       "likes": 15,
       "comments": 2,
       "avg_view_pct": 126.4,
@@ -558,7 +558,7 @@
       "title": "Where will 110 balls land? Guess the shape #shorts",
       "published": "2026-12-04T23:00:00Z",
       "url": "https://youtube.com/shorts/NxrFEjVp-UY",
-      "views": 1389,
+      "views": 1392,
       "likes": 5,
       "comments": 1,
       "avg_view_pct": 72.9,
@@ -572,7 +572,7 @@
       "title": "Guess how long until it escapes (10 rings) #shorts",
       "published": "2026-12-05T15:00:00Z",
       "url": "https://youtube.com/shorts/6sVwVI3X7Pg",
-      "views": 1181,
+      "views": 1184,
       "likes": 15,
       "comments": 0,
       "avg_view_pct": 69.7,
@@ -586,7 +586,7 @@
       "title": "How many bounces until it fills the circle? #shorts",
       "published": "2026-12-05T23:00:00Z",
       "url": "https://youtube.com/shorts/ZdyLS1NnBug",
-      "views": 7682,
+      "views": 7695,
       "likes": 31,
       "comments": 1,
       "avg_view_pct": 84.7,
@@ -600,7 +600,7 @@
       "title": "90 balls, one peg board - which slot wins? #shorts",
       "published": "2026-12-06T15:00:00Z",
       "url": "https://youtube.com/shorts/7bx7LuWICmY",
-      "views": 1517,
+      "views": 1537,
       "likes": 13,
       "comments": 1,
       "avg_view_pct": null,
@@ -615,7 +615,7 @@
       "published": "2026-12-06T23:00:00Z",
       "url": "https://youtube.com/shorts/Hhcc5msyOhA",
       "views": 1119,
-      "likes": 7,
+      "likes": 8,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -662,24 +662,38 @@
       "avg_view_pct": null,
       "avg_view_s": null,
       "subs_gained": null
+    },
+    {
+      "id": "Mell0dqa0jU",
+      "seed": 55,
+      "format": "elimination",
+      "title": "Comment your colour before it ends #shorts",
+      "published": "2026-12-09T15:00:00Z",
+      "url": "https://youtube.com/shorts/Mell0dqa0jU",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null
     }
   ],
   "by_format": {
     "ring_escape": {
       "videos": 16,
-      "views": 54956,
+      "views": 54962,
       "avg_view_pct": 85.7,
       "subs_gained": 67
     },
     "ball_grow": {
       "videos": 16,
-      "views": 62860,
+      "views": 62878,
       "avg_view_pct": 93.3,
       "subs_gained": 68
     },
     "plinko": {
       "videos": 13,
-      "views": 17721,
+      "views": 17744,
       "avg_view_pct": 78.9,
       "subs_gained": 14
     },
@@ -690,6 +704,12 @@
       "subs_gained": 0
     },
     "sword": {
+      "videos": 1,
+      "views": 0,
+      "avg_view_pct": null,
+      "subs_gained": 0
+    },
+    "elimination": {
       "videos": 1,
       "views": 0,
       "avg_view_pct": null,
