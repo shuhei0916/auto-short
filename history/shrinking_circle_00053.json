@@ -1,0 +1,29 @@
+{
+  "format": "shrinking_circle",
+  "seed": 53,
+  "title": "The circle shrinks every bounce - until POP #shorts",
+  "description": "Every bounce shrinks the circle and leaves a ring behind. It ends when there is no room left.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "NO ROOM LEFT IN 3... 2...",
+  "duration": 21.1,
+  "finish_t": 18.67,
+  "bounces": 98,
+  "params": {
+    "attempt": 0,
+    "ball_r": 22.0
+  },
+  "uploaded": {
+    "id": "vKOExiqqbXI",
+    "url": "https://youtube.com/shorts/vKOExiqqbXI",
+    "at": "2026-12-08T01:04:03.786515+00:00",
+    "privacy": "private",
+    "publish_at": "2026-12-08T15:00:00Z"
+  }
+}
