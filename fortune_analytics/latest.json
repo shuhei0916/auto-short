@@ -2,7 +2,7 @@
   "generated": "2026-12-09",
   "channel": {
     "subscribers": 3,
-    "views": 1681
+    "views": 1842
   },
   "videos": [
     {
@@ -79,8 +79,8 @@
       "views": 276,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": 65.2,
-      "avg_view_s": 22.0,
+      "avg_view_pct": 64.5,
+      "avg_view_s": 21.0,
       "subs_gained": 0,
       "date": "2026-12-06",
       "first": "おうし座"
@@ -95,8 +95,8 @@
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": 82.1,
-      "avg_view_s": 27.0,
+      "avg_view_pct": 85.0,
+      "avg_view_s": 28.0,
       "subs_gained": 0,
       "date": "2026-12-07",
       "first": "しし座"
@@ -111,9 +111,9 @@
       "views": 22,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null,
+      "avg_view_pct": 85.2,
+      "avg_view_s": 28.0,
+      "subs_gained": 0,
       "date": "2026-12-08",
       "first": "いて座"
     },
@@ -124,7 +124,7 @@
       "title": "【12星座占い】12月9日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-08T22:00:00Z",
       "url": "https://youtube.com/shorts/jpGXMkZz2Ug",
-      "views": 159,
+      "views": 164,
       "likes": 1,
       "comments": 0,
       "avg_view_pct": null,
@@ -148,13 +148,29 @@
       "subs_gained": null,
       "date": "2026-12-10",
       "first": "さそり座"
+    },
+    {
+      "id": "3DbdW5YKg-s",
+      "seed": 20261211,
+      "format": "fortune_war",
+      "title": "【12星座占い】12月11日の運勢ランキング 1位は…？ #shorts",
+      "published": "2026-12-10T22:00:00Z",
+      "url": "https://youtube.com/shorts/3DbdW5YKg-s",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null,
+      "date": "2026-12-11",
+      "first": "ふたご座"
     }
   ],
   "by_format": {
     "fortune_war": {
-      "videos": 9,
-      "views": 1842,
-      "avg_view_pct": 63.6,
+      "videos": 10,
+      "views": 1847,
+      "avg_view_pct": 63.8,
       "subs_gained": 3
     }
   },
@@ -198,6 +214,12 @@
     {
       "day": "2026-12-06",
       "views": 9,
+      "subscribersGained": 0,
+      "subscribersLost": 0
+    },
+    {
+      "day": "2026-12-07",
+      "views": 10,
       "subscribersGained": 0,
       "subscribersLost": 0
     }
