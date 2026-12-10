@@ -1,0 +1,29 @@
+{
+  "format": "shrinking_circle",
+  "seed": 60,
+  "title": "How many bounces until there is no room? #shorts",
+  "description": "Every bounce shrinks the circle and leaves a ring behind. It ends when there is no room left.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "HOW LONG UNTIL IT POPS?",
+  "duration": 20.63,
+  "finish_t": 18.21,
+  "bounces": 117,
+  "params": {
+    "attempt": 0,
+    "ball_r": 22.0
+  },
+  "uploaded": {
+    "id": "MIhQX3r9LW0",
+    "url": "https://youtube.com/shorts/MIhQX3r9LW0",
+    "at": "2026-12-10T08:20:45.841444+00:00",
+    "privacy": "private",
+    "publish_at": "2026-12-11T23:00:00Z"
+  }
+}

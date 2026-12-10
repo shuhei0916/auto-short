@@ -1,8 +1,8 @@
 {
   "generated": "2026-12-10",
   "channel": {
-    "subscribers": 124,
-    "views": 137840
+    "subscribers": 126,
+    "views": 146397
   },
   "videos": [
     {
@@ -544,7 +544,7 @@
       "title": "How many bounces until it fills the circle? #shorts",
       "published": "2026-12-04T15:00:00Z",
       "url": "https://youtube.com/shorts/WQGX_r6l_bA",
-      "views": 1299,
+      "views": 1301,
       "likes": 15,
       "comments": 2,
       "avg_view_pct": 124.8,
@@ -575,7 +575,7 @@
       "views": 1198,
       "likes": 15,
       "comments": 0,
-      "avg_view_pct": 69.7,
+      "avg_view_pct": 69.6,
       "avg_view_s": 23.0,
       "subs_gained": 2
     },
@@ -589,7 +589,7 @@
       "views": 7734,
       "likes": 33,
       "comments": 1,
-      "avg_view_pct": 89.3,
+      "avg_view_pct": 89.4,
       "avg_view_s": 19.0,
       "subs_gained": 3
     },
@@ -600,7 +600,7 @@
       "title": "90 balls, one peg board - which slot wins? #shorts",
       "published": "2026-12-06T15:00:00Z",
       "url": "https://youtube.com/shorts/7bx7LuWICmY",
-      "views": 1610,
+      "views": 1611,
       "likes": 13,
       "comments": 1,
       "avg_view_pct": 70.5,
@@ -614,7 +614,7 @@
       "title": "7 rings vs 1 ball - how long does it take? #shorts",
       "published": "2026-12-06T23:00:00Z",
       "url": "https://youtube.com/shorts/Hhcc5msyOhA",
-      "views": 1180,
+      "views": 1183,
       "likes": 9,
       "comments": 0,
       "avg_view_pct": 89.5,
@@ -628,7 +628,7 @@
       "title": "The ball grows every bounce - guess the final count #shorts",
       "published": "2026-12-07T15:00:00Z",
       "url": "https://youtube.com/shorts/EgRrY-GsqXM",
-      "views": 21,
+      "views": 22,
       "likes": 0,
       "comments": 0,
       "avg_view_pct": null,
@@ -642,7 +642,7 @@
       "title": "The circle shrinks every bounce - until POP #shorts",
       "published": "2026-12-08T15:00:00Z",
       "url": "https://youtube.com/shorts/vKOExiqqbXI",
-      "views": 1125,
+      "views": 1136,
       "likes": 8,
       "comments": 0,
       "avg_view_pct": null,
@@ -656,8 +656,8 @@
       "title": "Tip first it cuts, hilt first it bounces (5 bands) #shorts",
       "published": "2026-12-08T23:00:00Z",
       "url": "https://youtube.com/shorts/ayufgiH-A5Q",
-      "views": 12138,
-      "likes": 164,
+      "views": 16102,
+      "likes": 201,
       "comments": 5,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -670,7 +670,7 @@
       "title": "Comment your colour before it ends #shorts",
       "published": "2026-12-09T15:00:00Z",
       "url": "https://youtube.com/shorts/Mell0dqa0jU",
-      "views": 1053,
+      "views": 1118,
       "likes": 2,
       "comments": 0,
       "avg_view_pct": null,
@@ -684,7 +684,7 @@
       "title": "Can the ball escape 10 spinning rings? #shorts",
       "published": "2026-12-09T23:00:00Z",
       "url": "https://youtube.com/shorts/J_sfvvtHDQo",
-      "views": 829,
+      "views": 1085,
       "likes": 11,
       "comments": 0,
       "avg_view_pct": null,
@@ -732,42 +732,56 @@
       "avg_view_pct": null,
       "avg_view_s": null,
       "subs_gained": null
+    },
+    {
+      "id": "MIhQX3r9LW0",
+      "seed": 60,
+      "format": "shrinking_circle",
+      "title": "How many bounces until there is no room? #shorts",
+      "published": "2026-12-11T23:00:00Z",
+      "url": "https://youtube.com/shorts/MIhQX3r9LW0",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null
     }
   ],
   "by_format": {
     "ring_escape": {
       "videos": 17,
-      "views": 55868,
+      "views": 56127,
       "avg_view_pct": 85.8,
       "subs_gained": 68
     },
     "ball_grow": {
       "videos": 17,
-      "views": 62960,
+      "views": 62963,
       "avg_view_pct": 93.8,
       "subs_gained": 71
     },
     "plinko": {
       "videos": 14,
-      "views": 17832,
+      "views": 17833,
       "avg_view_pct": 78.1,
       "subs_gained": 15
     },
     "shrinking_circle": {
-      "videos": 1,
-      "views": 1125,
+      "videos": 2,
+      "views": 1136,
       "avg_view_pct": null,
       "subs_gained": 0
     },
     "sword": {
       "videos": 1,
-      "views": 12138,
+      "views": 16102,
       "avg_view_pct": null,
       "subs_gained": 0
     },
     "elimination": {
       "videos": 1,
-      "views": 1053,
+      "views": 1118,
       "avg_view_pct": null,
       "subs_gained": 0
     },
