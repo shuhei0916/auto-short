@@ -1,8 +1,8 @@
 {
   "generated": "2026-12-11",
   "channel": {
-    "subscribers": 129,
-    "views": 160073
+    "subscribers": 131,
+    "views": 161670
   },
   "videos": [
     {
@@ -222,7 +222,7 @@
       "title": "Can the ball escape 7 spinning rings? #shorts",
       "published": "2026-11-18T23:00:00Z",
       "url": "https://youtube.com/shorts/WIRreBhogGA",
-      "views": 23534,
+      "views": 23535,
       "likes": 300,
       "comments": 0,
       "avg_view_pct": 83.6,
@@ -572,7 +572,7 @@
       "title": "Guess how long until it escapes (10 rings) #shorts",
       "published": "2026-12-05T15:00:00Z",
       "url": "https://youtube.com/shorts/6sVwVI3X7Pg",
-      "views": 1200,
+      "views": 1199,
       "likes": 15,
       "comments": 0,
       "avg_view_pct": 69.5,
@@ -628,7 +628,7 @@
       "title": "The ball grows every bounce - guess the final count #shorts",
       "published": "2026-12-07T15:00:00Z",
       "url": "https://youtube.com/shorts/EgRrY-GsqXM",
-      "views": 35,
+      "views": 32,
       "likes": 0,
       "comments": 0,
       "avg_view_pct": 78.8,
@@ -642,7 +642,7 @@
       "title": "The circle shrinks every bounce - until POP #shorts",
       "published": "2026-12-08T15:00:00Z",
       "url": "https://youtube.com/shorts/vKOExiqqbXI",
-      "views": 1152,
+      "views": 1170,
       "likes": 9,
       "comments": 0,
       "avg_view_pct": 87.0,
@@ -656,8 +656,8 @@
       "title": "Tip first it cuts, hilt first it bounces (5 bands) #shorts",
       "published": "2026-12-08T23:00:00Z",
       "url": "https://youtube.com/shorts/ayufgiH-A5Q",
-      "views": 21040,
-      "likes": 227,
+      "views": 21085,
+      "likes": 228,
       "comments": 5,
       "avg_view_pct": 93.0,
       "avg_view_s": 31.0,
@@ -670,7 +670,7 @@
       "title": "Comment your colour before it ends #shorts",
       "published": "2026-12-09T15:00:00Z",
       "url": "https://youtube.com/shorts/Mell0dqa0jU",
-      "views": 1131,
+      "views": 1138,
       "likes": 2,
       "comments": 0,
       "avg_view_pct": null,
@@ -684,8 +684,8 @@
       "title": "Can the ball escape 10 spinning rings? #shorts",
       "published": "2026-12-09T23:00:00Z",
       "url": "https://youtube.com/shorts/J_sfvvtHDQo",
-      "views": 1151,
-      "likes": 12,
+      "views": 1169,
+      "likes": 13,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -698,8 +698,8 @@
       "title": "How many bounces until it fills the circle? #shorts",
       "published": "2026-12-10T15:00:00Z",
       "url": "https://youtube.com/shorts/guk4FnGVsl8",
-      "views": 1131,
-      "likes": 16,
+      "views": 1175,
+      "likes": 17,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -712,7 +712,7 @@
       "title": "Where will 110 balls land? Guess the shape #shorts",
       "published": "2026-12-10T23:00:00Z",
       "url": "https://youtube.com/shorts/1fT4ekJX7h8",
-      "views": 1095,
+      "views": 1117,
       "likes": 9,
       "comments": 0,
       "avg_view_pct": null,
@@ -726,8 +726,8 @@
       "title": "120 rings vs 1 ball #shorts",
       "published": "2026-12-11T15:00:00Z",
       "url": "https://youtube.com/shorts/GEaYX4KtOoU",
-      "views": 0,
-      "likes": 0,
+      "views": 899,
+      "likes": 6,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -779,43 +779,43 @@
   "by_format": {
     "ring_escape": {
       "videos": 17,
-      "views": 56202,
+      "views": 56220,
       "avg_view_pct": 85.8,
       "subs_gained": 68
     },
     "ball_grow": {
       "videos": 17,
-      "views": 64119,
+      "views": 64160,
       "avg_view_pct": 93.8,
       "subs_gained": 71
     },
     "plinko": {
       "videos": 14,
-      "views": 18940,
+      "views": 18962,
       "avg_view_pct": 78.1,
       "subs_gained": 15
     },
     "shrinking_circle": {
       "videos": 2,
-      "views": 1152,
+      "views": 1170,
       "avg_view_pct": 87.0,
       "subs_gained": 1
     },
     "sword": {
       "videos": 2,
-      "views": 21040,
+      "views": 21085,
       "avg_view_pct": 93.0,
       "subs_gained": 3
     },
     "elimination": {
       "videos": 2,
-      "views": 1131,
+      "views": 1138,
       "avg_view_pct": null,
       "subs_gained": 0
     },
     "many_rings": {
       "videos": 1,
-      "views": 0,
+      "views": 899,
       "avg_view_pct": null,
       "subs_gained": 0
     }
