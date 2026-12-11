@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "channel": {
     "subscribers": 6,
-    "views": 3077
+    "views": 3161
   },
   "videos": [
     {
@@ -108,7 +108,7 @@
       "title": "【12星座占い】12月8日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-07T22:00:00Z",
       "url": "https://youtube.com/shorts/Yjrb8J1IXG8",
-      "views": 22,
+      "views": 23,
       "likes": 0,
       "comments": 0,
       "avg_view_pct": 71.8,
@@ -124,7 +124,7 @@
       "title": "【12星座占い】12月9日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-08T22:00:00Z",
       "url": "https://youtube.com/shorts/jpGXMkZz2Ug",
-      "views": 168,
+      "views": 171,
       "likes": 1,
       "comments": 0,
       "avg_view_pct": 61.6,
@@ -140,7 +140,7 @@
       "title": "【12星座占い】12月10日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-09T22:00:00Z",
       "url": "https://youtube.com/shorts/-EiWFGGgys8",
-      "views": 1307,
+      "views": 1311,
       "likes": 5,
       "comments": 0,
       "avg_view_pct": null,
@@ -156,8 +156,8 @@
       "title": "【12星座占い】12月11日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-10T22:00:00Z",
       "url": "https://youtube.com/shorts/3DbdW5YKg-s",
-      "views": 0,
-      "likes": 0,
+      "views": 890,
+      "likes": 2,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -185,7 +185,7 @@
   "by_format": {
     "fortune_war": {
       "videos": 11,
-      "views": 3161,
+      "views": 4059,
       "avg_view_pct": 63.2,
       "subs_gained": 3
     }
