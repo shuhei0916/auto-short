@@ -79,7 +79,7 @@
       "views": 279,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": 64.5,
+      "avg_view_pct": 64.0,
       "avg_view_s": 21.0,
       "subs_gained": 0,
       "date": "2026-12-06",
@@ -127,8 +127,8 @@
       "views": 171,
       "likes": 1,
       "comments": 0,
-      "avg_view_pct": 61.6,
-      "avg_view_s": 20.0,
+      "avg_view_pct": 65.0,
+      "avg_view_s": 22.0,
       "subs_gained": 0,
       "date": "2026-12-09",
       "first": "おとめ座"
@@ -140,12 +140,12 @@
       "title": "【12星座占い】12月10日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-09T22:00:00Z",
       "url": "https://youtube.com/shorts/-EiWFGGgys8",
-      "views": 1312,
+      "views": 1313,
       "likes": 5,
       "comments": 0,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null,
+      "avg_view_pct": 68.0,
+      "avg_view_s": 23.0,
+      "subs_gained": 1,
       "date": "2026-12-10",
       "first": "さそり座"
     },
@@ -156,7 +156,7 @@
       "title": "【12星座占い】12月11日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-10T22:00:00Z",
       "url": "https://youtube.com/shorts/3DbdW5YKg-s",
-      "views": 991,
+      "views": 1078,
       "likes": 4,
       "comments": 0,
       "avg_view_pct": null,
@@ -172,8 +172,8 @@
       "title": "【12星座占い】12月12日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-11T22:00:00Z",
       "url": "https://youtube.com/shorts/oqdb9kyla48",
-      "views": 0,
-      "likes": 0,
+      "views": 416,
+      "likes": 1,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -201,9 +201,9 @@
   "by_format": {
     "fortune_war": {
       "videos": 12,
-      "views": 4161,
-      "avg_view_pct": 63.2,
-      "subs_gained": 3
+      "views": 4665,
+      "avg_view_pct": 65.3,
+      "subs_gained": 4
     }
   },
   "by_day": [
@@ -260,6 +260,12 @@
       "views": 176,
       "subscribersGained": 0,
       "subscribersLost": 1
+    },
+    {
+      "day": "2026-12-09",
+      "views": 1182,
+      "subscribersGained": 3,
+      "subscribersLost": 0
     }
   ]
 }
