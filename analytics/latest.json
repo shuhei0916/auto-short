@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "channel": {
     "subscribers": 129,
     "views": 156453
@@ -250,7 +250,7 @@
       "title": "The ball grows every bounce - guess the final count #shorts",
       "published": "2026-11-23T15:00:00Z",
       "url": "https://youtube.com/shorts/pR9XIFW3IlA",
-      "views": 7802,
+      "views": 7804,
       "likes": 92,
       "comments": 0,
       "avg_view_pct": 110.5,
@@ -547,7 +547,7 @@
       "views": 1306,
       "likes": 15,
       "comments": 2,
-      "avg_view_pct": 124.8,
+      "avg_view_pct": 124.4,
       "avg_view_s": 38.0,
       "subs_gained": 2
     },
@@ -561,8 +561,8 @@
       "views": 1405,
       "likes": 5,
       "comments": 1,
-      "avg_view_pct": 72.8,
-      "avg_view_s": 16.0,
+      "avg_view_pct": 72.6,
+      "avg_view_s": 15.0,
       "subs_gained": 5
     },
     {
@@ -575,7 +575,7 @@
       "views": 1199,
       "likes": 15,
       "comments": 0,
-      "avg_view_pct": 69.6,
+      "avg_view_pct": 69.5,
       "avg_view_s": 23.0,
       "subs_gained": 2
     },
@@ -603,7 +603,7 @@
       "views": 1615,
       "likes": 13,
       "comments": 1,
-      "avg_view_pct": 70.5,
+      "avg_view_pct": 70.7,
       "avg_view_s": 17.0,
       "subs_gained": 1
     },
@@ -614,10 +614,10 @@
       "title": "7 rings vs 1 ball - how long does it take? #shorts",
       "published": "2026-12-06T23:00:00Z",
       "url": "https://youtube.com/shorts/Hhcc5msyOhA",
-      "views": 1186,
+      "views": 1188,
       "likes": 9,
       "comments": 0,
-      "avg_view_pct": 89.5,
+      "avg_view_pct": 89.6,
       "avg_view_s": 19.0,
       "subs_gained": 1
     },
@@ -628,12 +628,12 @@
       "title": "The ball grows every bounce - guess the final count #shorts",
       "published": "2026-12-07T15:00:00Z",
       "url": "https://youtube.com/shorts/EgRrY-GsqXM",
-      "views": 30,
+      "views": 31,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null
+      "avg_view_pct": 78.8,
+      "avg_view_s": 19.0,
+      "subs_gained": 0
     },
     {
       "id": "vKOExiqqbXI",
@@ -642,12 +642,12 @@
       "title": "The circle shrinks every bounce - until POP #shorts",
       "published": "2026-12-08T15:00:00Z",
       "url": "https://youtube.com/shorts/vKOExiqqbXI",
-      "views": 1143,
-      "likes": 8,
+      "views": 1147,
+      "likes": 9,
       "comments": 0,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null
+      "avg_view_pct": 87.0,
+      "avg_view_s": 19.0,
+      "subs_gained": 1
     },
     {
       "id": "ayufgiH-A5Q",
@@ -656,12 +656,12 @@
       "title": "Tip first it cuts, hilt first it bounces (5 bands) #shorts",
       "published": "2026-12-08T23:00:00Z",
       "url": "https://youtube.com/shorts/ayufgiH-A5Q",
-      "views": 20388,
+      "views": 20897,
       "likes": 227,
       "comments": 5,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null
+      "avg_view_pct": 93.0,
+      "avg_view_s": 31.0,
+      "subs_gained": 3
     },
     {
       "id": "Mell0dqa0jU",
@@ -670,7 +670,7 @@
       "title": "Comment your colour before it ends #shorts",
       "published": "2026-12-09T15:00:00Z",
       "url": "https://youtube.com/shorts/Mell0dqa0jU",
-      "views": 1127,
+      "views": 1128,
       "likes": 2,
       "comments": 0,
       "avg_view_pct": null,
@@ -684,7 +684,7 @@
       "title": "Can the ball escape 10 spinning rings? #shorts",
       "published": "2026-12-09T23:00:00Z",
       "url": "https://youtube.com/shorts/J_sfvvtHDQo",
-      "views": 1151,
+      "views": 1142,
       "likes": 12,
       "comments": 0,
       "avg_view_pct": null,
@@ -698,8 +698,8 @@
       "title": "How many bounces until it fills the circle? #shorts",
       "published": "2026-12-10T15:00:00Z",
       "url": "https://youtube.com/shorts/guk4FnGVsl8",
-      "views": 784,
-      "likes": 17,
+      "views": 1095,
+      "likes": 16,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -712,8 +712,8 @@
       "title": "Where will 110 balls land? Guess the shape #shorts",
       "published": "2026-12-10T23:00:00Z",
       "url": "https://youtube.com/shorts/1fT4ekJX7h8",
-      "views": 0,
-      "likes": 0,
+      "views": 1047,
+      "likes": 9,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -746,42 +746,56 @@
       "avg_view_pct": null,
       "avg_view_s": null,
       "subs_gained": null
+    },
+    {
+      "id": "nGxU3ju0HsU",
+      "seed": 61,
+      "format": "sword",
+      "title": "5 rubber bands vs a falling sword #shorts",
+      "published": "2026-12-12T15:00:00Z",
+      "url": "https://youtube.com/shorts/nGxU3ju0HsU",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null
     }
   ],
   "by_format": {
     "ring_escape": {
       "videos": 17,
-      "views": 56198,
+      "views": 56191,
       "avg_view_pct": 85.8,
       "subs_gained": 68
     },
     "ball_grow": {
       "videos": 17,
-      "views": 63763,
+      "views": 64077,
       "avg_view_pct": 93.8,
       "subs_gained": 71
     },
     "plinko": {
       "videos": 14,
-      "views": 17842,
+      "views": 18889,
       "avg_view_pct": 78.1,
       "subs_gained": 15
     },
     "shrinking_circle": {
       "videos": 2,
-      "views": 1143,
-      "avg_view_pct": null,
-      "subs_gained": 0
+      "views": 1147,
+      "avg_view_pct": 87.0,
+      "subs_gained": 1
     },
     "sword": {
-      "videos": 1,
-      "views": 20388,
-      "avg_view_pct": null,
-      "subs_gained": 0
+      "videos": 2,
+      "views": 20897,
+      "avg_view_pct": 93.0,
+      "subs_gained": 3
     },
     "elimination": {
       "videos": 1,
-      "views": 1127,
+      "views": 1128,
       "avg_view_pct": null,
       "subs_gained": 0
     },
