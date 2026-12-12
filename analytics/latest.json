@@ -1,8 +1,8 @@
 {
   "generated": "2026-12-12",
   "channel": {
-    "subscribers": 131,
-    "views": 161670
+    "subscribers": 132,
+    "views": 164461
   },
   "videos": [
     {
@@ -586,7 +586,7 @@
       "title": "How many bounces until it fills the circle? #shorts",
       "published": "2026-12-05T23:00:00Z",
       "url": "https://youtube.com/shorts/ZdyLS1NnBug",
-      "views": 7740,
+      "views": 7741,
       "likes": 33,
       "comments": 1,
       "avg_view_pct": 89.4,
@@ -600,7 +600,7 @@
       "title": "90 balls, one peg board - which slot wins? #shorts",
       "published": "2026-12-06T15:00:00Z",
       "url": "https://youtube.com/shorts/7bx7LuWICmY",
-      "views": 1623,
+      "views": 1625,
       "likes": 13,
       "comments": 1,
       "avg_view_pct": 70.7,
@@ -656,7 +656,7 @@
       "title": "Tip first it cuts, hilt first it bounces (5 bands) #shorts",
       "published": "2026-12-08T23:00:00Z",
       "url": "https://youtube.com/shorts/ayufgiH-A5Q",
-      "views": 21218,
+      "views": 21224,
       "likes": 228,
       "comments": 5,
       "avg_view_pct": 93.9,
@@ -684,7 +684,7 @@
       "title": "Can the ball escape 10 spinning rings? #shorts",
       "published": "2026-12-09T23:00:00Z",
       "url": "https://youtube.com/shorts/J_sfvvtHDQo",
-      "views": 1177,
+      "views": 1180,
       "likes": 13,
       "comments": 0,
       "avg_view_pct": 80.7,
@@ -698,7 +698,7 @@
       "title": "How many bounces until it fills the circle? #shorts",
       "published": "2026-12-10T15:00:00Z",
       "url": "https://youtube.com/shorts/guk4FnGVsl8",
-      "views": 1184,
+      "views": 1187,
       "likes": 18,
       "comments": 0,
       "avg_view_pct": null,
@@ -712,7 +712,7 @@
       "title": "Where will 110 balls land? Guess the shape #shorts",
       "published": "2026-12-10T23:00:00Z",
       "url": "https://youtube.com/shorts/1fT4ekJX7h8",
-      "views": 1127,
+      "views": 1128,
       "likes": 9,
       "comments": 0,
       "avg_view_pct": null,
@@ -726,7 +726,7 @@
       "title": "120 rings vs 1 ball #shorts",
       "published": "2026-12-11T15:00:00Z",
       "url": "https://youtube.com/shorts/GEaYX4KtOoU",
-      "views": 1129,
+      "views": 1167,
       "likes": 3,
       "comments": 0,
       "avg_view_pct": null,
@@ -740,7 +740,7 @@
       "title": "How many bounces until there is no room? #shorts",
       "published": "2026-12-11T23:00:00Z",
       "url": "https://youtube.com/shorts/MIhQX3r9LW0",
-      "views": 1311,
+      "views": 1321,
       "likes": 6,
       "comments": 0,
       "avg_view_pct": null,
@@ -754,8 +754,8 @@
       "title": "5 rubber bands vs a falling sword #shorts",
       "published": "2026-12-12T15:00:00Z",
       "url": "https://youtube.com/shorts/nGxU3ju0HsU",
-      "views": 0,
-      "likes": 0,
+      "views": 781,
+      "likes": 12,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -807,31 +807,31 @@
   "by_format": {
     "ring_escape": {
       "videos": 18,
-      "views": 56240,
+      "views": 56243,
       "avg_view_pct": 85.7,
       "subs_gained": 69
     },
     "ball_grow": {
       "videos": 18,
-      "views": 64183,
+      "views": 64187,
       "avg_view_pct": 93.8,
       "subs_gained": 71
     },
     "plinko": {
       "videos": 14,
-      "views": 18982,
+      "views": 18985,
       "avg_view_pct": 78.1,
       "subs_gained": 15
     },
     "shrinking_circle": {
       "videos": 2,
-      "views": 2484,
+      "views": 2494,
       "avg_view_pct": 87.8,
       "subs_gained": 1
     },
     "sword": {
       "videos": 2,
-      "views": 21218,
+      "views": 22005,
       "avg_view_pct": 93.9,
       "subs_gained": 22
     },
@@ -843,7 +843,7 @@
     },
     "many_rings": {
       "videos": 1,
-      "views": 1129,
+      "views": 1167,
       "avg_view_pct": null,
       "subs_gained": 0
     }
