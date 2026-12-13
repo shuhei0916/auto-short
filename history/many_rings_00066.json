@@ -1,0 +1,29 @@
+{
+  "format": "many_rings",
+  "seed": 66,
+  "title": "Can one ball break 160 rings? #shorts",
+  "description": "A dense stack of thin rings. Every gap it finds destroys a ring.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "160 RINGS. ONE BALL.",
+  "duration": 21.63,
+  "finish_t": 19.6,
+  "bounces": 207,
+  "params": {
+    "attempt": 9,
+    "n": 160
+  },
+  "uploaded": {
+    "id": "a9G-n-QIWk8",
+    "url": "https://youtube.com/shorts/a9G-n-QIWk8",
+    "at": "2026-12-13T08:00:41.874879+00:00",
+    "privacy": "private",
+    "publish_at": "2026-12-14T23:00:00Z"
+  }
+}
