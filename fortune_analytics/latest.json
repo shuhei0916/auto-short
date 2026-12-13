@@ -2,7 +2,7 @@
   "generated": "2026-12-13",
   "channel": {
     "subscribers": 8,
-    "views": 5634
+    "views": 7142
   },
   "videos": [
     {
@@ -15,8 +15,8 @@
       "views": 97,
       "likes": 3,
       "comments": 0,
-      "avg_view_pct": 61.5,
-      "avg_view_s": 20.0,
+      "avg_view_pct": 62.1,
+      "avg_view_s": 21.0,
       "subs_gained": 0,
       "date": "2026-12-01",
       "first": "おひつじ座"
@@ -31,8 +31,8 @@
       "views": 883,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": 61.7,
-      "avg_view_s": 20.0,
+      "avg_view_pct": 61.8,
+      "avg_view_s": 21.0,
       "subs_gained": 1,
       "date": "2026-12-02",
       "first": "ふたご座"
@@ -47,8 +47,8 @@
       "views": 52,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": 67.3,
-      "avg_view_s": 22.0,
+      "avg_view_pct": 68.5,
+      "avg_view_s": 23.0,
       "subs_gained": 1,
       "date": "2026-12-03",
       "first": "かに座"
@@ -63,7 +63,7 @@
       "views": 373,
       "likes": 3,
       "comments": 0,
-      "avg_view_pct": 65.5,
+      "avg_view_pct": 65.7,
       "avg_view_s": 22.0,
       "subs_gained": 1,
       "date": "2026-12-04",
@@ -79,7 +79,7 @@
       "views": 285,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": 64.0,
+      "avg_view_pct": 64.4,
       "avg_view_s": 21.0,
       "subs_gained": 0,
       "date": "2026-12-06",
@@ -95,8 +95,8 @@
       "views": 6,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": 85.0,
-      "avg_view_s": 28.0,
+      "avg_view_pct": 82.2,
+      "avg_view_s": 27.0,
       "subs_gained": 0,
       "date": "2026-12-07",
       "first": "しし座"
@@ -111,7 +111,7 @@
       "views": 29,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": 71.8,
+      "avg_view_pct": 73.2,
       "avg_view_s": 24.0,
       "subs_gained": 0,
       "date": "2026-12-08",
@@ -127,7 +127,7 @@
       "views": 182,
       "likes": 1,
       "comments": 0,
-      "avg_view_pct": 64.2,
+      "avg_view_pct": 62.8,
       "avg_view_s": 21.0,
       "subs_gained": 0,
       "date": "2026-12-09",
@@ -143,7 +143,7 @@
       "views": 1327,
       "likes": 5,
       "comments": 0,
-      "avg_view_pct": 67.0,
+      "avg_view_pct": 66.8,
       "avg_view_s": 22.0,
       "subs_gained": 1,
       "date": "2026-12-10",
@@ -156,10 +156,10 @@
       "title": "【12星座占い】12月11日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-10T22:00:00Z",
       "url": "https://youtube.com/shorts/3DbdW5YKg-s",
-      "views": 1132,
+      "views": 1138,
       "likes": 4,
       "comments": 0,
-      "avg_view_pct": 73.4,
+      "avg_view_pct": 71.2,
       "avg_view_s": 24.0,
       "subs_gained": 0,
       "date": "2026-12-11",
@@ -172,12 +172,12 @@
       "title": "【12星座占い】12月12日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-11T22:00:00Z",
       "url": "https://youtube.com/shorts/oqdb9kyla48",
-      "views": 1323,
+      "views": 1342,
       "likes": 4,
       "comments": 0,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null,
+      "avg_view_pct": 72.3,
+      "avg_view_s": 24.0,
+      "subs_gained": 0,
       "date": "2026-12-12",
       "first": "かに座"
     },
@@ -188,7 +188,7 @@
       "title": "【12星座占い】12月13日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-12T22:00:00Z",
       "url": "https://youtube.com/shorts/su5hqGUnDlM",
-      "views": 1489,
+      "views": 1517,
       "likes": 7,
       "comments": 0,
       "avg_view_pct": null,
@@ -212,13 +212,29 @@
       "subs_gained": null,
       "date": "2026-12-14",
       "first": "うお座"
+    },
+    {
+      "id": "funSvqabk4s",
+      "seed": 20261215,
+      "format": "fortune_war",
+      "title": "【12星座占い】12月15日の運勢ランキング 1位は…？ #shorts",
+      "published": "2026-12-14T22:00:00Z",
+      "url": "https://youtube.com/shorts/funSvqabk4s",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null,
+      "date": "2026-12-15",
+      "first": "いて座"
     }
   ],
   "by_format": {
     "fortune_war": {
-      "videos": 13,
-      "views": 7178,
-      "avg_view_pct": 67.1,
+      "videos": 14,
+      "views": 7231,
+      "avg_view_pct": 67.9,
       "subs_gained": 4
     }
   },
@@ -279,13 +295,19 @@
     },
     {
       "day": "2026-12-09",
-      "views": 1182,
+      "views": 1172,
       "subscribersGained": 3,
       "subscribersLost": 0
     },
     {
       "day": "2026-12-10",
       "views": 1101,
+      "subscribersGained": 0,
+      "subscribersLost": 0
+    },
+    {
+      "day": "2026-12-11",
+      "views": 1418,
       "subscribersGained": 0,
       "subscribersLost": 0
     }
