@@ -1,14 +1,43 @@
 {
-  "generated": "2026-12-12",
-  "total": 34,
-  "from_viewers": 34,
+  "generated": "2026-12-13",
+  "total": 36,
+  "from_viewers": 36,
   "by_format": {
+    "elimination": 2,
     "sword": 5,
     "ball_grow": 18,
     "plinko": 5,
     "ring_escape": 6
   },
   "comments": [
+    {
+      "id": "Ugy1QzBEYclZiMMFFy94AaABAg.AeKzC2sad-UAeL0WacFUKL",
+      "video": "9fkItIQetRc",
+      "author": "@KamalSuberu",
+      "text": "Same here",
+      "likes": 0,
+      "published": "2026-12-12T23:42:51Z",
+      "reply_to": "Ugy1QzBEYclZiMMFFy94AaABAg",
+      "by_owner": false,
+      "format": "elimination",
+      "title": "8 balls, 1 gap - who survives? #shorts",
+      "date": null,
+      "url": "https://youtube.com/shorts/9fkItIQetRc"
+    },
+    {
+      "id": "Ugy1QzBEYclZiMMFFy94AaABAg",
+      "video": "9fkItIQetRc",
+      "author": "@JIDEKHOSIANDKLEVISATEAM",
+      "text": "I was getting lucky here because red’s always my fav color",
+      "likes": 2,
+      "published": "2026-12-12T23:22:34Z",
+      "reply_to": null,
+      "by_owner": false,
+      "format": "elimination",
+      "title": "8 balls, 1 gap - who survives? #shorts",
+      "date": null,
+      "url": "https://youtube.com/shorts/9fkItIQetRc"
+    },
     {
       "id": "Ugyty4uyjLE0GwNQs_N4AaABAg",
       "video": "ayufgiH-A5Q",
