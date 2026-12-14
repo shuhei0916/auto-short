@@ -2,6 +2,7 @@ import math
 import wave
 from collections import Counter
 
+import numpy as np
 import pytest
 
 from autoshort.audio import SR
@@ -180,45 +181,49 @@ def test_merge_drop_drops_random_small_balls_through_the_neck():
     assert len(set(drops)) == 3
 
 
-def test_jelly_blocks_plan_tiles_four_rows_around_one_well():
-    from autoshort.lab import jelly_blocks as jb
-
-    plan = jb.plan(SEED)
-    well = plan["well"]
-    cells = [c for d in plan["drops"][:-1] for c in d["cells"]]
-    assert len(cells) == len(set(cells))  # no overlaps
-    bottom = {(c, r) for c, r in cells if r < 4}
-    assert bottom == {(c, r) for c in range(jb.COLS) for r in range(4) if c != well}
-    assert all(c != well for c, _ in cells)  # the well stays open to the top
-    assert all(len(d["cells"]) == 4 for d in plan["drops"])
-    last = plan["drops"][-1]
-    assert sorted(last["cells"]) == [(well, r) for r in range(4)]  # the long piece fills the well
-
-
-def test_jelly_blocks_every_piece_hard_drops_straight_into_its_slot():
-    from autoshort.lab import jelly_blocks as jb
-
-    plan = jb.plan(SEED)
-    board = set()
-    for d in plan["drops"]:
-        assert jb.hard_drop(board, d["cells"]) == sorted(d["cells"])
-        board |= set(d["cells"])
-    assert jb.full_rows(board) == [0, 1, 2, 3]
-
-
-def test_jelly_blocks_ends_with_the_four_line_clear():
-    s = sim_for("jelly_blocks")
-    assert s.info["cleared"] == [0, 1, 2, 3]
-    assert s.info["clear_t"] == pytest.approx(s.finish_t)
-    assert len(s.info["landings"]) == len(s.info["plan"]["drops"])
-    assert s.info["landings"][-1] < s.finish_t
-
-
-def test_jelly_blocks_stay_inside_the_box_and_squish():
+def test_jelly_blocks_pieces_are_free_soft_bodies_not_grid_slots():
     from autoshort.lab import jelly_blocks as jb
 
     s = sim_for("jelly_blocks")
-    x0, x1, floor = jb.LEFT, jb.LEFT + jb.COLS * jb.CELL, jb.FLOOR
-    for pts in s.info["extent"]:  # per frame: (min x, max x, max y) of all settled jelly
-        assert pts[0] >= x0 - 6 and pts[1] <= x1 + 6 and pts[2] <= floor + 6
-    assert s.info["max_squash"] > 0.15  # a landing piece visibly squashes (fraction of its height)
+    # off the grid: settled pieces end up tilted and bent, not on exact cell positions
+    bodies, X = s.info["frames"][-1]
+    cen = np.concatenate([X[b.cell_idx + off].mean(1) for b, off in bodies])
+    off_grid = np.abs(((cen[:, 0] - jb.LEFT) / jb.CELL - 0.5) % 1 - 0.5)
+    assert off_grid.max() > 0.15
+    assert s.info["max_squash"] > 0.25  # a landing cell visibly squashes
+
+
+def test_jelly_blocks_bodies_do_not_sink_into_each_other():
+    def deep_inside(p, poly, margin=20.0):
+        x, y = p
+        inside = False
+        for (x0, y0), (x1, y1) in zip(poly, np.roll(poly, -1, 0)):
+            if (y0 > y) != (y1 > y) and x < (x1 - x0) * (y - y0) / (y1 - y0) + x0:
+                inside = not inside
+            d, e = np.array([x1 - x0, y1 - y0]), np.array([x - x0, y - y0])
+            t = np.clip(d @ e / max(d @ d, 1e-9), 0, 1)
+            if np.hypot(*(e - t * d)) < margin:
+                return False
+        return inside
+
+    s = sim_for("jelly_blocks")
+    for bodies, X in s.info["frames"][4::8]:
+        for b, off in bodies:
+            poly = X[b.loop + off]
+            for c, oo in bodies:
+                if c is not b:  # a cell centre deep inside another piece = overlap
+                    assert not any(deep_inside(p, poly) for p in X[c.cell_idx + oo].mean(1))
+
+
+def test_jelly_blocks_stay_in_the_box_and_end_on_the_line_goal():
+    from autoshort.lab import jelly_blocks as jb
+
+    s = sim_for("jelly_blocks")
+    for bodies, X in s.info["frames"]:
+        if len(X):
+            assert X[:, 0].min() >= jb.LEFT - 1 and X[:, 0].max() <= jb.RIGHT + 1 and X[:, 1].max() <= jb.FLOOR + 1
+    clears = s.info["clears"]
+    assert len(clears) == jb.LINE_GOAL
+    assert clears[-1][0] == pytest.approx(s.finish_t)
+    assert all(n >= 5 for _, _, n in clears)  # a clear takes out most of a row
+    assert len(s.info["landings"]) >= 15
