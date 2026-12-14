@@ -71,9 +71,21 @@ def due_slots(now, count: int, taken=frozenset(), ahead_hours: int = QUEUE_AHEAD
     return [s for s in next_slots(now, count, taken=taken) if s <= limit]
 
 
+SWORD_EVERY_OTHER_FROM = 70  # 2026-12-14: sword was the hit, owner approved ~1 a day
+
+
 def format_for(seed: int) -> str:
-    """Formats alternate by seed so each gets equal exposure for comparison."""
-    return FORMATS[seed % len(FORMATS)]
+    """Formats alternate by seed so each gets equal exposure for comparison.
+
+    From seed 70 every odd seed is sword (one of the two daily slots) and the even
+    seeds cycle through the remaining formats.
+    """
+    if seed < SWORD_EVERY_OTHER_FROM:
+        return FORMATS[seed % len(FORMATS)]
+    if seed % 2:
+        return "sword"
+    rest = [f for f in FORMATS if f != "sword"]
+    return rest[(seed - SWORD_EVERY_OTHER_FROM) // 2 % len(rest)]
 
 
 def make(seed: int, out_dir: Path, fmt: str | None = None, history: Path = HISTORY_DIR) -> Path:

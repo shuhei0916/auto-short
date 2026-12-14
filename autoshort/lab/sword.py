@@ -24,9 +24,11 @@ WOBBLE_DECAY = 3.0
 SUB = 10
 TAIL = 2.6
 SCREEN_Y = 820.0  # where the camera keeps the sword
-HOOKS = ["TIP = CUT. HILT = BOUNCE.", "CAN IT CUT ALL {n} BANDS?", "{n} RUBBER BANDS VS 1 SWORD"]
+HOOKS = ["TIP = CUT. HILT = BOUNCE.", "CAN IT CUT ALL {n} BANDS?", "{n} RUBBER BANDS VS 1 SWORD",
+         "WAIT FOR THE LAST BAND", "BOING... OR SNAP?"]
 TITLES = ["Tip first it cuts, hilt first it bounces ({n} bands)", "Can the sword cut all {n} rubber bands?",
-          "{n} rubber bands vs a falling sword"]
+          "{n} rubber bands vs a falling sword", "The sword keeps bouncing until it lands tip first",
+          "Boing or snap? A sword falls through {n} rubber bands", "Will the sword make it through all {n} bands?"]
 
 
 def wrap(a: float) -> float:

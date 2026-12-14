@@ -40,3 +40,28 @@ def test_rotation_picks_the_adopted_lab_formats():
     assert cli.format_for(11) == "shrinking_circle"
     assert cli.format_for(12) == "sword"
     assert cli.format_for(13) == "elimination"
+
+
+def test_sword_posts_every_other_seed_from_70():
+    """sword was the hit (2026-12-14): one of the two daily slots is sword."""
+    seeds = range(cli.SWORD_EVERY_OTHER_FROM, cli.SWORD_EVERY_OTHER_FROM + 24)
+    fmts = [cli.format_for(s) for s in seeds]
+    assert fmts[1::2] == ["sword"] * 12
+    others = fmts[0::2]
+    assert "sword" not in others
+    # the other slot still cycles evenly through every other format
+    rest = [f for f in cli.FORMATS if f != "sword"]
+    assert sorted(others) == sorted(rest * 2)
+    assert all(a != b for a, b in zip(others, others[1:]))
+
+
+def test_rotation_before_70_is_unchanged():
+    assert cli.SWORD_EVERY_OTHER_FROM == 70
+    assert [cli.format_for(s) for s in (63, 64, 65, 66, 67, 68, 69)] == list(cli.FORMATS)
+
+
+def test_sword_metadata_varies_across_a_week_of_seeds():
+    from autoshort.lab import sword
+
+    assert len(sword.TITLES) >= 5 and len(sword.HOOKS) >= 5
+    assert all(len(t.format(n=6)) + len(" #shorts") <= 100 for t in sword.TITLES)
