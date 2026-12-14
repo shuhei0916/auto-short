@@ -20,8 +20,8 @@ def sim_for(fmt):
     return _cache[fmt]
 
 
-def test_seventeen_lab_formats_and_only_the_adopted_ones_in_the_daily_rotation():
-    assert len(LAB_FORMATS) == len(set(LAB_FORMATS)) == 17
+def test_eighteen_lab_formats_and_only_the_adopted_ones_in_the_daily_rotation():
+    assert len(LAB_FORMATS) == len(set(LAB_FORMATS)) == 18
     assert set(LAB_FORMATS) & set(FORMATS) == {"many_rings", "shrinking_circle", "sword", "elimination"}
     assert set(WINNER_FORMATS) <= set(LAB_FORMATS)
 
@@ -254,3 +254,48 @@ def test_jelly_blocks_pieces_fall_freely():
     lo = (-jb.SPAWN_V + (jb.SPAWN_V ** 2 + 2 * jb.GRAVITY * (jb.FLOOR - jb.SPAWN_Y - 2 * jb.CELL)) ** 0.5) / jb.GRAVITY
     hi = (-jb.SPAWN_V + (jb.SPAWN_V ** 2 + 2 * jb.GRAVITY * (jb.FLOOR - jb.SPAWN_Y)) ** 0.5) / jb.GRAVITY
     assert lo - 0.05 <= fall <= hi + 0.05
+
+
+def test_tank_battle_leaves_exactly_one_tank():
+    s = sim_for("tank_battle")
+    ko = s.info["ko_order"]
+    assert len(ko) == s.info["n_tanks"] - 1
+    assert s.winner not in {TEAMS[k][0] for k in ko}
+
+
+def test_tank_battle_every_knockout_is_a_shell_hit_and_tanks_take_several_hits():
+    s = sim_for("tank_battle")
+    hits = s.info["hits"]  # (t, victim, shooter)
+    for k in s.info["ko_order"]:
+        assert sum(v == k for _, v, _ in hits) == s.info["hp"]
+    assert len(hits) >= s.info["hp"] * (s.info["n_tanks"] - 1)
+
+
+def test_tank_battle_shells_ricochet_but_only_a_few_times():
+    from autoshort.lab import tank_battle as tb
+
+    s = sim_for("tank_battle")
+    assert max(s.info["bounces_per_shell"]) <= tb.MAX_BOUNCES
+    assert sum(s.info["bounces_per_shell"]) >= 5  # ricochets are part of the show
+
+
+def test_tank_battle_shell_reflects_off_a_wall():
+    from autoshort.lab import tank_battle as tb
+
+    walls = tb.empty_grid()
+    walls[5][6] = True  # a block to the right of cell (5, 5)
+    x, y = tb.cell_center(5, 5)
+    pts, bounces = tb.trace(walls, x, y, 0.0, max_bounces=1, length=300)
+    assert bounces == 1
+    assert pts[-1][0] < x  # came back to the left
+
+
+def test_tank_battle_tanks_never_drive_into_walls():
+    from autoshort.lab import tank_battle as tb
+
+    s = sim_for("tank_battle")
+    walls = s.info["walls"]
+    for tanks in s.info["frames"][:: FPS // 6]:
+        for x, y, alive in tanks:
+            if alive:
+                assert not tb.circle_hits_wall(walls, x, y, tb.TANK_R - 3)

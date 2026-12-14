@@ -34,6 +34,16 @@ def _plop(freq: float, dur: float, amp: float) -> np.ndarray:
     return amp * np.sin(ph) * np.exp(-t * 16) * np.minimum(1.0, t / 0.002)
 
 
+def _shot(freq: float, dur: float, amp: float, rng) -> np.ndarray:
+    """A tank cannon "thump-pew": a falling chirp over a short noise burst."""
+    t = np.arange(int(SR * dur)) / SR
+    f = freq * (1.0 + 1.5 * np.exp(-t * 30))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.sin(ph) * np.exp(-t * 14)
+    noise = rng.standard_normal(len(t)) * np.exp(-t * 45) * 0.6
+    return amp * (tone + noise) * np.minimum(1.0, t / 0.002)
+
+
 def build_lab_audio(sim, path: Path) -> None:
     rng = np.random.default_rng(sim.seed)
     buf = np.zeros(int(SR * sim.duration) + SR, dtype=np.float64)
@@ -60,6 +70,8 @@ def build_lab_audio(sim, path: Path) -> None:
             _add(buf, t, _boing(_freq(e.get("note", 0)) / 2, 0.9, 0.5 * amp))
         elif kind == "plop":
             _add(buf, t, _plop(_freq(e.get("note", 0)), 0.3, 0.45 * amp))
+        elif kind == "shot":
+            _add(buf, t, _shot(_freq(e.get("note", 0) % 5) / 2, 0.25, 0.4 * amp, rng))
         elif kind == "boom":
             root = e.get("note", 0) % 5
             for off, a in ((0, 0.5), (2, 0.4), (4, 0.35)):
