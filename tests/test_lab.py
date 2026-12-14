@@ -19,8 +19,8 @@ def sim_for(fmt):
     return _cache[fmt]
 
 
-def test_sixteen_lab_formats_and_only_the_adopted_ones_in_the_daily_rotation():
-    assert len(LAB_FORMATS) == len(set(LAB_FORMATS)) == 16
+def test_seventeen_lab_formats_and_only_the_adopted_ones_in_the_daily_rotation():
+    assert len(LAB_FORMATS) == len(set(LAB_FORMATS)) == 17
     assert set(LAB_FORMATS) & set(FORMATS) == {"many_rings", "shrinking_circle", "sword", "elimination"}
     assert set(WINNER_FORMATS) <= set(LAB_FORMATS)
 
@@ -178,3 +178,47 @@ def test_merge_drop_drops_random_small_balls_through_the_neck():
     drops = s.info["drops"]
     assert set(drops) <= {1, 2, 3}  # 4, 8 and 16
     assert len(set(drops)) == 3
+
+
+def test_jelly_blocks_plan_tiles_four_rows_around_one_well():
+    from autoshort.lab import jelly_blocks as jb
+
+    plan = jb.plan(SEED)
+    well = plan["well"]
+    cells = [c for d in plan["drops"][:-1] for c in d["cells"]]
+    assert len(cells) == len(set(cells))  # no overlaps
+    bottom = {(c, r) for c, r in cells if r < 4}
+    assert bottom == {(c, r) for c in range(jb.COLS) for r in range(4) if c != well}
+    assert all(c != well for c, _ in cells)  # the well stays open to the top
+    assert all(len(d["cells"]) == 4 for d in plan["drops"])
+    last = plan["drops"][-1]
+    assert sorted(last["cells"]) == [(well, r) for r in range(4)]  # the long piece fills the well
+
+
+def test_jelly_blocks_every_piece_hard_drops_straight_into_its_slot():
+    from autoshort.lab import jelly_blocks as jb
+
+    plan = jb.plan(SEED)
+    board = set()
+    for d in plan["drops"]:
+        assert jb.hard_drop(board, d["cells"]) == sorted(d["cells"])
+        board |= set(d["cells"])
+    assert jb.full_rows(board) == [0, 1, 2, 3]
+
+
+def test_jelly_blocks_ends_with_the_four_line_clear():
+    s = sim_for("jelly_blocks")
+    assert s.info["cleared"] == [0, 1, 2, 3]
+    assert s.info["clear_t"] == pytest.approx(s.finish_t)
+    assert len(s.info["landings"]) == len(s.info["plan"]["drops"])
+    assert s.info["landings"][-1] < s.finish_t
+
+
+def test_jelly_blocks_stay_inside_the_box_and_squish():
+    from autoshort.lab import jelly_blocks as jb
+
+    s = sim_for("jelly_blocks")
+    x0, x1, floor = jb.LEFT, jb.LEFT + jb.COLS * jb.CELL, jb.FLOOR
+    for pts in s.info["extent"]:  # per frame: (min x, max x, max y) of all settled jelly
+        assert pts[0] >= x0 - 6 and pts[1] <= x1 + 6 and pts[2] <= floor + 6
+    assert s.info["max_squash"] > 0.15  # a landing piece visibly squashes (fraction of its height)

@@ -20,6 +20,7 @@ LAB_FORMATS = (
     "fortune_war",
     "fortune_mbti",
     "merge_drop",
+    "jelly_blocks",
 )
 # Formats that end with "<TEAM> WINS!" (comment bait: viewers guess the winner).
 WINNER_FORMATS = ("elimination", "color_war", "battle_royale", "race_to_100")
