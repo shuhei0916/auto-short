@@ -1,4 +1,4 @@
-"""Jelly blocks: soft-body falling blocks that really push, squish and slump into place.
+"""Jelly blocks: neon soft-body falling blocks that slowly squish and slump into a full board.
 
 Nothing is placed on a grid. Every piece is a small lattice of points held in
 shape by shape matching (each cell wants to stay a square, the piece wants to
@@ -7,9 +7,9 @@ holes and gets squeezed by the pieces that land on it. Pieces collide as real
 soft bodies: a point of one piece inside another is pushed back out to the
 nearest edge. A drop picker aims each new piece at the low spots.
 
-When a horizontal band of the box is almost entirely jelly, it flashes and the
-cells in it pop; whatever was above falls and lands again. The video ends on
-the clear that reaches the line goal.
+Pieces drift down slowly and only get heavy once they touch something. No rows
+are cleared: the goal is a box filled to the line. When the bottom rows are full
+of jelly, a wave of light sweeps up the board: PERFECT FIT.
 """
 from __future__ import annotations
 
@@ -17,33 +17,38 @@ import math
 import random
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 
 from . import length_ok
-from .base import BG, FPS, GREY, WHITE, LabSim, draw_particles, lerp, particles_burst
+from .base import FPS, GREY, SS, WHITE, Canvas, LabSim, draw_particles, lerp, particles_burst
 
 COLS = 8
 CELL = 112.0
 LEFT = (1080 - COLS * CELL) / 2
 RIGHT = LEFT + COLS * CELL
 FLOOR = 1690.0
-TOP_LIMIT = FLOOR - 9.5 * CELL  # the stack may not grow above this
+ROWS = 5  # fill the box up to this line
+FILL_LINE = FLOOR - ROWS * CELL
+BOX_TOP = FLOOR - 10 * CELL
 S = 2  # lattice points per cell side (3x3 points per cell)
 H = CELL / S
 SUB = 8
 DT = 1 / (FPS * SUB)
 GRAVITY = 3400.0
-SPAWN_Y = 520.0
-SPAWN_EVERY = 0.95
+V_DRIFT = 430.0  # a piece in the air drifts down no faster than this
+SPAWN_Y = 560.0
+SPAWN_GAP = 0.55  # after a piece lands, the next one appears
+ALPHA_GUIDE = 0.004
+GUIDE_AFTER = 0.8
 ALPHA_CELL = 0.02  # per substep pull of every cell towards a square: the jelly's stiffness
 ALPHA_BODY = 0.003  # per substep pull of the whole piece towards its shape
 DAMP = 0.9993
 FRICTION = 0.15
-FILL = 0.9  # a band at least this full of jelly clears
-FLASH = 0.32
-LINE_GOAL = 8
-TAIL = 3.2
-MAX_T = 35.0
+ROW_FULL = 0.82  # every row up to the line at least this full of jelly...
+MEAN_FULL = 0.89  # ...and on average this full: the board is done
+SETTLE = 0.5  # seconds after the last landing before the finish is checked
+TAIL = 3.4
+MAX_T = 36.0
 
 SHAPES = {
     "I": [(0, 0), (1, 0), (2, 0), (3, 0)],
@@ -57,9 +62,9 @@ SHAPES = {
 KINDS = list(SHAPES)
 PALETTE = [(255, 80, 90), (255, 150, 50), (255, 215, 60), (80, 220, 110), (60, 215, 235), (80, 130, 255),
            (200, 100, 255)]
-HOOKS = ["WHAT IF THE BLOCKS WERE JELLY?", "JELLY BLOCKS: WATCH THEM SQUISH", "SOFT BLOCKS, REAL PHYSICS"]
-TITLES = ["What if falling blocks were made of jelly?", "Soft-body falling blocks squish into place",
-          "Jelly blocks: real soft-body physics"]
+HOOKS = ["CAN JELLY BLOCKS FILL THE BOX?", "WAIT FOR THE PERFECT FIT", "SOFT BLOCKS, REAL PHYSICS"]
+TITLES = ["Soft jelly blocks squish into a perfect fit", "Can soft-body blocks fill the box perfectly?",
+          "Neon jelly blocks: real soft-body physics"]
 
 # rest offsets of a cell's 3x3 points around its centre (row-major, y down)
 CELL_Q = np.array([(i * H - CELL / 2, j * H - CELL / 2) for j in range(S + 1) for i in range(S + 1)])
@@ -96,6 +101,8 @@ class Body:
         self.loop = self._outline()
         self.off = 0
         self.landed = False
+        self.land_t = None
+        self.guide_x = None  # centre x the piece is steered to while it is placed
 
     def _outline(self):
         cs = set(self.cells)
@@ -114,22 +121,6 @@ class Body:
             loop.append(p)
             p = nxt[p]
         return np.array([self.index[p] for p in loop])
-
-
-def _components(cells):
-    rest, comps = set(cells), []
-    while rest:
-        q = [rest.pop()]
-        comp = set(q)
-        while q:
-            c, r = q.pop()
-            for nb in ((c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1)):
-                if nb in rest:
-                    rest.discard(nb)
-                    comp.add(nb)
-                    q.append(nb)
-        comps.append(sorted(comp))
-    return comps
 
 
 class World:
@@ -161,36 +152,12 @@ class World:
             self.Lok[k, :m] = True
         self.bnodes = np.concatenate([b.loop + b.off for b in self.bodies])
         self.bowner = np.concatenate([np.full(len(b.loop), k) for k, b in enumerate(self.bodies)])
+        self.landed_nodes = np.concatenate([np.full(len(b.keys), b.landed) for b in self.bodies])
         self.version += 1
 
     def add(self, body, X, V):
         self.bodies.append(body)
         self.rebuild(np.concatenate([self.X, X]), np.concatenate([self.V, V]))
-
-    def remove_cells(self, dead):
-        """dead: set of (body index, cell number). Split what is left into connected pieces."""
-        newb, Xs, Vs = [], [], []
-        for k, b in enumerate(self.bodies):
-            keep = [n for n in range(len(b.cells)) if (k, n) not in dead]
-            if len(keep) == len(b.cells):
-                newb.append(b)
-                Xs.append(self.X[b.off:b.off + len(b.keys)])
-                Vs.append(self.V[b.off:b.off + len(b.keys)])
-                continue
-            colour = {b.cells[n]: b.colors[n] for n in keep}
-            for comp in _components([b.cells[n] for n in keep]):
-                nb = Body(comp, [colour[c] for c in comp])
-                nb.landed = True
-                src = [b.off + b.index[k2] for k2 in nb.keys]
-                newb.append(nb)
-                Xs.append(self.X[src])
-                Vs.append(self.V[src])
-        self.bodies = newb
-        if newb:
-            self.rebuild(np.concatenate(Xs), np.concatenate(Vs))
-        else:
-            self.X, self.V = np.zeros((0, 2)), np.zeros((0, 2))
-            self.version += 1
 
     # ---------------------------------------------------------------- dynamics
     @staticmethod
@@ -206,12 +173,15 @@ class World:
         gy = q[..., 0] * sn + q[..., 1] * cs
         return alpha * (c + np.stack([gx, gy], -1) - P)
 
-    def step(self):
+    def step(self, t=0.0):
         """One substep. Returns indices of bodies that touched something for the first time."""
         X, V = self.X, self.V
         if not len(X):
             return []
         V[:, 1] += GRAVITY * DT
+        air = ~self.landed_nodes
+        if air.any():  # still in the air: a slow, floaty descent
+            V[air, 1] = np.minimum(V[air, 1], V_DRIFT)
         old = X.copy()
         X += V * DT
         # every cell wants to stay a square
@@ -219,10 +189,15 @@ class World:
         acc = np.zeros_like(X)
         np.add.at(acc, self.cells.ravel(), corr.reshape(-1, 2))
         X += acc / np.maximum(self.cell_cnt, 1)
-        # every piece wants to keep its outline
+        # every piece wants to keep its outline; a piece that is still being placed is also
+        # steered gently upright and over its column, like a player guiding it in
         for b in self.bodies:
             sl = slice(b.off, b.off + len(b.keys))
             X[sl] += self._match(X[sl][None], b.q[None], ALPHA_BODY)[0]
+            if b.guide_x is not None and (b.land_t is None or t < b.land_t + GUIDE_AFTER):
+                c = X[sl].mean(0)
+                goal = b.q + (b.guide_x, c[1])
+                X[sl] += ALPHA_GUIDE * (goal - X[sl])
         touched = self._collide(X)
         # the box
         fl = X[:, 1] > FLOOR
@@ -238,6 +213,7 @@ class World:
         first = [k for k in hit if not self.bodies[k].landed]
         for k in first:
             self.bodies[k].landed = True
+            self.landed_nodes[self.node_body == k] = True
         return first
 
     def _collide(self, X):
@@ -298,7 +274,9 @@ def occupancy(world):
 
 
 def pick_drop(occ, kind, rng):
-    """Classic heuristic on the approximate grid: low, few holes, flat. Returns (orientation, column)."""
+    """Classic heuristic on the approximate grid: low, few holes, flat, under the line.
+
+    Returns (orientation, column, score)."""
     heights = [max([r + 1 for c, r in occ if c == col], default=0) for col in range(COLS)]
     best = []
     for o in orientations(kind):
@@ -313,21 +291,18 @@ def pick_drop(occ, kind, rng):
                 hs[c] = max(hs[c], r + 1)
             filled = occ | set(placed)
             holes = sum(1 for c in range(COLS) for r in range(hs[c]) if (c, r) not in filled)
-            lines = sum(1 for r in range(max(hs)) if all((c, r) in filled for c in range(COLS)))
             bump = sum(abs(hs[i] - hs[i + 1]) for i in range(COLS - 1))
-            score = 0.5 * sum(hs) + 3.5 * holes + 0.35 * bump - 6.0 * lines + rng.random() * 0.8
-            best.append((score, o, c0))
+            over = sum(1 for _, r in placed if r >= ROWS)
+            score = 0.5 * sum(hs) + 3.5 * holes + 0.35 * bump + 30.0 * over + rng.random() * 0.5
+            best.append((score, o, c0, over))
     best.sort(key=lambda x: x[0])
-    _, o, c0 = best[0]
-    return o, c0
+    return best[0]
 
 
-# -------------------------------------------------------------------- line clears
-
-def band_fill(world):
-    """Fraction of every grid row (counted from the floor) covered by jelly (middle 70% of the row)."""
+def row_fill(world):
+    """Fraction of each grid row up to the line (counted from the floor) covered by settled jelly."""
     sc = 0.25
-    w, h = int(COLS * CELL * sc), int((FLOOR - TOP_LIMIT + 3 * CELL) * sc)
+    w, h = int(COLS * CELL * sc), int((ROWS + 1) * CELL * sc)
     top = FLOOR - h / sc
     img = Image.new("L", (w, h), 0)
     d = ImageDraw.Draw(img)
@@ -340,10 +315,10 @@ def band_fill(world):
             d.polygon([((x - LEFT) * sc, (y - top) * sc) for x, y in pts], fill=255)
     a = np.asarray(img, float) / 255
     rows = []
-    for r in range(int((FLOOR - TOP_LIMIT) // CELL) + 1):
+    for r in range(ROWS):
         y1, y0 = FLOOR - r * CELL, FLOOR - (r + 1) * CELL
         sl = a[int((y0 - top + 0.15 * CELL) * sc):int((y1 - top - 0.15 * CELL) * sc)]
-        rows.append(float(sl.mean()) if sl.size else 0.0)
+        rows.append(float(sl.mean()))
     return rows
 
 
@@ -355,17 +330,16 @@ def simulate(seed: int, attempt: int = 0, force: bool = False):
     order = list(range(len(PALETTE)))
     style.shuffle(order)
     world = World()
-    frames = []  # (topology version, X copy, pending clear, lines so far)
+    frames = []  # (topology version, X copy, fill per row)
     snaps = {}
-    events, landings, clears = [], [], []
-    pending = None  # (row, time it pops)
-    lines = 0
+    events, landings = [], []
     finish = None
-    next_spawn, n_spawned = 0.4, 0
+    next_spawn, n_spawned = 0.3, 0
     last_kind = None
     max_squash = 0.0
+    fill = [0.0] * ROWS
     step = 0
-    pop_parts = []
+    sparks = []
     prng = random.Random(seed)
     while True:
         t = step * DT
@@ -373,70 +347,71 @@ def simulate(seed: int, attempt: int = 0, force: bool = False):
             fi = step // SUB
             if world.version not in snaps:
                 snaps[world.version] = [(b, b.off) for b in world.bodies]
-            frames.append((world.version, world.X.copy(), pending, lines))
+            if fi % 3 == 0 and world.bodies:
+                fill = row_fill(world)
+            frames.append((world.version, world.X.copy(), list(fill)))
             if finish is not None and t >= finish + TAIL:
                 break
-            if finish is None and t > MAX_T:
+            if finish is None and (t > MAX_T or n_spawned > 18):
                 if not force:
                     return None
                 finish = t
-            if finish is None and fi % 3 == 0 and pending is None and world.bodies:
-                full = [r for r, f in enumerate(band_fill(world)) if f >= FILL]
-                if full:
-                    pending = (full[0], t + FLASH)
+            all_down = world.bodies and all(b.landed for b in world.bodies)
+            if (finish is None and all_down and landings and t - landings[-1] >= SETTLE
+                    and min(fill) >= ROW_FULL and sum(fill) / ROWS >= MEAN_FULL):
+                top = min(float(world.X[b.cell_idx + b.off].mean(1)[:, 1].min()) for b in world.bodies)
+                if top < FILL_LINE - 0.9 * CELL and not force:
+                    return None  # full, but a piece sticks out over the line: not a clean finish
+                finish = t
+                events.append({"t": t, "kind": "boom", "note": 0, "amp": 1.0})
             if world.bodies and fi % 2 == 0:  # squash: height of each cell against its rest size
                 P = world.X[world.cells]
                 hgt = P[:, 6:, 1].mean(1) - P[:, :3, 1].mean(1)
                 max_squash = max(max_squash, float(1 - hgt.min() / CELL))
-        if finish is None and pending is not None and t >= pending[1]:
-            row = pending[0]
-            y0, y1 = FLOOR - (row + 1) * CELL, FLOOR - row * CELL
-            dead = set()
-            for k, b in enumerate(world.bodies):
-                cen = world.X[b.cell_idx + b.off].mean(1)
-                last = lines + 1 >= LINE_GOAL and not b.landed  # the finale also pops a piece still in the air
-                for n, (x, y) in enumerate(cen):
-                    if last or y0 - 0.1 * CELL <= y <= y1 + 0.1 * CELL:
-                        dead.add((k, n))
-                        pop_parts.extend(particles_burst(prng, t, float(x), float(y), PALETTE[b.colors[n]], n=16,
-                                                         speed=(200, 850), life=(0.5, 1.0), size=(5, 11)))
-            world.remove_cells(dead)
-            lines += 1
-            clears.append((t, row, len(dead)))
-            events.append({"t": t, "kind": "boom", "note": lines, "amp": 1.0})
-            pending = None
-            if lines >= LINE_GOAL:
-                finish = t
-        if finish is None and t >= next_spawn:
-            landed = [world.X[b.off:b.off + len(b.keys), 1].min() for b in world.bodies if b.landed]
-            if landed and min(landed) < TOP_LIMIT:
+        waiting = any(not b.landed for b in world.bodies)
+        if finish is None and not waiting and t >= next_spawn:
+            cen_y = [float(world.X[b.cell_idx + b.off].mean(1)[:, 1].min()) for b in world.bodies]
+            if cen_y and min(cen_y) < FILL_LINE - 0.9 * CELL:
                 if not force:
-                    return None  # topped out
+                    return None  # piled too high: not a clean fill
                 finish = t
-            kind = rng.choice([k for k in KINDS if k != last_kind])
-            last_kind = kind
-            o, c0 = pick_drop(occupancy(world), kind, rng)
-            b = Body(o, [order[n_spawned % len(order)]] * 4)
-            w = (max(c for c, _ in o) + 1) * CELL
-            hh = (max(r for _, r in o) + 1) * CELL
-            rel = np.array([(gx * H, gy * H) for gx, gy in b.keys]) - (w / 2, hh / 2)
-            tilt = rng.uniform(-0.05, 0.05)
-            cs, sn = math.cos(tilt), math.sin(tilt)
-            rel = np.stack([rel[:, 0] * cs - rel[:, 1] * sn, rel[:, 0] * sn + rel[:, 1] * cs], 1)
-            X = rel + (LEFT + c0 * CELL + w / 2 + rng.uniform(-0.12, 0.12) * CELL, SPAWN_Y)
-            X[:, 0] = np.clip(X[:, 0], LEFT + 1, RIGHT - 1)
-            world.add(b, X, np.tile([0.0, 250.0], (len(X), 1)))
-            n_spawned += 1
-            next_spawn = t + SPAWN_EVERY
-        for _ in world.step():
+            elif (lambda f: min(f) < ROW_FULL or sum(f) / ROWS < MEAN_FULL)(row_fill(world)):
+                kind = rng.choice([k for k in KINDS if k != last_kind])
+                last_kind = kind
+                _, o, c0, over = pick_drop(occupancy(world), kind, rng)
+                b = Body(o, [order[n_spawned % len(order)]] * 4)
+                w = (max(c for c, _ in o) + 1) * CELL
+                hh = (max(r for _, r in o) + 1) * CELL
+                rel = np.array([(gx * H, gy * H) for gx, gy in b.keys]) - (w / 2, hh / 2)
+                X = rel + (LEFT + c0 * CELL + w / 2, SPAWN_Y)
+                b.guide_x = float(X[:, 0].mean())
+                world.add(b, X, np.tile([0.0, V_DRIFT], (len(X), 1)))
+                b.spawn_t = t
+                n_spawned += 1
+        for k in world.step(t):
+            b = world.bodies[k]
+            b.land_t = t
             landings.append(t)
+            next_spawn = t + SPAWN_GAP
             events.append({"t": t, "kind": "plop", "note": 2 + len(landings) % 5, "amp": 1.0})
-            events.append({"t": t + 0.01, "kind": "hit", "note": len(landings) % 9, "amp": 0.35})
+            events.append({"t": t + 0.01, "kind": "hit", "note": len(landings) % 9, "amp": 0.3})
+            P = world.X[b.off:b.off + len(b.keys)]
+            bot = P[P[:, 1] > P[:, 1].max() - 20]
+            for x, y in bot[:: max(1, len(bot) // 4)]:
+                sparks.extend(particles_burst(prng, t, float(x), float(y), lerp(PALETTE[b.colors[0]], WHITE, 0.4),
+                                              n=5, speed=(80, 320), life=(0.3, 0.6), size=(2, 5)))
         step += 1
 
     nf = len(frames)
     events = sorted((e for e in events if e["t"] <= nf / FPS), key=lambda e: e["t"])
-    clear_ts = [c[0] for c in clears]
+    for k in range(8):  # the light wave climbs the rows
+        events.append({"t": finish + 0.12 + k * 0.09, "kind": "tick", "note": 7 + k, "amp": 0.6})
+    events.sort(key=lambda e: e["t"])
+
+    # ---------------------------------------------------------------- neon drawing
+    srng = random.Random(seed + 5)
+    stars = [(srng.uniform(0, 1080), srng.uniform(0, 1920), srng.uniform(8, 30), srng.uniform(1.2, 3.2),
+              srng.uniform(0, math.tau), srng.choice(PALETTE)) for _ in range(70)]
 
     def chaikin(pts, it=2):
         for _ in range(it):
@@ -459,63 +434,105 @@ def simulate(seed: int, attempt: int = 0, force: bool = False):
         pts += [f(u0, v1 - (v1 - v0) * k / n) for k in range(n)]
         return chaikin(np.array(pts))
 
+    def bg(i):
+        return (8, 6, 22)
+
     def draw(cv, i):
         t = i / FPS
-        ver, X, pend, _ = frames[i]
+        ver, X, _ = frames[i]
+        img = cv.img
+        size = img.size
+        # background: drifting motes of light
+        for x, y, sp, r, ph, col in stars:
+            yy = (y - sp * t) % 1920
+            tw = 0.25 + 0.2 * math.sin(t * 1.7 + ph)
+            cv.circle(x + 12 * math.sin(t * 0.6 + ph), yy, r, lerp((8, 6, 22), col, tw))
+        # the neon layer: everything here also glows
+        layer = Image.new("RGB", size, (0, 0, 0))
+        mask = Image.new("L", size, 0)
+        lc = Canvas(layer)
+        md = ImageDraw.Draw(mask)
+
+        def poly(pts, fill):
+            pts = [(float(x) * SS, float(y) * SS) for x, y in pts]
+            lc.d.polygon(pts, fill=fill)
+            md.polygon(pts, fill=255)
+
         for c in range(1, COLS):
             x = LEFT + c * CELL
-            cv.line([(x, FLOOR - 11 * CELL), (x, FLOOR)], (20, 20, 32), 2)
-        for r in range(1, 11):
+            cv.line([(x, BOX_TOP), (x, FLOOR)], (20, 18, 48), 2)
+        for r in range(1, 10):
             y = FLOOR - r * CELL
-            cv.line([(LEFT, y), (RIGHT, y)], (20, 20, 32), 2)
-        fl_row, fl = None, 0.0
-        if pend is not None:
-            fl_row = pend[0]
-            fl = 0.5 + 0.5 * math.sin((pend[1] - t) * 45)
-            y0 = FLOOR - (fl_row + 1) * CELL
-            cv.rect(LEFT, y0, RIGHT, y0 + CELL, fill=lerp(BG, WHITE, 0.12 * fl))
+            cv.line([(LEFT, y), (RIGHT, y)], (20, 18, 48), 2)
+        wave = (t - finish) * 1300 if t >= finish else None
+        done = min(1.0, max(0.0, (t - finish - 0.9) / 0.4)) if t >= finish else 0.0
         for b, off in snaps.get(ver, []):
-            dark = lerp(PALETTE[b.colors[0]], (0, 0, 0), 0.45)
-            cv.poly([tuple(p) for p in chaikin(X[b.loop + off])], fill=dark)
+            col = PALETTE[b.colors[0]]
+            flash = 0.0
+            lt = getattr(b, "land_t", None)
+            if lt is not None and 0 <= t - lt < 0.5:
+                flash = 1 - (t - lt) / 0.5
+            pulse = done * (0.55 + 0.25 * math.sin((t - finish) * 6))
+            glow_c = lerp(col, WHITE, 0.15 + 0.5 * flash + 0.3 * pulse)
+            outline = chaikin(X[b.loop + off])
+            poly(outline, lerp((0, 0, 0), col, 0.85))
             for n, ci in enumerate(b.cell_idx):
-                col = PALETTE[b.colors[n]]
                 P9 = X[ci + off]
-                f = 0.0
-                if fl_row is not None:
-                    cy = P9[:, 1].mean()
-                    if FLOOR - (fl_row + 1.1) * CELL <= cy <= FLOOR - (fl_row - 0.1) * CELL:
-                        f = fl
-                cv.poly([tuple(p) for p in face(P9, 0.08, 0.08, 0.92, 0.92)], fill=lerp(col, WHITE, f))
-                cv.poly([tuple(p) for p in face(P9, 0.18, 0.18, 0.5, 0.42, 2)],
-                        fill=lerp(lerp(col, WHITE, 0.45), WHITE, f))
-        draw_particles(cv, pop_parts, t, gravity=1400.0)
-        cv.line([(LEFT - 10, FLOOR - 11 * CELL), (LEFT - 10, FLOOR + 10), (RIGHT + 10, FLOOR + 10),
-                 (RIGHT + 10, FLOOR - 11 * CELL)], (90, 90, 115), 8)
+                w = 0.0
+                if wave is not None:
+                    cy = FLOOR - P9[:, 1].mean()
+                    w = max(0.0, 1 - abs(cy - wave) / 150)
+                inner = lerp(lerp((0, 0, 0), col, 0.5 + 0.3 * flash + 0.3 * pulse), WHITE, 0.85 * w)
+                poly(face(P9, 0.10, 0.10, 0.90, 0.90), lerp(glow_c, WHITE, w))
+                poly(face(P9, 0.2, 0.2, 0.8, 0.8), inner)
+                poly(face(P9, 0.26, 0.24, 0.48, 0.36, 2), lerp(col, WHITE, 0.55 + 0.4 * w))
+        draw_particles(lc, sparks, t, bg=(0, 0, 0), gravity=600.0)
+        # box and the fill line
+        lc.line([(LEFT - 10, BOX_TOP), (LEFT - 10, FLOOR + 10), (RIGHT + 10, FLOOR + 10), (RIGHT + 10, BOX_TOP)],
+                (110, 120, 255), 6)
+        md.line([((LEFT - 10) * SS, BOX_TOP * SS), ((LEFT - 10) * SS, (FLOOR + 10) * SS),
+                 ((RIGHT + 10) * SS, (FLOOR + 10) * SS), ((RIGHT + 10) * SS, BOX_TOP * SS)], fill=255, width=6 * SS)
+        lit = done > 0
+        for k in range(16):
+            x0 = LEFT + k * (RIGHT - LEFT) / 16
+            seg = [(x0 + 6, FILL_LINE), (x0 + (RIGHT - LEFT) / 16 - 6, FILL_LINE)]
+            lc.line(seg, (255, 230, 90) if lit else (90, 90, 150), 4)
+            md.line([(x * SS, y * SS) for x, y in seg], fill=255, width=4 * SS)
+        small = layer.resize((size[0] // 8, size[1] // 8), Image.BILINEAR)
+        glow = small.filter(ImageFilter.GaussianBlur(5)).resize(size, Image.BILINEAR)
+        glow = ImageEnhance.Brightness(glow).enhance(1.6 + 1.2 * done)
+        img.paste(ImageChops.add(img, glow), (0, 0))
+        img.paste(layer, (0, 0), mask)
+        if wave is not None and wave < (ROWS + 1) * CELL:
+            y = FLOOR - wave
+            cv.line([(LEFT, y), (RIGHT, y)], WHITE, 6)
 
     def overlay(txt, i):
         t = i / FPS
-        n = frames[i][3]
-        txt(540, 1815, f"LINES  {n} / {LINE_GOAL}", size=64, fill=GREY if n < LINE_GOAL else (255, 230, 90))
-        for ct in clear_ts:
-            if 0 <= t - ct < 0.8 and ct < finish:
-                txt(540, 395, "CLEAR!", size=int(80 * min(1.0, 0.6 + (t - ct) * 4)), fill=WHITE)
+        fill_now = frames[i][2]
+        pct = min(99, int(100 * sum(fill_now) / ROWS / MEAN_FULL))  # 100% only once the board is done
         if t >= finish:
-            size = int(160 * min(1.0, 0.6 + (t - finish) * 3))
-            txt(540, 640, f"{LINE_GOAL} LINES!", size=size, fill=(255, 230, 90))
+            pct = 100
+            size = int(140 * min(1.0, 0.6 + (t - finish - 0.5) * 3)) if t >= finish + 0.5 else 0
+            if size:
+                txt(540, 700, "PERFECT FIT!", size=size, fill=(255, 230, 90))
+        txt(540, 1815, f"FILLED  {pct}%", size=64, fill=(255, 230, 90) if t >= finish else GREY)
 
     hook = random.Random(seed).choice(HOOKS)
     title = random.Random(seed + 1).choice(TITLES)
     return LabSim("jelly_blocks", seed, attempt, nf, finish, events, draw, overlay, hook, title + " #shorts",
-                  "Soft-body falling blocks: every piece is real jelly physics, squishing and slumping into the "
-                  "gaps until the rows fill up and pop.",
-                  info={"clears": clears, "landings": landings, "max_squash": max_squash, "spawned": n_spawned,
-                        "frames": [(snaps[v], X) for v, X, _, _ in frames[:: FPS // 4]]})
+                  "Neon soft-body falling blocks: every piece is real jelly physics, drifting down, squishing and "
+                  "slumping into the gaps until the box is perfectly full.",
+                  info={"landings": landings, "max_squash": max_squash, "spawned": n_spawned, "fill": fill,
+                        "frames": [(snaps[v], X) for v, X, _ in frames[:: FPS // 4]]},
+                  bg=bg)
 
 
 def quality_ok(sim):
     ok = length_ok(sim, 18, 38)
     if not ok[0]:
         return ok
-    if len(sim.info["clears"]) != LINE_GOAL:
-        return False, "line goal not reached"
+    f = sim.info["fill"]
+    if min(f) < ROW_FULL or sum(f) / ROWS < MEAN_FULL:
+        return False, "board not filled"
     return True, "ok"

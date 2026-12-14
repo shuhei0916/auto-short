@@ -190,7 +190,7 @@ def test_jelly_blocks_pieces_are_free_soft_bodies_not_grid_slots():
     cen = np.concatenate([X[b.cell_idx + off].mean(1) for b, off in bodies])
     off_grid = np.abs(((cen[:, 0] - jb.LEFT) / jb.CELL - 0.5) % 1 - 0.5)
     assert off_grid.max() > 0.15
-    assert s.info["max_squash"] > 0.25  # a landing cell visibly squashes
+    assert s.info["max_squash"] > 0.15  # cells visibly squash under landings and weight
 
 
 def test_jelly_blocks_bodies_do_not_sink_into_each_other():
@@ -215,15 +215,26 @@ def test_jelly_blocks_bodies_do_not_sink_into_each_other():
                     assert not any(deep_inside(p, poly) for p in X[c.cell_idx + oo].mean(1))
 
 
-def test_jelly_blocks_stay_in_the_box_and_end_on_the_line_goal():
+def test_jelly_blocks_stay_in_the_box_and_end_with_the_board_filled():
     from autoshort.lab import jelly_blocks as jb
 
     s = sim_for("jelly_blocks")
     for bodies, X in s.info["frames"]:
         if len(X):
             assert X[:, 0].min() >= jb.LEFT - 1 and X[:, 0].max() <= jb.RIGHT + 1 and X[:, 1].max() <= jb.FLOOR + 1
-    clears = s.info["clears"]
-    assert len(clears) == jb.LINE_GOAL
-    assert clears[-1][0] == pytest.approx(s.finish_t)
-    assert all(n >= 5 for _, _, n in clears)  # a clear takes out most of a row
-    assert len(s.info["landings"]) >= 15
+    fill = s.info["fill"]
+    assert min(fill) >= jb.ROW_FULL and sum(fill) / jb.ROWS >= jb.MEAN_FULL
+    assert len(s.info["landings"]) >= 8
+    assert s.info["landings"][-1] < s.finish_t  # every piece is down before PERFECT FIT
+    # nothing sticks out far above the fill line at the end
+    bodies, X = s.info["frames"][-1]
+    top = min(float(X[b.cell_idx + off].mean(1)[:, 1].min()) for b, off in bodies)
+    assert top >= jb.FILL_LINE - 0.9 * jb.CELL
+
+
+def test_jelly_blocks_pieces_drift_down_slowly_until_they_touch():
+    from autoshort.lab import jelly_blocks as jb
+
+    s = sim_for("jelly_blocks")
+    first_fall = s.info["landings"][0] - 0.3  # spawned at 0.3 s
+    assert first_fall > (jb.FLOOR - jb.SPAWN_Y - 2 * jb.CELL) / jb.V_DRIFT * 0.9
