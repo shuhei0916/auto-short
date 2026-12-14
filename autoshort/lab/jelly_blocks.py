@@ -1,16 +1,17 @@
-"""Jelly blocks: neon soft-body falling blocks that slowly squish and slump into a full board.
+"""Jelly blocks: neon soft-body falling blocks that squish and snap into a perfectly full box.
 
-Nothing is placed on a grid. Every piece is a small lattice of points held in
-shape by shape matching (each cell wants to stay a square, the piece wants to
-keep its outline), so it squashes when it lands, sags over gaps, bulges into
-holes and gets squeezed by the pieces that land on it. Pieces collide as real
-soft bodies: a point of one piece inside another is pushed back out to the
-nearest edge. A drop picker aims each new piece at the low spots.
+Every piece is a small lattice of points held in shape by shape matching (each
+cell wants to stay a square, the piece wants to keep its outline), so it
+squashes when it lands, wobbles and gets squeezed by the pieces that land on it.
+Pieces collide as real soft bodies: a point of one piece inside another is
+pushed back out to the nearest edge.
 
-Pieces fall freely; nothing steers them after they are dropped. No rows are
-cleared: the goal is a box filled to the line without gaps. Many runs are
-simulated and only one where the jelly ends up filling the box is kept. When the bottom rows are full
-of jelly, a wave of light sweeps up the board: PERFECT FIT.
+A gap-free layout of the box is planned first. Each piece is then dropped from
+above its slot and falls freely; nothing steers it. Its starting position, tilt
+and speed are found by working the physics backwards by trial: the drop is
+tried in a copy of the world from several starts and the one that lands the
+piece snugly in its slot is used. No rows are cleared; when the last piece
+settles, a wave of light sweeps up the full box: PERFECT FIT.
 """
 from __future__ import annotations
 
@@ -29,8 +30,7 @@ CELL = 112.0
 LEFT = (1080 - COLS * CELL) / 2
 RIGHT = LEFT + COLS * CELL
 FLOOR = 1690.0
-ROWS = 5  # fill the box up to this line
-FILL_LINE = FLOOR - ROWS * CELL
+ROWS = 5  # the planned layout fills the box this high
 BOX_TOP = FLOOR - 10 * CELL
 S = 2  # lattice points per cell side (3x3 points per cell)
 H = CELL / S
@@ -39,15 +39,17 @@ DT = 1 / (FPS * SUB)
 GRAVITY = 3400.0
 SPAWN_Y = 520.0
 SPAWN_V = 250.0
-LOOKAHEAD = 6  # drops tried in a copy of the world before each real drop
-SPAWN_GAP = 1.25  # after a piece lands, the next one appears
+V_MAX = 1600.0  # terminal fall speed
+TRIES = 24  # drops tried in a copy of the world before each real drop
+LOOK_SECS = 2.6
+FIT_GOOD = 0.07  # a trial this close to the slot is taken at once
+FIT_MAX = 0.2  # if no trial lands the piece within this (in cells), the run is dropped
+SPAWN_GAP = 1.6  # after a piece lands, the next one appears
 ALPHA_CELL = 0.02  # per substep pull of every cell towards a square: the jelly's stiffness
 ALPHA_BODY = 0.003  # per substep pull of the whole piece towards its shape
 DAMP = 0.9993
+INNER_DAMP = 0.995  # per substep, on motion relative to the piece
 FRICTION = 0.15
-ROW_FULL = 0.8  # every row up to the line at least this full of jelly...
-MEAN_FULL = 0.9  # ...and on average this full: the board is done
-OVER_MAX = 0.75  # no cell centre may sit more than this far above the line at the end
 SETTLE = 0.5  # seconds after the last landing before the finish is checked
 TAIL = 3.4
 MAX_T = 36.0
@@ -187,6 +189,9 @@ class World:
         if not len(X):
             return []
         V[:, 1] += GRAVITY * DT
+        air = ~self.landed_nodes
+        if air.any():  # air drag: a falling piece tops out at V_MAX
+            V[air, 1] = np.minimum(V[air, 1], V_MAX)
         old = X.copy()
         X += V * DT
         # every cell wants to stay a square
@@ -207,6 +212,12 @@ class World:
         X[lo, 0] = LEFT
         X[hi, 0] = RIGHT
         V[:] = (X - old) / DT * DAMP
+        # internal damping: a piece's wobble (motion relative to the piece itself) dies down, so a
+        # landing squishes and jiggles but does not spring the piece back up into the air
+        nb = len(self.bodies)
+        cnt = np.bincount(self.node_body, minlength=nb)[:, None]
+        vm = np.stack([np.bincount(self.node_body, V[:, 0], nb), np.bincount(self.node_body, V[:, 1], nb)], 1) / cnt
+        V[:] = vm[self.node_body] + (V - vm[self.node_body]) * INNER_DAMP
         if len(touched[0]):
             V[touched[0]] *= 1 - FRICTION
         hit = set(self.node_body[fl].tolist()) | touched[1]
@@ -259,134 +270,111 @@ class World:
         return np.concatenate([node, ea, eb]), set(self.bowner[pi].tolist()) | set(bj.tolist())
 
 
-# -------------------------------------------------------------------- drop picker
+# -------------------------------------------------------------------- the plan
 
-def occupancy(world):
-    """Which grid squares (column, row from the floor) hold the centre of a jelly cell right now."""
-    occ = set()
-    for b in world.bodies:
-        cen = world.X[b.cell_idx + b.off].mean(1)
-        for x, y in cen:
-            c, r = int((x - LEFT) // CELL), int((FLOOR - y) // CELL)
-            if 0 <= c < COLS and r >= 0:
-                occ.add((c, r))
-    return occ
+def _tile(region, rng, budget):
+    """Exact cover of `region` (cells as (column, row from the floor)) by tetrominoes, random order."""
+    pieces = []
+    free = set(region)
 
+    def rec():
+        budget[0] -= 1
+        if budget[0] < 0:
+            return False
+        if not free:
+            return True
+        c0, r0 = min(free, key=lambda q: (q[1], q[0]))
+        opts = [(k, o) for k in KINDS for o in orientations(k)]
+        rng.shuffle(opts)
+        for k, o in opts:
+            ac, ar = min(o, key=lambda q: (q[1], q[0]))  # anchor the lowest-leftmost cell on (c0, r0)
+            cells = [(c0 + c - ac, r0 + r - ar) for c, r in o]
+            if all(q in free for q in cells):
+                free.difference_update(cells)
+                pieces.append((k, cells))
+                if rec():
+                    return True
+                pieces.pop()
+                free.update(cells)
+        return False
 
-def pick_drop(occ, kind, rng):
-    """Classic heuristic on the approximate grid: low, few holes, flat, under the line.
-
-    Returns (orientation, column, score)."""
-    heights = [max([r + 1 for c, r in occ if c == col], default=0) for col in range(COLS)]
-    best = []
-    for o in orientations(kind):
-        w = max(c for c, _ in o) + 1
-        hgt = max(r for _, r in o) + 1
-        for c0 in range(COLS - w + 1):
-            cells = [(c0 + c, hgt - 1 - r) for c, r in o]  # o is y-down; rows count up from the floor
-            base = max(heights[c] - min(rr for cc, rr in cells if cc == c) for c, _ in cells)
-            placed = [(c, r + base) for c, r in cells]
-            hs = heights[:]
-            for c, r in placed:
-                hs[c] = max(hs[c], r + 1)
-            filled = occ | set(placed)
-            holes = sum(1 for c in range(COLS) for r in range(hs[c]) if (c, r) not in filled)
-            bump = sum(abs(hs[i] - hs[i + 1]) for i in range(COLS - 1))
-            over = sum(1 for _, r in placed if r >= ROWS)
-            score = 0.5 * sum(hs) + 3.5 * holes + 0.35 * bump + 30.0 * over + rng.random() * 0.5
-            best.append((score, o, c0, over))
-    best.sort(key=lambda x: x[0])
-    return best[0]
+    return pieces if rec() else None
 
 
-def candidates(occ, kinds, rng, k):
-    """The k best-looking (kind, orientation, column) drops by the grid heuristic."""
-    out = []
-    for kind in kinds:
-        heights = [max([r + 1 for c, r in occ if c == col], default=0) for col in range(COLS)]
-        for o in orientations(kind):
-            w = max(c for c, _ in o) + 1
-            hgt = max(r for _, r in o) + 1
-            for c0 in range(COLS - w + 1):
-                cells = [(c0 + c, hgt - 1 - r) for c, r in o]
-                base = max(heights[c] - min(rr for cc, rr in cells if cc == c) for c, _ in cells)
-                placed = [(c, r + base) for c, r in cells]
-                hs = heights[:]
-                for c, r in placed:
-                    hs[c] = max(hs[c], r + 1)
-                filled = occ | set(placed)
-                holes = sum(1 for c in range(COLS) for r in range(hs[c]) if (c, r) not in filled)
-                bump = sum(abs(hs[i] - hs[i + 1]) for i in range(COLS - 1))
-                over = sum(1 for _, r in placed if r >= ROWS)
-                score = 0.5 * sum(hs) + 3.5 * holes + 0.35 * bump + 30.0 * over + rng.random() * 0.3
-                out.append((score, kind, o, c0))
-    out.sort(key=lambda x: x[0])
-    return out[:k]
+def _order(pieces, rng):
+    """A drop order in which every piece can fall straight down into its slot (or None)."""
+    n = len(pieces)
+    after = {i: set() for i in range(n)}  # i must come after these
+    for i, (_, a) in enumerate(pieces):
+        for j, (_, b) in enumerate(pieces):
+            if i != j and any(ca == cb and ra > rb for ca, ra in a for cb, rb in b):
+                after[i].add(j)
+    done, order = set(), []
+    while len(order) < n:
+        ready = [i for i in range(n) if i not in done and after[i] <= done]
+        if not ready:
+            return None
+        ready.sort(key=lambda i: min(r for _, r in pieces[i][1]))
+        i = ready[0] if rng.random() < 0.6 else rng.choice(ready)
+        done.add(i)
+        order.append(i)
+    return [pieces[i] for i in order]
 
 
-def make_piece(o, c0, colour, tilt, jitter):
-    b = Body(o, [colour] * 4)
-    w = (max(c for c, _ in o) + 1) * CELL
-    hh = (max(r for _, r in o) + 1) * CELL
-    rel = np.array([(gx * H, gy * H) for gx, gy in b.keys]) - (w / 2, hh / 2)
+def plan(seed: int, attempt: int = 0):
+    """A gap-free layout of the box up to the line, and an order to drop it in."""
+    rng = random.Random(seed * 7907 + attempt + 171)
+    region = [(c, r) for r in range(ROWS) for c in range(COLS)]
+    for _ in range(200):
+        pieces = _tile(region, rng, [5000])
+        if pieces and len({k for k, _ in pieces}) >= 5:
+            ordered = _order(pieces, rng)
+            if ordered:
+                return [{"kind": k, "cells": sorted(cells)} for k, cells in ordered]
+    raise RuntimeError("no plan")
+
+
+def make_piece(slot, colour, dx=0.0, tilt=0.0, vy=SPAWN_V):
+    """A jelly piece shaped like its slot, hanging above it (shifted dx cells, tilted), falling at vy."""
+    cmin, rmax = min(c for c, _ in slot), max(r for _, r in slot)
+    b = Body([(c - cmin, rmax - r) for c, r in slot], [colour] * 4)
+    b.target = np.array([(LEFT + (c + 0.5) * CELL, FLOOR - (r + 0.5) * CELL) for c, r in slot])
+    rest = np.array([(gx * H, gy * H) for gx, gy in b.keys]) + (LEFT + cmin * CELL, FLOOR - (rmax + 1) * CELL)
+    cen = rest.mean(0)
     cs, sn = math.cos(tilt), math.sin(tilt)
+    rel = rest - cen
     rel = np.stack([rel[:, 0] * cs - rel[:, 1] * sn, rel[:, 0] * sn + rel[:, 1] * cs], 1)
-    X = rel + (LEFT + c0 * CELL + w / 2 + jitter * CELL, SPAWN_Y)
+    X = rel + (cen[0] + dx * CELL, SPAWN_Y)
     X[:, 0] = np.clip(X[:, 0], LEFT + 1, RIGHT - 1)
-    return b, X, np.tile([0.0, SPAWN_V], (len(X), 1))
+    return b, X, np.tile([0.0, vy], (len(X), 1))
 
 
-def gaps(world):
-    """How badly the jelly fills the box: empty area under the surface plus jelly above the line."""
-    sc = 0.125
-    w, h = int(COLS * CELL * sc), int((ROWS + 3) * CELL * sc)
-    top = FLOOR - h / sc
-    img = Image.new("L", (w, h), 0)
-    d = ImageDraw.Draw(img)
-    ring = [0, 1, 2, 5, 8, 7, 6, 3]
-    for b in world.bodies:
-        for ci in b.cell_idx:
-            pts = world.X[ci[ring] + b.off]
-            d.polygon([((x - LEFT) * sc, (y - top) * sc) for x, y in pts], fill=255)
-    a = np.asarray(img) > 127
-    line = int((FILL_LINE - top) * sc)
-    has = a.any(0)
-    first = np.where(has, a.argmax(0), h)
-    below = np.arange(h)[:, None] >= first[None, :]
-    holes = float((below & ~a).sum())
-    over = float(a[:line].sum())
-    return (holes + 3.0 * over) / (CELL * sc) ** 2  # in cells
+def fit_error(world):
+    """How far the jelly is from its planned layout, in cells: the worst piece's mean sideways
+    offset plus how unevenly its row sits. A whole row sinking together (the stack squashed by its
+    own weight) still counts as a perfect fit."""
+    cen, tgt = [], []
+    owner = []
+    for k, b in enumerate(world.bodies):
+        cen.append(world.X[b.cell_idx + b.off].mean(1))
+        tgt.append(b.target)
+        owner += [k] * len(b.cells)
+    cen, tgt, owner = np.concatenate(cen), np.concatenate(tgt), np.array(owner)
+    d = cen - tgt
+    rows = np.round((FLOOR - tgt[:, 1]) / CELL - 0.5).astype(int)
+    sink = np.array([np.median(d[rows == r, 1]) for r in rows])
+    e = np.hypot(d[:, 0], d[:, 1] - sink)
+    return max(float(e[owner == k].mean()) for k in range(len(world.bodies))) / CELL
 
 
-def lookahead(world, b, X, V, secs=1.3):
+def try_drop(world, piece, secs=LOOK_SECS):
+    """Drop the piece in a copy of the world and see how well everything ends up in its slot."""
     w = world.clone()
+    b, X, V = piece
     w.add(copy.copy(b), X, V)
     for _ in range(int(secs / DT)):
         w.step()
-    return gaps(w)
-
-
-def row_fill(world):
-    """Fraction of each grid row up to the line (counted from the floor) covered by settled jelly."""
-    sc = 0.25
-    w, h = int(COLS * CELL * sc), int((ROWS + 1) * CELL * sc)
-    top = FLOOR - h / sc
-    img = Image.new("L", (w, h), 0)
-    d = ImageDraw.Draw(img)
-    ring = [0, 1, 2, 5, 8, 7, 6, 3]
-    for b in world.bodies:
-        if not b.landed:
-            continue
-        for ci in b.cell_idx:
-            pts = world.X[ci[ring] + b.off]
-            d.polygon([((x - LEFT) * sc, (y - top) * sc) for x, y in pts], fill=255)
-    a = np.asarray(img, float) / 255
-    rows = []
-    for r in range(ROWS):
-        y1, y0 = FLOOR - r * CELL, FLOOR - (r + 1) * CELL
-        sl = a[int((y0 - top + 0.15 * CELL) * sc):int((y1 - top - 0.15 * CELL) * sc)]
-        rows.append(float(sl.mean()))
-    return rows
+    return fit_error(w)
 
 
 # -------------------------------------------------------------------- simulation
@@ -397,14 +385,14 @@ def simulate(seed: int, attempt: int = 0, force: bool = False):
     order = list(range(len(PALETTE)))
     style.shuffle(order)
     world = World()
-    frames = []  # (topology version, X copy, fill per row)
+    frames = []  # (topology version, X copy, pieces landed)
     snaps = {}
     events, landings = [], []
     finish = None
     next_spawn, n_spawned = 0.3, 0
-    last_kind = None
+    drops = plan(seed, attempt)
+    fits = []
     max_squash = 0.0
-    fill = [0.0] * ROWS
     step = 0
     sparks = []
     prng = random.Random(seed)
@@ -414,21 +402,15 @@ def simulate(seed: int, attempt: int = 0, force: bool = False):
             fi = step // SUB
             if world.version not in snaps:
                 snaps[world.version] = [(b, b.off) for b in world.bodies]
-            if fi % 3 == 0 and world.bodies:
-                fill = row_fill(world)
-            frames.append((world.version, world.X.copy(), list(fill)))
+            frames.append((world.version, world.X.copy(), len(landings)))
             if finish is not None and t >= finish + TAIL:
                 break
-            if finish is None and (t > MAX_T or n_spawned > 18):
+            if finish is None and t > MAX_T:
                 if not force:
                     return None
                 finish = t
             all_down = world.bodies and all(b.landed for b in world.bodies)
-            if (finish is None and all_down and landings and t - landings[-1] >= SETTLE
-                    and min(fill) >= ROW_FULL and sum(fill) / ROWS >= MEAN_FULL):
-                top = min(float(world.X[b.cell_idx + b.off].mean(1)[:, 1].min()) for b in world.bodies)
-                if top < FILL_LINE - OVER_MAX * CELL and not force:
-                    return None  # full, but a piece sticks out over the line: not a clean finish
+            if (finish is None and n_spawned == len(drops) and all_down and t - landings[-1] >= SETTLE):
                 finish = t
                 events.append({"t": t, "kind": "boom", "note": 0, "amp": 1.0})
             if world.bodies and fi % 2 == 0:  # squash: height of each cell against its rest size
@@ -436,28 +418,31 @@ def simulate(seed: int, attempt: int = 0, force: bool = False):
                 hgt = P[:, 6:, 1].mean(1) - P[:, :3, 1].mean(1)
                 max_squash = max(max_squash, float(1 - hgt.min() / CELL))
         waiting = any(not b.landed for b in world.bodies)
-        if finish is None and not waiting and t >= next_spawn:
-            cen_y = [float(world.X[b.cell_idx + b.off].mean(1)[:, 1].min()) for b in world.bodies]
-            if cen_y and min(cen_y) < FILL_LINE - OVER_MAX * CELL:
-                if not force:
-                    return None  # piled too high: not a clean fill
-                finish = t
-            elif (lambda f: min(f) < ROW_FULL or sum(f) / ROWS < MEAN_FULL)(row_fill(world)):
-                # look ahead: try the best-looking drops in a copy of the world, keep the one that
-                # leaves the fewest gaps. Once dropped, the piece falls freely.
-                tilt, jitter = rng.uniform(-0.05, 0.05), rng.uniform(-0.1, 0.1)
-                colour = order[n_spawned % len(order)]
-                best = None
-                for _, kind, o, c0 in candidates(occupancy(world), [k for k in KINDS if k != last_kind], rng,
-                                                 LOOKAHEAD):
-                    trial = make_piece(o, c0, colour, tilt, jitter)
-                    g = lookahead(world, *trial)
-                    if best is None or g < best[0]:
-                        best = (g, kind, trial)
-                _, last_kind, (b, X, V) = best
-                world.add(b, X, V)
-                b.spawn_t = t
-                n_spawned += 1
+        if finish is None and not waiting and t >= next_spawn and n_spawned < len(drops):
+            # work the physics backwards by trial: drop the piece in a copy of the world from a few
+            # starting positions, angles and speeds, and use the one that lands snugly in its slot.
+            # The real drop then falls freely, exactly as in the trial.
+            slot = drops[n_spawned]["cells"]
+            colour = order[n_spawned % len(order)]
+            best = None
+            for k in range(TRIES):
+                if k == 0:
+                    dx, tilt, vy = 0.0, 0.0, SPAWN_V
+                else:
+                    dx, tilt, vy = rng.uniform(-0.7, 0.7), rng.uniform(-0.15, 0.15), rng.uniform(0, 700)
+                piece = make_piece(slot, colour, dx, tilt, vy)
+                err = try_drop(world, piece)
+                if best is None or err < best[0]:
+                    best = (err, piece)
+                if err < FIT_GOOD:
+                    break
+            if best[0] > FIT_MAX and not force:
+                return None  # no way found to drop this piece snugly
+            b, X, V = best[1]
+            world.add(b, X, V)
+            b.spawn_t = t
+            fits.append(best[0])
+            n_spawned += 1
         for k in world.step():
             b = world.bodies[k]
             b.land_t = t
@@ -557,17 +542,11 @@ def simulate(seed: int, attempt: int = 0, force: bool = False):
                 poly(face(P9, 0.2, 0.2, 0.8, 0.8), inner)
                 poly(face(P9, 0.26, 0.24, 0.48, 0.36, 2), lerp(col, WHITE, 0.55 + 0.4 * w))
         draw_particles(lc, sparks, t, bg=(0, 0, 0), gravity=600.0)
-        # box and the fill line
+        # the box
         lc.line([(LEFT - 10, BOX_TOP), (LEFT - 10, FLOOR + 10), (RIGHT + 10, FLOOR + 10), (RIGHT + 10, BOX_TOP)],
                 (110, 120, 255), 6)
         md.line([((LEFT - 10) * SS, BOX_TOP * SS), ((LEFT - 10) * SS, (FLOOR + 10) * SS),
                  ((RIGHT + 10) * SS, (FLOOR + 10) * SS), ((RIGHT + 10) * SS, BOX_TOP * SS)], fill=255, width=6 * SS)
-        lit = done > 0
-        for k in range(16):
-            x0 = LEFT + k * (RIGHT - LEFT) / 16
-            seg = [(x0 + 6, FILL_LINE), (x0 + (RIGHT - LEFT) / 16 - 6, FILL_LINE)]
-            lc.line(seg, (255, 230, 90) if lit else (90, 90, 150), 4)
-            md.line([(x * SS, y * SS) for x, y in seg], fill=255, width=4 * SS)
         small = layer.resize((size[0] // 8, size[1] // 8), Image.BILINEAR)
         glow = small.filter(ImageFilter.GaussianBlur(5)).resize(size, Image.BILINEAR)
         glow = ImageEnhance.Brightness(glow).enhance(1.6 + 1.2 * done)
@@ -579,8 +558,7 @@ def simulate(seed: int, attempt: int = 0, force: bool = False):
 
     def overlay(txt, i):
         t = i / FPS
-        fill_now = frames[i][2]
-        pct = min(99, int(100 * sum(fill_now) / ROWS / MEAN_FULL))  # 100% only once the board is done
+        pct = int(100 * frames[i][2] / len(drops))
         if t >= finish:
             pct = 100
             size = int(140 * min(1.0, 0.6 + (t - finish - 0.5) * 3)) if t >= finish + 0.5 else 0
@@ -593,7 +571,7 @@ def simulate(seed: int, attempt: int = 0, force: bool = False):
     return LabSim("jelly_blocks", seed, attempt, nf, finish, events, draw, overlay, hook, title + " #shorts",
                   "Neon soft-body falling blocks: every piece is real jelly physics, drifting down, squishing and "
                   "slumping into the gaps until the box is perfectly full.",
-                  info={"landings": landings, "max_squash": max_squash, "spawned": n_spawned, "fill": fill,
+                  info={"plan": drops, "fits": fits, "fit_end": fit_error(world), "landings": landings, "max_squash": max_squash, "spawned": n_spawned,
                         "frames": [(snaps[v], X) for v, X, _ in frames[:: FPS // 4]]},
                   bg=bg)
 
@@ -602,7 +580,6 @@ def quality_ok(sim):
     ok = length_ok(sim, 18, 38)
     if not ok[0]:
         return ok
-    f = sim.info["fill"]
-    if min(f) < ROW_FULL or sum(f) / ROWS < MEAN_FULL:
-        return False, "board not filled"
+    if max(sim.info["fits"]) > FIT_MAX or sim.info["fit_end"] > FIT_MAX:
+        return False, "a piece did not end up in its slot"
     return True, "ok"

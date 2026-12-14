@@ -181,16 +181,49 @@ def test_merge_drop_drops_random_small_balls_through_the_neck():
     assert len(set(drops)) == 3
 
 
-def test_jelly_blocks_pieces_are_free_soft_bodies_not_grid_slots():
+def test_jelly_blocks_plan_fills_the_box_without_gaps():
+    from autoshort.lab import jelly_blocks as jb
+
+    drops = jb.plan(SEED)
+    cells = [c for d in drops for c in d["cells"]]
+    assert len(cells) == len(set(cells))
+    assert set(cells) == {(c, r) for c in range(jb.COLS) for r in range(jb.ROWS)}
+    assert all(sorted(jb._norm(d["cells"])) in [sorted(o) for o in jb.orientations(d["kind"])] for d in drops)
+
+
+def test_jelly_blocks_every_slot_is_open_from_above_when_its_piece_drops():
+    from autoshort.lab import jelly_blocks as jb
+
+    placed = set()
+    for d in jb.plan(SEED):
+        for c, r in d["cells"]:
+            # nothing already placed above it in its column, and it rests on the floor or a placed cell
+            assert not any(pc == c and pr > r for pc, pr in placed)
+        assert any(r == 0 or (c, r - 1) in placed or (c, r - 1) in d["cells"] for c, r in d["cells"])
+        placed |= set(d["cells"])
+
+
+def test_jelly_blocks_fit_error_ignores_a_row_sinking_together():
+    from autoshort.lab import jelly_blocks as jb
+
+    w = jb.World()
+    b, X, V = jb.make_piece([(0, 0), (1, 0), (2, 0), (3, 0)], 0)
+    w.add(b, X - X.mean(0) + b.target.mean(0), V * 0)  # exactly in its slot
+    assert jb.fit_error(w) < 0.02
+    w.X[:, 1] += 30  # the whole row squashed down a bit
+    assert jb.fit_error(w) < 0.02
+    w.X[:, 0] += 40  # shifted sideways out of its slot
+    assert jb.fit_error(w) > 0.3
+
+
+def test_jelly_blocks_pieces_snap_into_their_slots():
     from autoshort.lab import jelly_blocks as jb
 
     s = sim_for("jelly_blocks")
-    # off the grid: settled pieces end up tilted and bent, not on exact cell positions
-    bodies, X = s.info["frames"][-1]
-    cen = np.concatenate([X[b.cell_idx + off].mean(1) for b, off in bodies])
-    off_grid = np.abs(((cen[:, 0] - jb.LEFT) / jb.CELL - 0.5) % 1 - 0.5)
-    assert off_grid.max() > 0.15
-    assert s.info["max_squash"] > 0.15  # cells visibly squash under landings and weight
+    assert len(s.info["fits"]) == len(s.info["plan"]) == len(s.info["landings"])
+    assert max(s.info["fits"]) <= jb.FIT_MAX and s.info["fit_end"] <= jb.FIT_MAX
+    assert s.info["landings"][-1] < s.finish_t
+    assert s.info["max_squash"] > 0.15  # cells visibly squash on landing and under weight
 
 
 def test_jelly_blocks_bodies_do_not_sink_into_each_other():
@@ -215,45 +248,13 @@ def test_jelly_blocks_bodies_do_not_sink_into_each_other():
                     assert not any(deep_inside(p, poly) for p in X[c.cell_idx + oo].mean(1))
 
 
-def test_jelly_blocks_stay_in_the_box_and_end_with_the_board_filled():
+def test_jelly_blocks_stay_in_the_box():
     from autoshort.lab import jelly_blocks as jb
 
     s = sim_for("jelly_blocks")
     for bodies, X in s.info["frames"]:
         if len(X):
             assert X[:, 0].min() >= jb.LEFT - 1 and X[:, 0].max() <= jb.RIGHT + 1 and X[:, 1].max() <= jb.FLOOR + 1
-    fill = s.info["fill"]
-    assert min(fill) >= jb.ROW_FULL and sum(fill) / jb.ROWS >= jb.MEAN_FULL
-    assert len(s.info["landings"]) >= 8
-    assert s.info["landings"][-1] < s.finish_t  # every piece is down before PERFECT FIT
-    # nothing sticks out far above the fill line at the end
-    bodies, X = s.info["frames"][-1]
-    top = min(float(X[b.cell_idx + off].mean(1)[:, 1].min()) for b, off in bodies)
-    assert top >= jb.FILL_LINE - 0.9 * jb.CELL
-
-
-def test_jelly_blocks_gap_measure_sees_holes_under_the_surface():
-    from autoshort.lab import jelly_blocks as jb
-
-    flat = jb.World()
-    b, X, V = jb.make_piece(jb.orientations("I")[0], 0, 0, 0.0, 0.0)  # flat I on the floor
-    flat.add(b, X + (0, jb.FLOOR - X[:, 1].max()), V * 0)
-    bridge = jb.World()
-    b, X, V = jb.make_piece(jb.orientations("I")[0], 0, 0, 0.0, 0.0)  # the same I, one cell up: a hole under it
-    bridge.add(b, X + (0, jb.FLOOR - jb.CELL - X[:, 1].max()), V * 0)
-    assert jb.gaps(flat) < 0.3
-    assert jb.gaps(bridge) > 3.5
-
-
-def test_jelly_blocks_pieces_fall_freely():
-    from autoshort.lab import jelly_blocks as jb
-
-    s = sim_for("jelly_blocks")
-    # the first piece drops onto the empty floor under plain gravity
-    fall = s.info["landings"][0] - 0.3
-    lo = (-jb.SPAWN_V + (jb.SPAWN_V ** 2 + 2 * jb.GRAVITY * (jb.FLOOR - jb.SPAWN_Y - 2 * jb.CELL)) ** 0.5) / jb.GRAVITY
-    hi = (-jb.SPAWN_V + (jb.SPAWN_V ** 2 + 2 * jb.GRAVITY * (jb.FLOOR - jb.SPAWN_Y)) ** 0.5) / jb.GRAVITY
-    assert lo - 0.05 <= fall <= hi + 0.05
 
 
 def test_tank_battle_leaves_exactly_one_tank():
