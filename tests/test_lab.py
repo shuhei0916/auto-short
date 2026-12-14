@@ -232,9 +232,25 @@ def test_jelly_blocks_stay_in_the_box_and_end_with_the_board_filled():
     assert top >= jb.FILL_LINE - 0.9 * jb.CELL
 
 
-def test_jelly_blocks_pieces_drift_down_slowly_until_they_touch():
+def test_jelly_blocks_gap_measure_sees_holes_under_the_surface():
+    from autoshort.lab import jelly_blocks as jb
+
+    flat = jb.World()
+    b, X, V = jb.make_piece(jb.orientations("I")[0], 0, 0, 0.0, 0.0)  # flat I on the floor
+    flat.add(b, X + (0, jb.FLOOR - X[:, 1].max()), V * 0)
+    bridge = jb.World()
+    b, X, V = jb.make_piece(jb.orientations("I")[0], 0, 0, 0.0, 0.0)  # the same I, one cell up: a hole under it
+    bridge.add(b, X + (0, jb.FLOOR - jb.CELL - X[:, 1].max()), V * 0)
+    assert jb.gaps(flat) < 0.3
+    assert jb.gaps(bridge) > 3.5
+
+
+def test_jelly_blocks_pieces_fall_freely():
     from autoshort.lab import jelly_blocks as jb
 
     s = sim_for("jelly_blocks")
-    first_fall = s.info["landings"][0] - 0.3  # spawned at 0.3 s
-    assert first_fall > (jb.FLOOR - jb.SPAWN_Y - 2 * jb.CELL) / jb.V_DRIFT * 0.9
+    # the first piece drops onto the empty floor under plain gravity
+    fall = s.info["landings"][0] - 0.3
+    lo = (-jb.SPAWN_V + (jb.SPAWN_V ** 2 + 2 * jb.GRAVITY * (jb.FLOOR - jb.SPAWN_Y - 2 * jb.CELL)) ** 0.5) / jb.GRAVITY
+    hi = (-jb.SPAWN_V + (jb.SPAWN_V ** 2 + 2 * jb.GRAVITY * (jb.FLOOR - jb.SPAWN_Y)) ** 0.5) / jb.GRAVITY
+    assert lo - 0.05 <= fall <= hi + 0.05

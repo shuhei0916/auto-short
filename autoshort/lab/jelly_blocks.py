@@ -7,12 +7,14 @@ holes and gets squeezed by the pieces that land on it. Pieces collide as real
 soft bodies: a point of one piece inside another is pushed back out to the
 nearest edge. A drop picker aims each new piece at the low spots.
 
-Pieces drift down slowly and only get heavy once they touch something. No rows
-are cleared: the goal is a box filled to the line. When the bottom rows are full
+Pieces fall freely; nothing steers them after they are dropped. No rows are
+cleared: the goal is a box filled to the line without gaps. Many runs are
+simulated and only one where the jelly ends up filling the box is kept. When the bottom rows are full
 of jelly, a wave of light sweeps up the board: PERFECT FIT.
 """
 from __future__ import annotations
 
+import copy
 import math
 import random
 
@@ -35,17 +37,17 @@ H = CELL / S
 SUB = 8
 DT = 1 / (FPS * SUB)
 GRAVITY = 3400.0
-V_DRIFT = 430.0  # a piece in the air drifts down no faster than this
-SPAWN_Y = 560.0
-SPAWN_GAP = 0.55  # after a piece lands, the next one appears
-ALPHA_GUIDE = 0.004
-GUIDE_AFTER = 0.8
+SPAWN_Y = 520.0
+SPAWN_V = 250.0
+LOOKAHEAD = 6  # drops tried in a copy of the world before each real drop
+SPAWN_GAP = 1.25  # after a piece lands, the next one appears
 ALPHA_CELL = 0.02  # per substep pull of every cell towards a square: the jelly's stiffness
 ALPHA_BODY = 0.003  # per substep pull of the whole piece towards its shape
 DAMP = 0.9993
 FRICTION = 0.15
-ROW_FULL = 0.82  # every row up to the line at least this full of jelly...
-MEAN_FULL = 0.89  # ...and on average this full: the board is done
+ROW_FULL = 0.8  # every row up to the line at least this full of jelly...
+MEAN_FULL = 0.9  # ...and on average this full: the board is done
+OVER_MAX = 0.75  # no cell centre may sit more than this far above the line at the end
 SETTLE = 0.5  # seconds after the last landing before the finish is checked
 TAIL = 3.4
 MAX_T = 36.0
@@ -102,7 +104,6 @@ class Body:
         self.off = 0
         self.landed = False
         self.land_t = None
-        self.guide_x = None  # centre x the piece is steered to while it is placed
 
     def _outline(self):
         cs = set(self.cells)
@@ -159,6 +160,13 @@ class World:
         self.bodies.append(body)
         self.rebuild(np.concatenate([self.X, X]), np.concatenate([self.V, V]))
 
+    def clone(self):
+        w = World()
+        w.bodies = [copy.copy(b) for b in self.bodies]
+        if w.bodies:
+            w.rebuild(self.X.copy(), self.V.copy())
+        return w
+
     # ---------------------------------------------------------------- dynamics
     @staticmethod
     def _match(P, q, alpha):
@@ -173,15 +181,12 @@ class World:
         gy = q[..., 0] * sn + q[..., 1] * cs
         return alpha * (c + np.stack([gx, gy], -1) - P)
 
-    def step(self, t=0.0):
+    def step(self):
         """One substep. Returns indices of bodies that touched something for the first time."""
         X, V = self.X, self.V
         if not len(X):
             return []
         V[:, 1] += GRAVITY * DT
-        air = ~self.landed_nodes
-        if air.any():  # still in the air: a slow, floaty descent
-            V[air, 1] = np.minimum(V[air, 1], V_DRIFT)
         old = X.copy()
         X += V * DT
         # every cell wants to stay a square
@@ -189,15 +194,10 @@ class World:
         acc = np.zeros_like(X)
         np.add.at(acc, self.cells.ravel(), corr.reshape(-1, 2))
         X += acc / np.maximum(self.cell_cnt, 1)
-        # every piece wants to keep its outline; a piece that is still being placed is also
-        # steered gently upright and over its column, like a player guiding it in
+        # every piece wants to keep its outline
         for b in self.bodies:
             sl = slice(b.off, b.off + len(b.keys))
             X[sl] += self._match(X[sl][None], b.q[None], ALPHA_BODY)[0]
-            if b.guide_x is not None and (b.land_t is None or t < b.land_t + GUIDE_AFTER):
-                c = X[sl].mean(0)
-                goal = b.q + (b.guide_x, c[1])
-                X[sl] += ALPHA_GUIDE * (goal - X[sl])
         touched = self._collide(X)
         # the box
         fl = X[:, 1] > FLOOR
@@ -299,6 +299,73 @@ def pick_drop(occ, kind, rng):
     return best[0]
 
 
+def candidates(occ, kinds, rng, k):
+    """The k best-looking (kind, orientation, column) drops by the grid heuristic."""
+    out = []
+    for kind in kinds:
+        heights = [max([r + 1 for c, r in occ if c == col], default=0) for col in range(COLS)]
+        for o in orientations(kind):
+            w = max(c for c, _ in o) + 1
+            hgt = max(r for _, r in o) + 1
+            for c0 in range(COLS - w + 1):
+                cells = [(c0 + c, hgt - 1 - r) for c, r in o]
+                base = max(heights[c] - min(rr for cc, rr in cells if cc == c) for c, _ in cells)
+                placed = [(c, r + base) for c, r in cells]
+                hs = heights[:]
+                for c, r in placed:
+                    hs[c] = max(hs[c], r + 1)
+                filled = occ | set(placed)
+                holes = sum(1 for c in range(COLS) for r in range(hs[c]) if (c, r) not in filled)
+                bump = sum(abs(hs[i] - hs[i + 1]) for i in range(COLS - 1))
+                over = sum(1 for _, r in placed if r >= ROWS)
+                score = 0.5 * sum(hs) + 3.5 * holes + 0.35 * bump + 30.0 * over + rng.random() * 0.3
+                out.append((score, kind, o, c0))
+    out.sort(key=lambda x: x[0])
+    return out[:k]
+
+
+def make_piece(o, c0, colour, tilt, jitter):
+    b = Body(o, [colour] * 4)
+    w = (max(c for c, _ in o) + 1) * CELL
+    hh = (max(r for _, r in o) + 1) * CELL
+    rel = np.array([(gx * H, gy * H) for gx, gy in b.keys]) - (w / 2, hh / 2)
+    cs, sn = math.cos(tilt), math.sin(tilt)
+    rel = np.stack([rel[:, 0] * cs - rel[:, 1] * sn, rel[:, 0] * sn + rel[:, 1] * cs], 1)
+    X = rel + (LEFT + c0 * CELL + w / 2 + jitter * CELL, SPAWN_Y)
+    X[:, 0] = np.clip(X[:, 0], LEFT + 1, RIGHT - 1)
+    return b, X, np.tile([0.0, SPAWN_V], (len(X), 1))
+
+
+def gaps(world):
+    """How badly the jelly fills the box: empty area under the surface plus jelly above the line."""
+    sc = 0.125
+    w, h = int(COLS * CELL * sc), int((ROWS + 3) * CELL * sc)
+    top = FLOOR - h / sc
+    img = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(img)
+    ring = [0, 1, 2, 5, 8, 7, 6, 3]
+    for b in world.bodies:
+        for ci in b.cell_idx:
+            pts = world.X[ci[ring] + b.off]
+            d.polygon([((x - LEFT) * sc, (y - top) * sc) for x, y in pts], fill=255)
+    a = np.asarray(img) > 127
+    line = int((FILL_LINE - top) * sc)
+    has = a.any(0)
+    first = np.where(has, a.argmax(0), h)
+    below = np.arange(h)[:, None] >= first[None, :]
+    holes = float((below & ~a).sum())
+    over = float(a[:line].sum())
+    return (holes + 3.0 * over) / (CELL * sc) ** 2  # in cells
+
+
+def lookahead(world, b, X, V, secs=1.3):
+    w = world.clone()
+    w.add(copy.copy(b), X, V)
+    for _ in range(int(secs / DT)):
+        w.step()
+    return gaps(w)
+
+
 def row_fill(world):
     """Fraction of each grid row up to the line (counted from the floor) covered by settled jelly."""
     sc = 0.25
@@ -360,7 +427,7 @@ def simulate(seed: int, attempt: int = 0, force: bool = False):
             if (finish is None and all_down and landings and t - landings[-1] >= SETTLE
                     and min(fill) >= ROW_FULL and sum(fill) / ROWS >= MEAN_FULL):
                 top = min(float(world.X[b.cell_idx + b.off].mean(1)[:, 1].min()) for b in world.bodies)
-                if top < FILL_LINE - 0.9 * CELL and not force:
+                if top < FILL_LINE - OVER_MAX * CELL and not force:
                     return None  # full, but a piece sticks out over the line: not a clean finish
                 finish = t
                 events.append({"t": t, "kind": "boom", "note": 0, "amp": 1.0})
@@ -371,24 +438,27 @@ def simulate(seed: int, attempt: int = 0, force: bool = False):
         waiting = any(not b.landed for b in world.bodies)
         if finish is None and not waiting and t >= next_spawn:
             cen_y = [float(world.X[b.cell_idx + b.off].mean(1)[:, 1].min()) for b in world.bodies]
-            if cen_y and min(cen_y) < FILL_LINE - 0.9 * CELL:
+            if cen_y and min(cen_y) < FILL_LINE - OVER_MAX * CELL:
                 if not force:
                     return None  # piled too high: not a clean fill
                 finish = t
             elif (lambda f: min(f) < ROW_FULL or sum(f) / ROWS < MEAN_FULL)(row_fill(world)):
-                kind = rng.choice([k for k in KINDS if k != last_kind])
-                last_kind = kind
-                _, o, c0, over = pick_drop(occupancy(world), kind, rng)
-                b = Body(o, [order[n_spawned % len(order)]] * 4)
-                w = (max(c for c, _ in o) + 1) * CELL
-                hh = (max(r for _, r in o) + 1) * CELL
-                rel = np.array([(gx * H, gy * H) for gx, gy in b.keys]) - (w / 2, hh / 2)
-                X = rel + (LEFT + c0 * CELL + w / 2, SPAWN_Y)
-                b.guide_x = float(X[:, 0].mean())
-                world.add(b, X, np.tile([0.0, V_DRIFT], (len(X), 1)))
+                # look ahead: try the best-looking drops in a copy of the world, keep the one that
+                # leaves the fewest gaps. Once dropped, the piece falls freely.
+                tilt, jitter = rng.uniform(-0.05, 0.05), rng.uniform(-0.1, 0.1)
+                colour = order[n_spawned % len(order)]
+                best = None
+                for _, kind, o, c0 in candidates(occupancy(world), [k for k in KINDS if k != last_kind], rng,
+                                                 LOOKAHEAD):
+                    trial = make_piece(o, c0, colour, tilt, jitter)
+                    g = lookahead(world, *trial)
+                    if best is None or g < best[0]:
+                        best = (g, kind, trial)
+                _, last_kind, (b, X, V) = best
+                world.add(b, X, V)
                 b.spawn_t = t
                 n_spawned += 1
-        for k in world.step(t):
+        for k in world.step():
             b = world.bodies[k]
             b.land_t = t
             landings.append(t)
