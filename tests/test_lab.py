@@ -20,8 +20,8 @@ def sim_for(fmt):
     return _cache[fmt]
 
 
-def test_eighteen_lab_formats_and_only_the_adopted_ones_in_the_daily_rotation():
-    assert len(LAB_FORMATS) == len(set(LAB_FORMATS)) == 18
+def test_nineteen_lab_formats_and_only_the_adopted_ones_in_the_daily_rotation():
+    assert len(LAB_FORMATS) == len(set(LAB_FORMATS)) == 19
     assert set(LAB_FORMATS) & set(FORMATS) == {"many_rings", "shrinking_circle", "sword", "elimination"}
     assert set(WINNER_FORMATS) <= set(LAB_FORMATS)
 
@@ -68,7 +68,7 @@ def test_first_and_last_frames_render(fmt):
     assert [im.size for im in shots] == [(1080, 1920)] * 3
 
 
-@pytest.mark.parametrize("fmt", ["sword", "elimination", "merge_drop"])
+@pytest.mark.parametrize("fmt", ["sword", "elimination", "merge_drop", "ring_drop"])
 def test_lab_audio_matches_video_length(fmt, tmp_path):
     from autoshort.lab.audio import build_lab_audio
 

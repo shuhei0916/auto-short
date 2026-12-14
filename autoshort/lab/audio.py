@@ -45,6 +45,10 @@ def _shot(freq: float, dur: float, amp: float, rng) -> np.ndarray:
 
 
 def build_lab_audio(sim, path: Path) -> None:
+    if sim.info.get("song"):
+        from .song import build_song_audio
+
+        return build_song_audio(sim, path)
     rng = np.random.default_rng(sim.seed)
     buf = np.zeros(int(SR * sim.duration) + SR, dtype=np.float64)
     span = 14
