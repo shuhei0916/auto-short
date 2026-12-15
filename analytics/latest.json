@@ -1,8 +1,8 @@
 {
   "generated": "2026-12-15",
   "channel": {
-    "subscribers": 157,
-    "views": 195788
+    "subscribers": 158,
+    "views": 197795
   },
   "videos": [
     {
@@ -365,7 +365,7 @@
       "views": 11168,
       "likes": 86,
       "comments": 2,
-      "avg_view_pct": 91.4,
+      "avg_view_pct": 91.3,
       "avg_view_s": 25.0,
       "subs_gained": 11
     },
@@ -393,7 +393,7 @@
       "views": 1298,
       "likes": 18,
       "comments": 0,
-      "avg_view_pct": 89.1,
+      "avg_view_pct": 89.0,
       "avg_view_s": 19.0,
       "subs_gained": 1
     },
@@ -519,7 +519,7 @@
       "views": 1330,
       "likes": 7,
       "comments": 0,
-      "avg_view_pct": 58.7,
+      "avg_view_pct": 58.9,
       "avg_view_s": 17.0,
       "subs_gained": 1
     },
@@ -631,7 +631,7 @@
       "views": 60,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": 66.8,
+      "avg_view_pct": 67.9,
       "avg_view_s": 16.0,
       "subs_gained": 0
     },
@@ -701,7 +701,7 @@
       "views": 1274,
       "likes": 18,
       "comments": 0,
-      "avg_view_pct": 115.9,
+      "avg_view_pct": 115.5,
       "avg_view_s": 24.0,
       "subs_gained": 3
     },
@@ -715,7 +715,7 @@
       "views": 1226,
       "likes": 11,
       "comments": 0,
-      "avg_view_pct": 75.8,
+      "avg_view_pct": 75.5,
       "avg_view_s": 15.0,
       "subs_gained": 0
     },
@@ -729,7 +729,7 @@
       "views": 1342,
       "likes": 4,
       "comments": 0,
-      "avg_view_pct": 85.9,
+      "avg_view_pct": 86.4,
       "avg_view_s": 19.0,
       "subs_gained": 3
     },
@@ -740,10 +740,10 @@
       "title": "How many bounces until there is no room? #shorts",
       "published": "2026-12-11T23:00:00Z",
       "url": "https://youtube.com/shorts/MIhQX3r9LW0",
-      "views": 1553,
+      "views": 1563,
       "likes": 8,
       "comments": 0,
-      "avg_view_pct": 91.8,
+      "avg_view_pct": 93.2,
       "avg_view_s": 19.0,
       "subs_gained": 0
     },
@@ -754,12 +754,12 @@
       "title": "5 rubber bands vs a falling sword #shorts",
       "published": "2026-12-12T15:00:00Z",
       "url": "https://youtube.com/shorts/nGxU3ju0HsU",
-      "views": 26191,
+      "views": 26188,
       "likes": 196,
       "comments": 0,
-      "avg_view_pct": 99.5,
+      "avg_view_pct": 98.9,
       "avg_view_s": 32.0,
-      "subs_gained": 27
+      "subs_gained": 28
     },
     {
       "id": "9fkItIQetRc",
@@ -771,7 +771,7 @@
       "views": 1166,
       "likes": 10,
       "comments": 2,
-      "avg_view_pct": 68.7,
+      "avg_view_pct": 68.6,
       "avg_view_s": 21.0,
       "subs_gained": 1
     },
@@ -785,9 +785,9 @@
       "views": 1036,
       "likes": 3,
       "comments": 0,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null
+      "avg_view_pct": 74.2,
+      "avg_view_s": 18.0,
+      "subs_gained": 0
     },
     {
       "id": "Sr8o210wEKk",
@@ -796,12 +796,12 @@
       "title": "The ball grows every bounce - guess the final count #shorts",
       "published": "2026-12-13T23:00:00Z",
       "url": "https://youtube.com/shorts/Sr8o210wEKk",
-      "views": 1075,
+      "views": 1078,
       "likes": 9,
       "comments": 1,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null
+      "avg_view_pct": 80.0,
+      "avg_view_s": 20.0,
+      "subs_gained": 0
     },
     {
       "id": "EdviK72DOV8",
@@ -810,7 +810,7 @@
       "title": "150 balls, one peg board - which slot wins? #shorts",
       "published": "2026-12-14T15:00:00Z",
       "url": "https://youtube.com/shorts/EdviK72DOV8",
-      "views": 1037,
+      "views": 1033,
       "likes": 10,
       "comments": 0,
       "avg_view_pct": null,
@@ -824,8 +824,8 @@
       "title": "Can one ball break 160 rings? #shorts",
       "published": "2026-12-14T23:00:00Z",
       "url": "https://youtube.com/shorts/a9G-n-QIWk8",
-      "views": 1780,
-      "likes": 16,
+      "views": 2091,
+      "likes": 21,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -838,8 +838,8 @@
       "title": "Smaller every bounce... #shorts",
       "published": "2026-12-15T15:00:00Z",
       "url": "https://youtube.com/shorts/87fng1QKS8Y",
-      "views": 0,
-      "likes": 0,
+      "views": 1293,
+      "likes": 9,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -892,43 +892,43 @@
     "ring_escape": {
       "videos": 18,
       "views": 57389,
-      "avg_view_pct": 85.7,
+      "avg_view_pct": 85.5,
       "subs_gained": 70
     },
     "ball_grow": {
       "videos": 18,
-      "views": 65457,
-      "avg_view_pct": 94.3,
+      "views": 65460,
+      "avg_view_pct": 94.0,
       "subs_gained": 74
     },
     "plinko": {
       "videos": 15,
-      "views": 20200,
+      "views": 20196,
       "avg_view_pct": 78.0,
       "subs_gained": 15
     },
     "shrinking_circle": {
       "videos": 3,
-      "views": 2754,
-      "avg_view_pct": 90.1,
+      "views": 4057,
+      "avg_view_pct": 90.9,
       "subs_gained": 1
     },
     "sword": {
       "videos": 3,
-      "views": 47521,
-      "avg_view_pct": 96.9,
-      "subs_gained": 52
+      "views": 47518,
+      "avg_view_pct": 96.5,
+      "subs_gained": 53
     },
     "elimination": {
       "videos": 3,
       "views": 2344,
-      "avg_view_pct": 77.0,
+      "avg_view_pct": 76.9,
       "subs_gained": 1
     },
     "many_rings": {
       "videos": 2,
-      "views": 3122,
-      "avg_view_pct": 85.9,
+      "views": 3433,
+      "avg_view_pct": 86.4,
       "subs_gained": 3
     },
     "tank_battle": {
