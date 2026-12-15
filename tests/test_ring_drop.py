@@ -33,38 +33,48 @@ def test_clarity_muffled_when_stuck_open_on_breaks_and_after_the_drop():
     assert c[4] == c[5] == 1.0  # chorus stays open
 
 
+def test_clarity_follows_the_latest_break_only():
+    t = np.array([1.0, 1.2, 5.0])
+    c = clarity(t, [1.1, 0.2, 1.0], t_drop=99.0, finish_t=99.0)  # unsorted input is fine
+    assert list(c[:2]) == [1.0, 1.0] and c[2] < 1e-4
+
+
 def test_muffle_removes_highs_and_keeps_lows():
     t = np.arange(SR) / SR
-    lo, hi = np.sin(2 * np.pi * 110 * t), np.sin(2 * np.pi * 3000 * t)
+    lo, hi = np.sin(2 * np.pi * 80 * t), np.sin(2 * np.pi * 3000 * t)
     assert np.std(muffle(lo)) == pytest.approx(np.std(lo), rel=0.05)
     assert np.std(muffle(hi)) < 0.01 * np.std(hi)
 
 
-def test_drop_is_a_break_after_a_trapped_build_up_then_the_flow_takes_every_ring(sim):
+def test_pure_physics_breaks_all_3000_rings_with_a_big_streak_after_a_build_up(sim):
+    from autoshort.lab.ring_drop import streaks
+
     i = sim.info
-    drop, breaks = i["t_drop"], i["breaks"]
-    assert drop == breaks[-1]
-    assert drop - breaks[-2] >= 1.9  # trapped (muffled) during the build-up
     assert i["n"] == 3000
-    assert 40 <= i["k_drop"] <= 400  # the verse breaks some rings for real, the flow takes the rest
-    rings = sorted({e["ring"] for e in sim.events if e["kind"] == "tick" and e["t"] > drop})
-    assert rings[-1] == 2999
-    streaks = [e["streak"] for e in sim.events if e["kind"] == "tick" and e["t"] > drop]
-    assert streaks == sorted(streaks) and streaks[-1] == 3000 - i["k_drop"]
+    rings = [e["ring"] for e in sim.events if e["kind"] == "tick"]
+    assert rings == sorted(rings) and rings[-1] == 2999
+    runs = streaks(i["breaks"])
+    assert len(i["breaks"]) == 3000
+    assert (i["t_drop"], i["big_streak"]) == max(runs, key=lambda r: (r[1], -r[0]))
+    assert i["big_streak"] >= 500 and i["t_drop"] >= 6.0
 
 
-def test_flow_curve_starts_moving_and_ends_on_the_last_ring():
-    from autoshort.lab.ring_drop import flow_curve
+def test_gap_layout_does_not_depend_on_the_ball():
+    """Nothing is steered: the rings are laid out before the ball moves."""
+    from autoshort.lab import ring_drop
 
-    assert flow_curve(0) == 0 and flow_curve(1) == pytest.approx(1)
-    us = [k / 100 for k in range(101)]
-    vals = [flow_curve(u) for u in us]
-    assert vals == sorted(vals) and vals[1] > 0
+    a = ring_drop._physics(3, 0)
+    ring_drop.SPEED, keep = 900.0, ring_drop.SPEED
+    try:
+        b = ring_drop._physics(3, 0)
+    finally:
+        ring_drop.SPEED = keep
+    if a and b:
+        assert a[1] == b[1] and a[2] == b[2]
 
 
-def test_chorus_spans_exactly_four_bars_from_drop_to_last_ring(sim):
+def test_the_song_chorus_lands_on_the_biggest_streak(sim):
     g = sim.info["grid"]
-    assert 110 <= g["bpm"] <= 135
-    assert sim.finish_t - g["t_drop"] == pytest.approx(CHORUS_BEATS * 60 / g["bpm"], abs=1e-6)
+    assert g["t0"] + g["verse_bars"] * g["bar"] == pytest.approx(sim.info["t_drop"])
     ticks = [e["t"] for e in sim.events if e["kind"] == "tick"]
     assert ticks[-1] == pytest.approx(sim.finish_t)

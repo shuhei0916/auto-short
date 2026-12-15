@@ -19,7 +19,8 @@ from ..audio import SR
 CHORUS_BEATS = 16
 BPM_LO, BPM_HI, BPM_TARGET = 110.0, 135.0, 124.0
 HOLD, TAU = 0.30, 0.22  # clarity: stays open HOLD s after a break, then fades with TAU
-MUFFLE_HZ = 420.0
+MUFFLE_HZ = 260.0
+MUFFLE_GAIN = 0.6
 MAJOR = [0, 2, 4, 5, 7, 9, 11]
 VERSE_PROG = [5, 3, 0, 4]  # vi IV I V (scale degrees, 0-based)
 CHORUS_PROG = [0, 4, 5, 3]  # I V vi IV
@@ -48,12 +49,15 @@ def song_grid(t_drop: float, bpm: float) -> dict:
 
 
 def clarity(times: np.ndarray, breaks: list[float], t_drop: float, finish_t: float) -> np.ndarray:
-    """1 = clear music, 0 = fully muffled. Opens on every break, and for good from the drop."""
+    """1 = clear music, 0 = fully muffled. Opens on every break, and for good from t_drop."""
     times = np.asarray(times, dtype=np.float64)
-    c = np.zeros_like(times)
-    for b in breaks:
-        age = times - b
-        c = np.maximum(c, np.where(age < 0, 0.0, np.where(age < HOLD, 1.0, np.exp(-(age - HOLD) / TAU))))
+    b = np.asarray(sorted(breaks), dtype=np.float64)
+    if len(b):
+        idx = np.searchsorted(b, times, side="right") - 1
+        age = times - b[np.maximum(idx, 0)]
+        c = np.where(idx < 0, 0.0, np.where(age < HOLD, 1.0, np.exp(-(np.maximum(age, HOLD) - HOLD) / TAU)))
+    else:
+        c = np.zeros_like(times)
     c[times >= t_drop] = 1.0
     c[times >= finish_t] = 1.0
     return c
@@ -186,7 +190,7 @@ def compose(seed: int, grid: dict, duration: float, finish_t: float) -> np.ndarr
     motif = [int(v) for v in rng.choice([0, 1, 2, 3, 4], size=8)]
     rhythm = [1, 0, 1, 1, 0, 1, 1, 1] if rng.random() < 0.5 else [1, 1, 0, 1, 1, 0, 1, 1]
 
-    for b in range(vb + 4):
+    for b in range(vb + max(4, math.ceil((finish_t - grid["t_drop"]) / bar))):
         tb = t0 + b * bar
         if tb >= finish_t:
             break
@@ -242,9 +246,9 @@ def build_song_audio(sim, path: Path) -> None:
     n = int(SR * sim.duration)
     music = compose(sim.seed, grid, sim.duration, sim.finish_t)
     times = np.arange(n) / SR
-    c = clarity(times, info["breaks"], grid["t_drop"], sim.finish_t)
+    c = clarity(times, info["breaks"], info.get("open_from", grid["t_drop"]), sim.finish_t)
     c = np.where(times < grid["t_drop"], np.minimum(c, info.get("verse_open", 1.0)), c)
-    mix = c * music + (1 - c) * 0.8 * muffle(music)
+    mix = c * music + (1 - c) * MUFFLE_GAIN * muffle(music)
     sfx = np.zeros(n + SR)
     root = 72
     last_hit = last_tick = -1.0
