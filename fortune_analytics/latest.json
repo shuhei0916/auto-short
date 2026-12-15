@@ -2,7 +2,7 @@
   "generated": "2026-12-15",
   "channel": {
     "subscribers": 10,
-    "views": 8346
+    "views": 9596
   },
   "videos": [
     {
@@ -172,8 +172,8 @@
       "title": "【12星座占い】12月12日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-11T22:00:00Z",
       "url": "https://youtube.com/shorts/oqdb9kyla48",
-      "views": 1350,
-      "likes": 4,
+      "views": 1353,
+      "likes": 5,
       "comments": 0,
       "avg_view_pct": 72.7,
       "avg_view_s": 24.0,
@@ -188,7 +188,7 @@
       "title": "【12星座占い】12月13日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-12T22:00:00Z",
       "url": "https://youtube.com/shorts/su5hqGUnDlM",
-      "views": 1542,
+      "views": 1551,
       "likes": 7,
       "comments": 0,
       "avg_view_pct": 70.4,
@@ -204,7 +204,7 @@
       "title": "【12星座占い】12月14日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-13T22:00:00Z",
       "url": "https://youtube.com/shorts/lv7on3H4rJM",
-      "views": 1113,
+      "views": 1118,
       "likes": 3,
       "comments": 0,
       "avg_view_pct": null,
@@ -220,7 +220,7 @@
       "title": "【12星座占い】12月15日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-14T22:00:00Z",
       "url": "https://youtube.com/shorts/funSvqabk4s",
-      "views": 1115,
+      "views": 1219,
       "likes": 4,
       "comments": 0,
       "avg_view_pct": null,
@@ -244,12 +244,28 @@
       "subs_gained": null,
       "date": "2026-12-16",
       "first": "しし座"
+    },
+    {
+      "id": "pBk6V17YzL0",
+      "seed": 20261217,
+      "format": "fortune_war",
+      "title": "【12星座占い】12月17日の運勢ランキング 1位は…？ #shorts",
+      "published": "2026-12-16T22:00:00Z",
+      "url": "https://youtube.com/shorts/pBk6V17YzL0",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null,
+      "date": "2026-12-17",
+      "first": "ふたご座"
     }
   ],
   "by_format": {
     "fortune_war": {
-      "videos": 15,
-      "views": 9497,
+      "videos": 16,
+      "views": 9618,
       "avg_view_pct": 68.3,
       "subs_gained": 6
     }
@@ -323,7 +339,7 @@
     },
     {
       "day": "2026-12-11",
-      "views": 1418,
+      "views": 1414,
       "subscribersGained": 0,
       "subscribersLost": 0
     },
