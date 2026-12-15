@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-14",
+  "generated": "2026-12-15",
   "channel": {
     "subscribers": 9,
-    "views": 7230
+    "views": 8316
   },
   "videos": [
     {
@@ -15,7 +15,7 @@
       "views": 97,
       "likes": 3,
       "comments": 0,
-      "avg_view_pct": 62.1,
+      "avg_view_pct": 61.8,
       "avg_view_s": 21.0,
       "subs_gained": 0,
       "date": "2026-12-01",
@@ -32,7 +32,7 @@
       "likes": 0,
       "comments": 0,
       "avg_view_pct": 61.8,
-      "avg_view_s": 21.0,
+      "avg_view_s": 20.0,
       "subs_gained": 1,
       "date": "2026-12-02",
       "first": "ふたご座"
@@ -47,7 +47,7 @@
       "views": 52,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": 68.5,
+      "avg_view_pct": 68.0,
       "avg_view_s": 23.0,
       "subs_gained": 1,
       "date": "2026-12-03",
@@ -63,7 +63,7 @@
       "views": 373,
       "likes": 3,
       "comments": 0,
-      "avg_view_pct": 65.7,
+      "avg_view_pct": 65.5,
       "avg_view_s": 22.0,
       "subs_gained": 1,
       "date": "2026-12-04",
@@ -79,7 +79,7 @@
       "views": 285,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": 64.4,
+      "avg_view_pct": 64.3,
       "avg_view_s": 21.0,
       "subs_gained": 0,
       "date": "2026-12-06",
@@ -95,8 +95,8 @@
       "views": 6,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": 82.2,
-      "avg_view_s": 27.0,
+      "avg_view_pct": 75.6,
+      "avg_view_s": 25.0,
       "subs_gained": 0,
       "date": "2026-12-07",
       "first": "しし座"
@@ -111,8 +111,8 @@
       "views": 29,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": 73.2,
-      "avg_view_s": 24.0,
+      "avg_view_pct": 64.2,
+      "avg_view_s": 21.0,
       "subs_gained": 0,
       "date": "2026-12-08",
       "first": "いて座"
@@ -127,7 +127,7 @@
       "views": 182,
       "likes": 1,
       "comments": 0,
-      "avg_view_pct": 62.8,
+      "avg_view_pct": 61.8,
       "avg_view_s": 21.0,
       "subs_gained": 0,
       "date": "2026-12-09",
@@ -159,7 +159,7 @@
       "views": 1141,
       "likes": 5,
       "comments": 0,
-      "avg_view_pct": 71.2,
+      "avg_view_pct": 70.6,
       "avg_view_s": 24.0,
       "subs_gained": 0,
       "date": "2026-12-11",
@@ -172,10 +172,10 @@
       "title": "【12星座占い】12月12日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-11T22:00:00Z",
       "url": "https://youtube.com/shorts/oqdb9kyla48",
-      "views": 1345,
+      "views": 1344,
       "likes": 4,
       "comments": 0,
-      "avg_view_pct": 72.3,
+      "avg_view_pct": 72.7,
       "avg_view_s": 24.0,
       "subs_gained": 0,
       "date": "2026-12-12",
@@ -188,12 +188,12 @@
       "title": "【12星座占い】12月13日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-12T22:00:00Z",
       "url": "https://youtube.com/shorts/su5hqGUnDlM",
-      "views": 1523,
+      "views": 1529,
       "likes": 7,
       "comments": 0,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null,
+      "avg_view_pct": 70.4,
+      "avg_view_s": 23.0,
+      "subs_gained": 3,
       "date": "2026-12-13",
       "first": "みずがめ座"
     },
@@ -204,7 +204,7 @@
       "title": "【12星座占い】12月14日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-13T22:00:00Z",
       "url": "https://youtube.com/shorts/lv7on3H4rJM",
-      "views": 1092,
+      "views": 1105,
       "likes": 3,
       "comments": 0,
       "avg_view_pct": null,
@@ -220,22 +220,38 @@
       "title": "【12星座占い】12月15日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-14T22:00:00Z",
       "url": "https://youtube.com/shorts/funSvqabk4s",
-      "views": 0,
-      "likes": 0,
+      "views": 711,
+      "likes": 4,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
       "subs_gained": null,
       "date": "2026-12-15",
       "first": "いて座"
+    },
+    {
+      "id": "EC5xnaMSdao",
+      "seed": 20261216,
+      "format": "fortune_war",
+      "title": "【12星座占い】12月16日の運勢ランキング 1位は…？ #shorts",
+      "published": "2026-12-15T22:00:00Z",
+      "url": "https://youtube.com/shorts/EC5xnaMSdao",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null,
+      "date": "2026-12-16",
+      "first": "しし座"
     }
   ],
   "by_format": {
     "fortune_war": {
-      "videos": 14,
-      "views": 8335,
-      "avg_view_pct": 67.9,
-      "subs_gained": 3
+      "videos": 15,
+      "views": 9064,
+      "avg_view_pct": 68.3,
+      "subs_gained": 6
     }
   },
   "by_day": [
@@ -301,7 +317,7 @@
     },
     {
       "day": "2026-12-10",
-      "views": 1101,
+      "views": 1093,
       "subscribersGained": 0,
       "subscribersLost": 0
     },
@@ -310,6 +326,12 @@
       "views": 1418,
       "subscribersGained": 0,
       "subscribersLost": 0
+    },
+    {
+      "day": "2026-12-12",
+      "views": 1509,
+      "subscribersGained": 5,
+      "subscribersLost": 2
     }
   ]
 }
