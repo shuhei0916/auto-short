@@ -243,6 +243,7 @@ def build_song_audio(sim, path: Path) -> None:
     music = compose(sim.seed, grid, sim.duration, sim.finish_t)
     times = np.arange(n) / SR
     c = clarity(times, info["breaks"], grid["t_drop"], sim.finish_t)
+    c = np.where(times < grid["t_drop"], np.minimum(c, info.get("verse_open", 1.0)), c)
     mix = c * music + (1 - c) * 0.8 * muffle(music)
     sfx = np.zeros(n + SR)
     root = 72
