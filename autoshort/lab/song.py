@@ -226,7 +226,7 @@ def compose(seed: int, grid: dict, duration: float, finish_t: float) -> np.ndarr
                     _add(buf, tb + k * s16, _snare(rng, 0.12 + 0.3 * k / 15))
                 n = int(SR * bar)
                 t = np.arange(n) / SR
-                _add(buf, tb, rng.standard_normal(n) * (t / bar) ** 2 * 0.18)
+                _add(buf, tb, rng.standard_normal(n) * (t / bar) ** 2 * 0.1)
     # finale: tonic chord + crash on the last ring
     fin = _chord(root, 0)
     for m in fin + [fin[0] + 12, fin[0] - 12]:
@@ -246,9 +246,12 @@ def build_song_audio(sim, path: Path) -> None:
     mix = c * music + (1 - c) * 0.8 * muffle(music)
     sfx = np.zeros(n + SR)
     root = 72
-    last_hit = -1.0
+    last_hit = last_tick = -1.0
     for e in sim.events:
         if e["kind"] == "tick":
+            if e["t"] - last_tick < 0.045:  # a streak is a fast run of chimes, not a buzz
+                continue
+            last_tick = e["t"]
             step = e["note"]
             deg = step % 5
             _add(sfx, e["t"], _chime(root + 12 * (step // 5) + [0, 2, 4, 7, 9][deg], 0.22))

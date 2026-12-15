@@ -47,8 +47,8 @@ def test_drop_is_a_break_and_the_chorus_is_a_long_run_to_the_last_ring(sim):
     before = [b for b in breaks if b < drop]
     assert drop - before[-1] >= 1.9  # trapped (muffled) during the build-up
     run = [b for b in breaks if b >= drop]
-    assert len(run) >= 12 and max(b - a for a, b in zip(run, run[1:])) < 1.0
-    assert i["n"] >= 160  # more rings than many_rings
+    assert len(run) >= 6 and max(b - a for a, b in zip(run, run[1:])) < 2.5  # bands of 60-150 rings
+    assert i["n"] >= 300  # far more rings than many_rings
 
 
 def test_chorus_spans_exactly_four_bars_from_drop_to_last_ring(sim):
