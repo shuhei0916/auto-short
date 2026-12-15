@@ -1,0 +1,30 @@
+{
+  "format": "tank_battle",
+  "seed": 70,
+  "title": "Ricochet tank battle - comment your colour #shorts",
+  "description": "Four neon tanks, ricochet shells, five hits each. Last tank driving wins.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "WHICH TANK SURVIVES?",
+  "duration": 24.97,
+  "finish_t": 22.14,
+  "bounces": 56,
+  "params": {
+    "attempt": 0,
+    "n_tanks": 4,
+    "hp": 5
+  },
+  "uploaded": {
+    "id": "eA6ffvedOfs",
+    "url": "https://youtube.com/shorts/eA6ffvedOfs",
+    "at": "2026-12-15T09:20:18.867314+00:00",
+    "privacy": "private",
+    "publish_at": "2026-12-16T23:00:00Z"
+  }
+}
