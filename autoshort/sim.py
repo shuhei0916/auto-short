@@ -16,7 +16,9 @@ SUBSTEPS = 8
 TAU = math.tau
 FORMATS = ("ring_escape", "ball_grow", "plinko", "many_rings", "shrinking_circle", "sword", "elimination")
 # Formats from autoshort/lab adopted into the daily rotation (rendered by the lab engine).
-LAB_DAILY = ("many_rings", "shrinking_circle", "sword", "elimination")
+LAB_DAILY = ("many_rings", "shrinking_circle", "sword", "elimination", "tank_battle", "jelly_blocks", "ring_drop")
+# Every format the daily run may post (FORMATS is the pre-seed-70 rotation and stays fixed).
+DAILY_FORMATS = FORMATS + ("tank_battle", "jelly_blocks", "ring_drop")
 
 
 @dataclass

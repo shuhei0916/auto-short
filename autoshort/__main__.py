@@ -13,7 +13,7 @@ from .schedule import HISTORY_DIR, meta_path_for
 from .lab import find_lab_sim
 from .lab.audio import build_lab_audio
 from .lab.base import render_lab
-from .sim import FORMATS, LAB_DAILY, find_good_sim
+from .sim import DAILY_FORMATS, FORMATS, LAB_DAILY, find_good_sim
 
 HOOKS = {"ring_escape": [
     "CAN IT ESCAPE {n} RINGS?",
@@ -72,6 +72,12 @@ def due_slots(now, count: int, taken=frozenset(), ahead_hours: int = QUEUE_AHEAD
 
 
 SWORD_EVERY_OTHER_FROM = 70  # 2026-12-14: sword was the hit, owner approved ~1 a day
+# The other daily slot from seed 70. tank_battle, jelly_blocks and ring_drop were added
+# 2026-12-15 (owner). New formats come early; many_rings and ring_drop are kept apart.
+OTHERS_FROM_70 = (
+    "tank_battle", "ring_escape", "ring_drop", "ball_grow", "jelly_blocks",
+    "plinko", "many_rings", "shrinking_circle", "elimination",
+)
 
 
 def format_for(seed: int) -> str:
@@ -84,8 +90,7 @@ def format_for(seed: int) -> str:
         return FORMATS[seed % len(FORMATS)]
     if seed % 2:
         return "sword"
-    rest = [f for f in FORMATS if f != "sword"]
-    return rest[(seed - SWORD_EVERY_OTHER_FROM) // 2 % len(rest)]
+    return OTHERS_FROM_70[(seed - SWORD_EVERY_OTHER_FROM) // 2 % len(OTHERS_FROM_70)]
 
 
 def make(seed: int, out_dir: Path, fmt: str | None = None, history: Path = HISTORY_DIR) -> Path:
@@ -158,7 +163,7 @@ def main() -> None:
 
     m = sub.add_parser("make", help="render one video")
     m.add_argument("--seed", type=int, required=True)
-    m.add_argument("--format", choices=FORMATS, help="default: alternates by seed")
+    m.add_argument("--format", choices=DAILY_FORMATS, help="default: alternates by seed")
     m.add_argument("--out", type=Path, default=Path("out"))
 
     b = sub.add_parser("batch", help="render several videos")

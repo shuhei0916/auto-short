@@ -19,7 +19,9 @@ def no_render(monkeypatch):
     return calls
 
 
-@pytest.mark.parametrize("fmt", ["many_rings", "shrinking_circle", "sword", "elimination"])
+@pytest.mark.parametrize(
+    "fmt", ["many_rings", "shrinking_circle", "sword", "elimination", "tank_battle", "jelly_blocks", "ring_drop"]
+)
 def test_make_renders_an_adopted_lab_format_with_upload_metadata(fmt, tmp_path, no_render):
     mp4 = cli.make(7, tmp_path / "out", fmt, history=tmp_path / "history")
     assert no_render == [fmt]
@@ -44,15 +46,30 @@ def test_rotation_picks_the_adopted_lab_formats():
 
 def test_sword_posts_every_other_seed_from_70():
     """sword was the hit (2026-12-14): one of the two daily slots is sword."""
-    seeds = range(cli.SWORD_EVERY_OTHER_FROM, cli.SWORD_EVERY_OTHER_FROM + 24)
+    n = len(cli.OTHERS_FROM_70)
+    seeds = range(cli.SWORD_EVERY_OTHER_FROM, cli.SWORD_EVERY_OTHER_FROM + 4 * n)
     fmts = [cli.format_for(s) for s in seeds]
-    assert fmts[1::2] == ["sword"] * 12
+    assert fmts[1::2] == ["sword"] * (2 * n)
     others = fmts[0::2]
     assert "sword" not in others
-    # the other slot still cycles evenly through every other format
-    rest = [f for f in cli.FORMATS if f != "sword"]
-    assert sorted(others) == sorted(rest * 2)
+    # the other slot still cycles evenly through every other daily format
+    assert sorted(others) == sorted(list(cli.OTHERS_FROM_70) * 2)
     assert all(a != b for a, b in zip(others, others[1:]))
+
+
+def test_the_three_new_formats_join_the_other_slot_from_70():
+    """2026-12-15: owner added tank_battle, jelly_blocks and ring_drop to the daily posts."""
+    rest = [f for f in cli.FORMATS if f != "sword"]
+    assert sorted(cli.OTHERS_FROM_70) == sorted(rest + ["tank_battle", "jelly_blocks", "ring_drop"])
+    assert set(cli.OTHERS_FROM_70) <= set(cli.DAILY_FORMATS)
+    assert {"tank_battle", "jelly_blocks", "ring_drop"} <= set(cli.LAB_DAILY)
+    # each new format posts within the first five days of the new mix
+    first = [cli.format_for(s) for s in range(70, 80, 2)]
+    assert {"tank_battle", "jelly_blocks", "ring_drop"} <= set(first)
+    # the two ring formats never post back to back
+    o = cli.OTHERS_FROM_70
+    gap = abs(o.index("many_rings") - o.index("ring_drop"))
+    assert min(gap, len(o) - gap) >= 2
 
 
 def test_rotation_before_70_is_unchanged():
