@@ -79,7 +79,7 @@
       "views": 287,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": 64.3,
+      "avg_view_pct": 64.5,
       "avg_view_s": 21.0,
       "subs_gained": 0,
       "date": "2026-12-06",
@@ -159,7 +159,7 @@
       "views": 1143,
       "likes": 5,
       "comments": 0,
-      "avg_view_pct": 70.7,
+      "avg_view_pct": 70.6,
       "avg_view_s": 24.0,
       "subs_gained": 0,
       "date": "2026-12-11",
@@ -175,7 +175,7 @@
       "views": 1354,
       "likes": 5,
       "comments": 0,
-      "avg_view_pct": 72.1,
+      "avg_view_pct": 72.2,
       "avg_view_s": 24.0,
       "subs_gained": 0,
       "date": "2026-12-12",
@@ -188,10 +188,10 @@
       "title": "【12星座占い】12月13日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-12T22:00:00Z",
       "url": "https://youtube.com/shorts/su5hqGUnDlM",
-      "views": 1559,
+      "views": 1560,
       "likes": 7,
       "comments": 0,
-      "avg_view_pct": 69.8,
+      "avg_view_pct": 70.5,
       "avg_view_s": 23.0,
       "subs_gained": 3,
       "date": "2026-12-13",
@@ -207,7 +207,7 @@
       "views": 1124,
       "likes": 3,
       "comments": 0,
-      "avg_view_pct": 66.3,
+      "avg_view_pct": 66.4,
       "avg_view_s": 22.0,
       "subs_gained": 0,
       "date": "2026-12-14",
@@ -220,12 +220,12 @@
       "title": "【12星座占い】12月15日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-14T22:00:00Z",
       "url": "https://youtube.com/shorts/funSvqabk4s",
-      "views": 1242,
+      "views": 1243,
       "likes": 5,
       "comments": 0,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null,
+      "avg_view_pct": 66.0,
+      "avg_view_s": 22.0,
+      "subs_gained": 1,
       "date": "2026-12-15",
       "first": "いて座"
     },
@@ -236,7 +236,7 @@
       "title": "【12星座占い】12月16日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-15T22:00:00Z",
       "url": "https://youtube.com/shorts/EC5xnaMSdao",
-      "views": 993,
+      "views": 992,
       "likes": 4,
       "comments": 0,
       "avg_view_pct": null,
@@ -281,9 +281,9 @@
   "by_format": {
     "fortune_war": {
       "videos": 17,
-      "views": 10657,
-      "avg_view_pct": 67.9,
-      "subs_gained": 6
+      "views": 10658,
+      "avg_view_pct": 67.8,
+      "subs_gained": 7
     }
   },
   "by_day": [
@@ -361,7 +361,7 @@
     },
     {
       "day": "2026-12-12",
-      "views": 1509,
+      "views": 1500,
       "subscribersGained": 5,
       "subscribersLost": 2
     },
@@ -370,6 +370,12 @@
       "views": 1265,
       "subscribersGained": 1,
       "subscribersLost": 1
+    },
+    {
+      "day": "2026-12-14",
+      "views": 1207,
+      "subscribersGained": 1,
+      "subscribersLost": 0
     }
   ]
 }
