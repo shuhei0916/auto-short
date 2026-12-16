@@ -6,7 +6,6 @@
 
 - [ ] 保留中の lab フォーマットを日次に加えるか決める: race_to_100, color_war, battle_royale, vortex, mandala, spirograph, piano_roll, color_sort, plinko_score
 - [ ] merge_drop（数字玉が合体）v2 の感想待ち → 良ければ日次に追加
-- [ ] ring_drop v4 の感想待ち（物理演算のみ・完全ランダム、こもり音強め）
 - [ ] ring_drop に NCS など著作権フリー音源を使う: オーナーが mp3 とサビの秒数をプロジェクトファイルに置く（サンドボックスからはダウンロード不可）
 - [ ] 新フォーマット（tank_battle, jelly_blocks, ring_drop など）のタイトル・フック候補が各3つしかない → 増やしてタイトルの重複を防ぐ
 - [ ] sword の投稿頻度（ほぼ毎日）で再生数が落ちていないか 12/28 頃に確認。落ちていたら 3本に1本に戻す
