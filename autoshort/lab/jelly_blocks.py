@@ -572,7 +572,8 @@ def simulate(seed: int, attempt: int = 0, force: bool = False):
                   "Neon soft-body falling blocks: every piece is real jelly physics, drifting down, squishing and "
                   "slumping into the gaps until the box is perfectly full.",
                   info={"plan": drops, "fits": fits, "fit_end": fit_error(world), "landings": landings, "max_squash": max_squash, "spawned": n_spawned,
-                        "frames": [(snaps[v], X) for v, X, _ in frames[:: FPS // 4]]},
+                        "frames": [(snaps[v], X) for v, X, _ in frames[:: FPS // 4]],
+                        "all_frames": [(snaps[v], X) for v, X, _ in frames]},
                   bg=bg)
 
 
