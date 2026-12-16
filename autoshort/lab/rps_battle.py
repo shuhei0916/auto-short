@@ -1,10 +1,12 @@
-"""Rock paper scissors battle: hand balls bounce around a box and play on contact.
+"""Rock paper scissors battle: hand balls fired into a round arena play on contact.
 
-Rock beats scissors, scissors beats paper, paper beats rock. The loser of a
-contact is knocked out; two balls of the same hand just bounce. Items appear now
-and then: a star makes a ball invincible for a few seconds (it knocks out any
-other hand it touches), and "x2" splits a ball into two. The physics is plain
-elastic billiards with no steering; the last hand left wins: "ROCK WINS!".
+Three launchers on the rim, one per hand, keep firing balls inward. Rock beats
+scissors, scissors beats paper, paper beats rock: the loser of a contact is
+knocked out, two balls of the same hand just bounce. Items appear now and then:
+a star makes a ball invincible for a few seconds (it knocks out any other hand),
+"x2" splits a ball into two. When a hand has no ball left on the field its
+launcher breaks and that hand is out. The physics is plain elastic billiards
+with no steering; the last hand left wins: "ROCK WINS!".
 """
 from __future__ import annotations
 
@@ -13,23 +15,27 @@ import random
 
 from . import length_ok
 from .base import BG, FPS, TAU, LabSim, draw_particles, lerp, particles_burst, rgb
-from .physics import Ball, collide
+from .physics import Ball, collide, inside_circle
 
 ROCK, PAPER, SCISSORS = 0, 1, 2
 NAMES = ("ROCK", "PAPER", "SCISSORS")
 COLORS = ((255, 90, 80), (70, 150, 255), (255, 200, 50))
-PER_KIND = 8
-BR = 36.0
-LEFT, RIGHT, TOP, BOTTOM = 70.0, 1010.0, 430.0, 1370.0
-CX, CY = (LEFT + RIGHT) / 2, (TOP + BOTTOM) / 2
-HALF, HALF_END = (RIGHT - LEFT) / 2, 250.0
-SHRINK = (10.0, 30.0)
+CX, CY, R = 540.0, 900.0, 450.0
+BR = 30.0
+LAUNCH_R = 46.0
+SLOTS = (-math.pi / 2, math.pi / 6, 5 * math.pi / 6)  # top, lower right, lower left
+FIRE_EVERY = (0.5, 0.8)
+SPEED = (320.0, 420.0)
+CAP = 14  # a launcher waits while its hand already has this many balls out
+GRACE = 6.0  # nobody can be out in the first seconds
 SUB = 4
-SPEED = (260.0, 350.0)
+MIN_FINISH = 20.0
+FIRST_OUT = 10.0
 TAIL = 3.0
-ITEM_R = 32.0
+ITEM_R = 30.0
 STAR_TIME = 4.0
 ITEM_LIFE = 7.0
+FIELD = (22, 22, 36)
 HOOKS = ["WHICH HAND SURVIVES?", "ROCK, PAPER OR SCISSORS?", "PICK YOUR HAND"]
 TITLES = ["Rock paper scissors battle - pick your hand", "Rock vs paper vs scissors - who wins?",
           "Last hand standing wins (comment your pick)", "Rock paper scissors, but physics"]
@@ -39,66 +45,22 @@ def beats(a: int, b: int) -> bool:
     return (a - b) % 3 == 1  # rock(0) > scissors(2), paper(1) > rock(0), scissors(2) > paper(1)
 
 
-def _place(rng, n, cx, cy, spread, taken, r):
-    pts = []
-    while len(pts) < n:
-        a, d = rng.uniform(0, TAU), spread * math.sqrt(rng.random())
-        x, y = cx + d * math.cos(a), cy + d * math.sin(a)
-        if not (LEFT + r < x < RIGHT - r and TOP + r < y < BOTTOM - r):
-            continue
-        if all(math.hypot(x - px, y - py) > 2 * r + 6 for px, py in taken + pts):
-            pts.append((x, y))
-    return pts
-
-
-def half_size(t: float) -> float:
-    """The box closes in over time, so the last few balls cannot avoid each other forever."""
-    f = min(1.0, max(0.0, (t - SHRINK[0]) / (SHRINK[1] - SHRINK[0])))
-    return HALF - (HALF - HALF_END) * f
-
-
-def _walls(b: Ball, h: float = None) -> bool:
-    h = HALF if h is None else h
-    l, r, top, bot = CX - h, CX + h, CY - h, CY + h
-    hit = False
-    if b.x < l + b.r:
-        b.x, hit = l + b.r, b.vx < 0
-        b.vx = abs(b.vx)
-    elif b.x > r - b.r:
-        b.x, hit = r - b.r, b.vx > 0
-        b.vx = -abs(b.vx)
-    if b.y < top + b.r:
-        b.y, hit = top + b.r, hit or b.vy < 0
-        b.vy = abs(b.vy)
-    elif b.y > bot - b.r:
-        b.y, hit = bot - b.r, hit or b.vy > 0
-        b.vy = -abs(b.vy)
-    return hit
-
-
 def simulate(seed: int, attempt: int = 0, max_t: float = 35.0):
     rng = random.Random(seed * 7919 + attempt + 4242)
+    slot = [0, 1, 2]
+    rng.shuffle(slot)  # slot[kind] = rim position
+    ports = [(CX + R * math.cos(SLOTS[slot[k]]), CY + R * math.sin(SLOTS[slot[k]]), SLOTS[slot[k]])
+             for k in range(3)]
     balls: list[Ball] = []
     kind: list[int] = []
     star_until: list[float] = []
-    a0 = rng.uniform(0, TAU)
-    order = [ROCK, PAPER, SCISSORS]
-    rng.shuffle(order)
-    taken = []
-    for g, k in enumerate(order):
-        a = a0 + TAU * g / 3
-        pts = _place(rng, PER_KIND, CX + 270 * math.cos(a), CY + 270 * math.sin(a), 170, taken, BR)
-        taken += pts
-        for x, y in pts:
-            va, sp = rng.uniform(0, TAU), rng.uniform(*SPEED)
-            balls.append(Ball(x, y, sp * math.cos(va), sp * math.sin(va), BR, len(balls)))
-            kind.append(k)
-            star_until.append(-1.0)
+    next_fire = [rng.uniform(0.2, 0.8) for _ in range(3)]
+    out_t = [None, None, None]
 
     dt = 1 / (FPS * SUB)
     frames, counts, item_frames = [], [], []
-    events, kills, splits, pickups = [], [], [], []
-    items = []  # {kind, x, y, t0, t_end}
+    events, kills, splits, pickups, launches, outs = [], [], [], [], [], []
+    items = []
     next_item = rng.uniform(3.0, 5.0)
     finish = None
     step, t = 0, 0.0
@@ -119,18 +81,35 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 35.0):
         t += dt
         step += 1
         live = [i for i, b in enumerate(balls) if b.alive]
-        h = half_size(t)
+        # launchers
+        if finish is None:
+            for k in range(3):
+                if out_t[k] is not None or t < next_fire[k]:
+                    continue
+                px, py, a = ports[k]
+                sx, sy = CX + (R - BR - 2) * math.cos(a), CY + (R - BR - 2) * math.sin(a)
+                n_k = sum(kind[i] == k for i in live)
+                if n_k >= CAP or any(math.hypot(balls[i].x - sx, balls[i].y - sy) < 2 * BR + 2 for i in live):
+                    next_fire[k] = t + 0.1
+                    continue
+                d = a + math.pi + rng.uniform(-0.45, 0.45)
+                sp = rng.uniform(*SPEED)
+                balls.append(Ball(sx, sy, sp * math.cos(d), sp * math.sin(d), BR, len(balls)))
+                kind.append(k)
+                star_until.append(-1.0)
+                live.append(len(balls) - 1)
+                launches.append({"t": t, "kind": k})
+                events.append({"t": t, "kind": "shot", "note": k, "amp": 0.6})
+                next_fire[k] = t + rng.uniform(*FIRE_EVERY)
         for i in live:
             b = balls[i]
             b.x += b.vx * dt
             b.y += b.vy * dt
-            if _walls(b, h):
+            if inside_circle(b, R, cx=CX, cy=CY):
                 events.append({"t": t, "kind": "tick", "note": 2 + kind[i] * 2, "amp": 0.25})
         # contacts
         for p in range(len(live)):
             i = live[p]
-            if not balls[i].alive:
-                continue
             for q in range(p + 1, len(live)):
                 j = live[q]
                 a, b = balls[i], balls[j]
@@ -155,16 +134,24 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 35.0):
                               "x": balls[lose].x, "y": balls[lose].y})
                 events.append({"t": t, "kind": "plop", "note": 4 + 3 * kind[win] + rng.randint(0, 2)})
         live = [i for i, b in enumerate(balls) if b.alive]
-        if finish is None and len({kind[i] for i in live}) == 1:
-            finish = t
-            events.append({"t": t, "kind": "boom", "note": kind[live[0]]})
+        if finish is None and t >= GRACE:
+            for k in range(3):
+                if out_t[k] is None and not any(kind[i] == k for i in live):
+                    out_t[k] = t
+                    outs.append({"t": t, "kind": k})
+                    events.append({"t": t, "kind": "boom", "note": k})
+            if sum(o is None for o in out_t) <= 1:
+                if sum(o is None for o in out_t) == 0:
+                    return None  # everyone out at once: no winner
+                finish = t
         # items
         if finish is None and t >= next_item:
             next_item = t + rng.uniform(3.0, 5.5)
             if sum(it["t_end"] > t for it in items) < 2:
                 for _ in range(40):
-                    x, y = CX + rng.uniform(-h + 70, h - 70), CY + rng.uniform(-h + 70, h - 70)
-                    if all(math.hypot(x - balls[i].x, y - balls[i].y) > 140 for i in live):
+                    a, d = rng.uniform(0, TAU), (R - 110) * math.sqrt(rng.random())
+                    x, y = CX + d * math.cos(a), CY + d * math.sin(a)
+                    if all(math.hypot(x - balls[i].x, y - balls[i].y) > 120 for i in live):
                         items.append({"kind": "star" if rng.random() < 0.45 else "split", "x": x, "y": y,
                                       "t0": t, "t_end": t + ITEM_LIFE})
                         break
@@ -184,17 +171,17 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 35.0):
                         ang = math.atan2(b.vy, b.vx)
                         nx, ny = -math.sin(ang), math.cos(ang)
                         x0, y0 = b.x, b.y
-                        for s, bb in ((1, b), (-1, None)):
+                        for sgn, bb in ((1, b), (-1, None)):
                             if bb is None:
                                 bb = Ball(0, 0, 0, 0, BR, len(balls))
                                 balls.append(bb)
                                 kind.append(kind[i])
                                 star_until.append(star_until[i])
                                 splits.append({"t": t, "kind": kind[i]})
-                            bb.x, bb.y = x0 + s * nx * (BR + 1), y0 + s * ny * (BR + 1)
-                            a2 = ang + s * math.radians(25)
+                            bb.x, bb.y = x0 + sgn * nx * (BR + 1), y0 + sgn * ny * (BR + 1)
+                            a2 = ang + sgn * math.radians(25)
                             bb.vx, bb.vy = sp * math.cos(a2), sp * math.sin(a2)
-                            _walls(bb, h)
+                            inside_circle(bb, R, cx=CX, cy=CY)
                         events.append({"t": t, "kind": "boing", "note": 9})
                     break
 
@@ -202,38 +189,53 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 35.0):
     prng = random.Random(seed)
     parts = []
     for k in kills:
-        parts += particles_burst(prng, k["t"], k["x"], k["y"], COLORS[k["victim_kind"]], n=45,
+        parts += particles_burst(prng, k["t"], k["x"], k["y"], COLORS[k["victim_kind"]], n=40,
                                  speed=(120, 520), life=(0.4, 0.8))
-    winner_kind = [k for k in range(3) if counts[-1][k]][0]
+    for o in outs:
+        px, py, _ = ports[o["kind"]]
+        parts += particles_burst(prng, o["t"], px, py, COLORS[o["kind"]], n=120, speed=(200, 900), life=(0.6, 1.2))
+    winner_kind = [k for k in range(3) if out_t[k] is None][0]
     parts += particles_burst(prng, finish, CX, CY, COLORS[winner_kind], n=220, speed=(300, 1100), life=(1.0, 2.0))
+    fire_t = [[l["t"] for l in launches if l["kind"] == k] for k in range(3)]
     hook = random.Random(seed).choice(HOOKS)
     title = random.Random(seed + 1).choice(TITLES)
 
     def draw(c, i):
         t = i / FPS
-        h = half_size(t)
-        c.rect(LEFT - 10, TOP - 10, RIGHT + 10, BOTTOM + 10, fill=(14, 14, 24), radius=26)
-        c.rect(CX - h - 10, CY - h - 10, CX + h + 10, CY + h + 10, fill=(22, 22, 36),
-               outline=(255, 80, 80) if t < finish and h < HALF else (70, 70, 100), width=6, radius=20)
-        draw_particles(c, parts, t, bg=(22, 22, 36), gravity=0.0)
+        c.circle(CX, CY, R + 10, (70, 70, 100))
+        c.circle(CX, CY, R, FIELD)
+        draw_particles(c, parts, t, bg=FIELD, gravity=0.0)
         for kd, x, y, age in item_frames[i]:
             pop = min(1.0, age / 0.25)
             if kd == "star":
                 glow = 0.5 + 0.5 * math.sin(age * 8)
-                c.circle(x, y, ITEM_R * 1.35 * pop, lerp((22, 22, 36), (120, 100, 30), glow))
+                c.circle(x, y, ITEM_R * 1.35 * pop, lerp(FIELD, (120, 100, 30), glow))
                 _star(c, x, y, ITEM_R * pop, age * 1.5, (255, 225, 60))
             else:
                 c.circle(x, y, ITEM_R * 1.25 * pop, (40, 120, 130))
                 c.circle(x, y, ITEM_R * pop, (70, 230, 230))
         for x, y, kd, _, star in frames[i]:
             if star:
-                c.circle(x, y, BR + 10, rgb(t * 1.7), None)
+                c.circle(x, y, BR + 10, rgb(t * 1.7))
                 c.circle(x, y, BR + 4, rgb(t * 1.7 + 0.5))
             draw_hand_ball(c, x, y, BR, kd)
-        if i < len(frames) and (finish is None or t < finish):
+        for k in range(3):  # launchers sit on the rim
+            px, py, a = ports[k]
+            if out_t[k] is not None and t >= out_t[k]:
+                c.circle(px, py, LAUNCH_R, (55, 55, 65), outline=(90, 90, 100), width=4)
+                d = LAUNCH_R * 0.45
+                c.line([(px - d, py - d), (px + d, py + d)], (120, 120, 130), width=8)
+                c.line([(px - d, py + d), (px + d, py - d)], (120, 120, 130), width=8)
+                continue
+            since = min([t - ft for ft in fire_t[k] if ft <= t] or [9.0])
+            kick = max(0.0, 1 - since / 0.25)
+            mx, my = px - math.cos(a) * 30 * kick, py - math.sin(a) * 30 * kick
+            c.circle(px, py, LAUNCH_R + 8 + 10 * kick, lerp(FIELD, COLORS[k], 0.5))
+            draw_hand_ball(c, mx, my, LAUNCH_R, k)
+        if finish is None or t < finish:
             for k in range(3):
                 x = 270 + 270 * k
-                if counts[i][k]:
+                if out_t[k] is None or t < out_t[k]:
                     draw_hand_ball(c, x, 1490, 58, k)
                 else:
                     c.circle(x, 1490, 58, (50, 50, 60))
@@ -242,25 +244,29 @@ def simulate(seed: int, attempt: int = 0, max_t: float = 35.0):
         t = i / FPS
         for kd, x, y, age in item_frames[i]:
             if kd == "split":
-                txt(x, y + 2, "x2", size=int(34 * min(1.0, age / 0.25)) or 1, stroke=3)
+                txt(x, y + 2, "x2", size=max(1, int(32 * min(1.0, age / 0.25))), stroke=3)
         if t < finish:
             for k in range(3):
                 x = 270 + 270 * k
-                txt(x, 1590, NAMES[k], size=40, fill=COLORS[k] if counts[i][k] else (90, 90, 100), stroke=4)
-                txt(x, 1665, str(counts[i][k]), size=80, fill=(255, 255, 255) if counts[i][k] else (90, 90, 100))
-            for p in pickups:
-                if 0 <= t - p["t"] < 1.0:
-                    msg = "INVINCIBLE!" if p["item"] == "star" else "SPLIT!"
-                    txt(540, 1770, f"{NAMES[p['kind']]} {msg}", size=56, fill=COLORS[p["kind"]])
+                gone = out_t[k] is not None and t >= out_t[k]
+                txt(x, 1590, NAMES[k], size=40, fill=(90, 90, 100) if gone else COLORS[k], stroke=4)
+                txt(x, 1665, "OUT" if gone else str(counts[i][k]), size=80,
+                    fill=(90, 90, 100) if gone else (255, 255, 255))
+            msgs = [(p["t"], p["kind"], "INVINCIBLE!" if p["item"] == "star" else "SPLIT!") for p in pickups]
+            msgs += [(o["t"], o["kind"], "IS OUT!") for o in outs]
+            for mt, mk, msg in sorted(msgs):
+                if 0 <= t - mt < 1.0:
+                    txt(540, 1770, f"{NAMES[mk]} {msg}", size=56, fill=COLORS[mk])
         else:
             txt(540, 1560, f"{NAMES[winner_kind]} WINS!", size=140, fill=COLORS[winner_kind])
 
     info = {"kills": kills, "splits": splits, "pickups": pickups, "counts": counts, "frames": frames,
-            "winner_kind": NAMES[winner_kind]}
+            "launches": launches, "outs": outs, "winner_kind": NAMES[winner_kind]}
     return LabSim("rps_battle", seed, attempt, len(frames), finish, events, draw, overlay, hook,
                   title + " #shorts",
-                  "Rock beats scissors, scissors beats paper, paper beats rock. Stars make a ball invincible, "
-                  "x2 splits it in two. Last hand standing wins.",
+                  "Three launchers keep firing rock, paper and scissors balls. Rock beats scissors, scissors beats "
+                  "paper, paper beats rock. Stars make a ball invincible, x2 splits it in two. A hand with no balls "
+                  "left is out. Last hand standing wins.",
                   info=info, bg=lambda i: BG)
 
 
@@ -326,10 +332,12 @@ def quality_ok(sim):
     ok = length_ok(sim, 18, 38)
     if not ok[0]:
         return ok
-    if sim.finish_t < 18.0:
+    if sim.finish_t < MIN_FINISH:
         return False, "ends too fast"
+    if sim.info["outs"][0]["t"] < FIRST_OUT:
+        return False, "first hand out too early"
     kt = [0.0] + [k["t"] for k in sim.info["kills"]]
-    if max(b - a for a, b in zip(kt, kt[1:])) > 7.0:
+    if max(b - a for a, b in zip(kt, kt[1:])) > 5.0:
         return False, "dull stretch"
     if not sim.info["pickups"]:
         return False, "no item picked up"
