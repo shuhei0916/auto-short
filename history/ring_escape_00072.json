@@ -1,0 +1,75 @@
+{
+  "format": "ring_escape",
+  "seed": 72,
+  "title": "6 rings vs 1 ball - how long does it take? #shorts",
+  "description": "Every bounce plays a note. Every gap it finds destroys a ring.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "CAN IT ESCAPE 6 RINGS?",
+  "duration": 20.75,
+  "finish_t": 18.92,
+  "bounces": 27,
+  "params": {
+    "seed": 72,
+    "attempt": 3,
+    "n_rings": 6,
+    "radii": [
+      120.0,
+      194.0,
+      268.0,
+      342.0,
+      416.0,
+      490.0
+    ],
+    "gaps": [
+      1.006080818298241,
+      0.871057297986158,
+      0.7905817859971914,
+      0.7348173650636814,
+      0.6928819431478938,
+      0.6596725590218153
+    ],
+    "omegas": [
+      1.1368625768221086,
+      -1.244019416594454,
+      1.1531277927407495,
+      -1.3488390780136545,
+      1.3198310058709992,
+      -1.2733567642569483
+    ],
+    "phases": [
+      0.5442037154400652,
+      5.876978277851354,
+      5.440471798738598,
+      2.821273601842864,
+      1.2644960934169083,
+      0.8641432539028748
+    ],
+    "thickness": 9.0,
+    "gravity": 2200.0,
+    "ball_r": 16.0,
+    "v0": [
+      -3.51762356245654,
+      499.9876261713612
+    ],
+    "speedup": 1.012,
+    "vmax": 1500.0,
+    "hue0": 0.6953087847145619,
+    "hue_span": 0.4,
+    "fmt": "ring_escape",
+    "growth": 0.0
+  },
+  "uploaded": {
+    "id": "EuCexMphOes",
+    "url": "https://youtube.com/shorts/EuCexMphOes",
+    "at": "2026-12-16T08:58:59.757497+00:00",
+    "privacy": "private",
+    "publish_at": "2026-12-17T23:00:00Z"
+  }
+}

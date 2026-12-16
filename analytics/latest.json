@@ -2,7 +2,7 @@
   "generated": "2026-12-16",
   "channel": {
     "subscribers": 159,
-    "views": 197795
+    "views": 199511
   },
   "videos": [
     {
@@ -754,7 +754,7 @@
       "title": "5 rubber bands vs a falling sword #shorts",
       "published": "2026-12-12T15:00:00Z",
       "url": "https://youtube.com/shorts/nGxU3ju0HsU",
-      "views": 26193,
+      "views": 26194,
       "likes": 196,
       "comments": 0,
       "avg_view_pct": 98.9,
@@ -796,7 +796,7 @@
       "title": "The ball grows every bounce - guess the final count #shorts",
       "published": "2026-12-13T23:00:00Z",
       "url": "https://youtube.com/shorts/Sr8o210wEKk",
-      "views": 1088,
+      "views": 1089,
       "likes": 9,
       "comments": 1,
       "avg_view_pct": 80.0,
@@ -810,7 +810,7 @@
       "title": "150 balls, one peg board - which slot wins? #shorts",
       "published": "2026-12-14T15:00:00Z",
       "url": "https://youtube.com/shorts/EdviK72DOV8",
-      "views": 1039,
+      "views": 1040,
       "likes": 11,
       "comments": 0,
       "avg_view_pct": null,
@@ -824,7 +824,7 @@
       "title": "Can one ball break 160 rings? #shorts",
       "published": "2026-12-14T23:00:00Z",
       "url": "https://youtube.com/shorts/a9G-n-QIWk8",
-      "views": 2282,
+      "views": 2328,
       "likes": 22,
       "comments": 0,
       "avg_view_pct": null,
@@ -838,8 +838,8 @@
       "title": "Smaller every bounce... #shorts",
       "published": "2026-12-15T15:00:00Z",
       "url": "https://youtube.com/shorts/87fng1QKS8Y",
-      "views": 1730,
-      "likes": 10,
+      "views": 2403,
+      "likes": 11,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -852,7 +852,7 @@
       "title": "5 rubber bands vs a falling sword #shorts",
       "published": "2026-12-15T23:00:00Z",
       "url": "https://youtube.com/shorts/6lrnlyVfBBs",
-      "views": 975,
+      "views": 1018,
       "likes": 7,
       "comments": 0,
       "avg_view_pct": null,
@@ -900,36 +900,50 @@
       "avg_view_pct": null,
       "avg_view_s": null,
       "subs_gained": null
+    },
+    {
+      "id": "EuCexMphOes",
+      "seed": 72,
+      "format": "ring_escape",
+      "title": "6 rings vs 1 ball - how long does it take? #shorts",
+      "published": "2026-12-17T23:00:00Z",
+      "url": "https://youtube.com/shorts/EuCexMphOes",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null
     }
   ],
   "by_format": {
     "ring_escape": {
-      "videos": 18,
+      "videos": 19,
       "views": 57395,
       "avg_view_pct": 85.5,
       "subs_gained": 70
     },
     "ball_grow": {
       "videos": 18,
-      "views": 65471,
+      "views": 65472,
       "avg_view_pct": 94.0,
       "subs_gained": 74
     },
     "plinko": {
       "videos": 15,
-      "views": 20204,
+      "views": 20205,
       "avg_view_pct": 78.0,
       "subs_gained": 15
     },
     "shrinking_circle": {
       "videos": 3,
-      "views": 4496,
+      "views": 5169,
       "avg_view_pct": 90.9,
       "subs_gained": 1
     },
     "sword": {
       "videos": 4,
-      "views": 48499,
+      "views": 48543,
       "avg_view_pct": 96.5,
       "subs_gained": 53
     },
@@ -941,7 +955,7 @@
     },
     "many_rings": {
       "videos": 2,
-      "views": 3626,
+      "views": 3672,
       "avg_view_pct": 86.4,
       "subs_gained": 3
     },
