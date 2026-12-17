@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "channel": {
-    "subscribers": 160,
+    "subscribers": 161,
     "views": 202224
   },
   "videos": [
@@ -15,7 +15,7 @@
       "views": 1559,
       "likes": 10,
       "comments": 0,
-      "avg_view_pct": 112.9,
+      "avg_view_pct": 112.5,
       "avg_view_s": 29.0,
       "subs_gained": 0
     },
@@ -43,7 +43,7 @@
       "views": 4175,
       "likes": 29,
       "comments": 0,
-      "avg_view_pct": 92.2,
+      "avg_view_pct": 92.0,
       "avg_view_s": 21.0,
       "subs_gained": 6
     },
@@ -57,7 +57,7 @@
       "views": 1803,
       "likes": 16,
       "comments": 0,
-      "avg_view_pct": 120.3,
+      "avg_view_pct": 120.4,
       "avg_view_s": 32.0,
       "subs_gained": 1
     },
@@ -656,7 +656,7 @@
       "title": "Tip first it cuts, hilt first it bounces (5 bands) #shorts",
       "published": "2026-12-08T23:00:00Z",
       "url": "https://youtube.com/shorts/ayufgiH-A5Q",
-      "views": 21337,
+      "views": 21341,
       "likes": 230,
       "comments": 6,
       "avg_view_pct": 93.6,
@@ -701,7 +701,7 @@
       "views": 1275,
       "likes": 18,
       "comments": 0,
-      "avg_view_pct": 115.5,
+      "avg_view_pct": 115.6,
       "avg_view_s": 24.0,
       "subs_gained": 3
     },
@@ -715,7 +715,7 @@
       "views": 1228,
       "likes": 11,
       "comments": 0,
-      "avg_view_pct": 75.6,
+      "avg_view_pct": 75.7,
       "avg_view_s": 15.0,
       "subs_gained": 0
     },
@@ -729,7 +729,7 @@
       "views": 1345,
       "likes": 4,
       "comments": 0,
-      "avg_view_pct": 86.3,
+      "avg_view_pct": 86.4,
       "avg_view_s": 19.0,
       "subs_gained": 3
     },
@@ -754,7 +754,7 @@
       "title": "5 rubber bands vs a falling sword #shorts",
       "published": "2026-12-12T15:00:00Z",
       "url": "https://youtube.com/shorts/nGxU3ju0HsU",
-      "views": 26199,
+      "views": 26202,
       "likes": 196,
       "comments": 0,
       "avg_view_pct": 98.6,
@@ -771,7 +771,7 @@
       "views": 1169,
       "likes": 11,
       "comments": 2,
-      "avg_view_pct": 68.5,
+      "avg_view_pct": 68.7,
       "avg_view_s": 21.0,
       "subs_gained": 1
     },
@@ -782,7 +782,7 @@
       "title": "The last ring is the hardest... (9 rings) #shorts",
       "published": "2026-12-13T15:00:00Z",
       "url": "https://youtube.com/shorts/K6U9LyByGOY",
-      "views": 1046,
+      "views": 1047,
       "likes": 3,
       "comments": 0,
       "avg_view_pct": 74.0,
@@ -824,7 +824,7 @@
       "title": "Can one ball break 160 rings? #shorts",
       "published": "2026-12-14T23:00:00Z",
       "url": "https://youtube.com/shorts/a9G-n-QIWk8",
-      "views": 3217,
+      "views": 3342,
       "likes": 26,
       "comments": 0,
       "avg_view_pct": 83.3,
@@ -838,7 +838,7 @@
       "title": "Smaller every bounce... #shorts",
       "published": "2026-12-15T15:00:00Z",
       "url": "https://youtube.com/shorts/87fng1QKS8Y",
-      "views": 3029,
+      "views": 3127,
       "likes": 16,
       "comments": 0,
       "avg_view_pct": null,
@@ -852,7 +852,7 @@
       "title": "5 rubber bands vs a falling sword #shorts",
       "published": "2026-12-15T23:00:00Z",
       "url": "https://youtube.com/shorts/6lrnlyVfBBs",
-      "views": 1039,
+      "views": 1043,
       "likes": 8,
       "comments": 0,
       "avg_view_pct": null,
@@ -866,8 +866,8 @@
       "title": "Last ball inside wins - pick your colour #shorts",
       "published": "2026-12-16T15:00:00Z",
       "url": "https://youtube.com/shorts/GjORuy4MEKs",
-      "views": 1104,
-      "likes": 10,
+      "views": 1160,
+      "likes": 11,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -880,8 +880,8 @@
       "title": "Ricochet tank battle - comment your colour #shorts",
       "published": "2026-12-16T23:00:00Z",
       "url": "https://youtube.com/shorts/eA6ffvedOfs",
-      "views": 0,
-      "likes": 0,
+      "views": 745,
+      "likes": 3,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -914,12 +914,26 @@
       "avg_view_pct": null,
       "avg_view_s": null,
       "subs_gained": null
+    },
+    {
+      "id": "KzMgt8mRIUE",
+      "seed": 73,
+      "format": "sword",
+      "title": "Boing or snap? A sword falls through 5 rubber bands #shorts",
+      "published": "2026-12-18T15:00:00Z",
+      "url": "https://youtube.com/shorts/KzMgt8mRIUE",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null
     }
   ],
   "by_format": {
     "ring_escape": {
       "videos": 19,
-      "views": 57401,
+      "views": 57402,
       "avg_view_pct": 85.5,
       "subs_gained": 70
     },
@@ -937,31 +951,31 @@
     },
     "shrinking_circle": {
       "videos": 3,
-      "views": 5796,
+      "views": 5894,
       "avg_view_pct": 91.1,
       "subs_gained": 1
     },
     "sword": {
-      "videos": 4,
-      "views": 48575,
+      "videos": 5,
+      "views": 48586,
       "avg_view_pct": 96.4,
       "subs_gained": 54
     },
     "elimination": {
       "videos": 3,
-      "views": 3451,
-      "avg_view_pct": 76.9,
+      "views": 3507,
+      "avg_view_pct": 77.0,
       "subs_gained": 1
     },
     "many_rings": {
       "videos": 2,
-      "views": 4562,
+      "views": 4687,
       "avg_view_pct": 84.2,
       "subs_gained": 6
     },
     "tank_battle": {
       "videos": 1,
-      "views": 0,
+      "views": 745,
       "avg_view_pct": null,
       "subs_gained": 0
     }
