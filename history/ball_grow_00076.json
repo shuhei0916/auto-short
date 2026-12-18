@@ -1,0 +1,55 @@
+{
+  "format": "ball_grow",
+  "seed": 76,
+  "title": "How many bounces until it fills the circle? #shorts",
+  "description": "Every bounce plays a note and makes the ball bigger. It ends when there is no room left.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "GUESS THE FINAL COUNT",
+  "duration": 29.82,
+  "finish_t": 27.99,
+  "bounces": 68,
+  "params": {
+    "seed": 76,
+    "attempt": 0,
+    "n_rings": 1,
+    "radii": [
+      440.0
+    ],
+    "gaps": [
+      0.0
+    ],
+    "omegas": [
+      0.0
+    ],
+    "phases": [
+      0.0
+    ],
+    "thickness": 10.0,
+    "gravity": 1400.0,
+    "ball_r": 18.0,
+    "v0": [
+      -485.8799487463939,
+      117.98591189714827
+    ],
+    "speedup": 1.01,
+    "vmax": 1500.0,
+    "hue0": 0.08400498618694652,
+    "hue_span": 0.0,
+    "fmt": "ball_grow",
+    "growth": 6.188295082518925
+  },
+  "uploaded": {
+    "id": "Ep2wNj75udc",
+    "url": "https://youtube.com/shorts/Ep2wNj75udc",
+    "at": "2026-12-18T08:18:55.776520+00:00",
+    "privacy": "private",
+    "publish_at": "2026-12-19T23:00:00Z"
+  }
+}
