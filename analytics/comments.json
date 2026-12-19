@@ -1,8 +1,9 @@
 {
-  "generated": "2026-12-18",
-  "total": 39,
-  "from_viewers": 39,
+  "generated": "2026-12-19",
+  "total": 42,
+  "from_viewers": 42,
   "by_format": {
+    "shrinking_circle": 3,
     "sword": 7,
     "ball_grow": 19,
     "elimination": 2,
@@ -10,6 +11,48 @@
     "ring_escape": 6
   },
   "comments": [
+    {
+      "id": "Ugy2mfipLUq_ilY1mzl4AaABAg",
+      "video": "87fng1QKS8Y",
+      "author": "@CarbieWong",
+      "text": "😊😊",
+      "likes": 0,
+      "published": "2026-12-19T05:22:54Z",
+      "reply_to": null,
+      "by_owner": false,
+      "format": "shrinking_circle",
+      "title": "Smaller every bounce... #shorts",
+      "date": null,
+      "url": "https://youtube.com/shorts/87fng1QKS8Y"
+    },
+    {
+      "id": "Ugx2iGHBoVJlSpc2FPx4AaABAg",
+      "video": "87fng1QKS8Y",
+      "author": "@CarbieWong",
+      "text": "😊",
+      "likes": 0,
+      "published": "2026-12-19T05:22:37Z",
+      "reply_to": null,
+      "by_owner": false,
+      "format": "shrinking_circle",
+      "title": "Smaller every bounce... #shorts",
+      "date": null,
+      "url": "https://youtube.com/shorts/87fng1QKS8Y"
+    },
+    {
+      "id": "Ugy5lnReABRG68mPF9F4AaABAg",
+      "video": "MIhQX3r9LW0",
+      "author": "@CarbieWong",
+      "text": "😊",
+      "likes": 1,
+      "published": "2026-12-19T02:05:32Z",
+      "reply_to": null,
+      "by_owner": false,
+      "format": "shrinking_circle",
+      "title": "How many bounces until there is no room? #shorts",
+      "date": null,
+      "url": "https://youtube.com/shorts/MIhQX3r9LW0"
+    },
     {
       "id": "UgyYP-F3yt-rBMYzULR4AaABAg",
       "video": "8A6NHTPfp_w",
