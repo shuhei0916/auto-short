@@ -1,8 +1,8 @@
 {
   "generated": "2026-12-19",
   "channel": {
-    "subscribers": 14,
-    "views": 13102
+    "subscribers": 15,
+    "views": 13532
   },
   "videos": [
     {
@@ -156,7 +156,7 @@
       "title": "【12星座占い】12月11日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-10T22:00:00Z",
       "url": "https://youtube.com/shorts/3DbdW5YKg-s",
-      "views": 1147,
+      "views": 1149,
       "likes": 5,
       "comments": 0,
       "avg_view_pct": 70.6,
@@ -172,7 +172,7 @@
       "title": "【12星座占い】12月12日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-11T22:00:00Z",
       "url": "https://youtube.com/shorts/oqdb9kyla48",
-      "views": 1355,
+      "views": 1356,
       "likes": 5,
       "comments": 0,
       "avg_view_pct": 72.4,
@@ -252,7 +252,7 @@
       "title": "【12星座占い】12月17日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-16T22:00:00Z",
       "url": "https://youtube.com/shorts/pBk6V17YzL0",
-      "views": 1023,
+      "views": 1025,
       "likes": 3,
       "comments": 0,
       "avg_view_pct": 61.9,
@@ -268,7 +268,7 @@
       "title": "【12星座占い】12月18日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-17T22:00:00Z",
       "url": "https://youtube.com/shorts/JUdygm-Xl38",
-      "views": 1336,
+      "views": 1346,
       "likes": 10,
       "comments": 0,
       "avg_view_pct": null,
@@ -284,7 +284,7 @@
       "title": "【12星座占い】12月19日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-18T22:00:00Z",
       "url": "https://youtube.com/shorts/8SnjvqnjHmQ",
-      "views": 389,
+      "views": 456,
       "likes": 2,
       "comments": 0,
       "avg_view_pct": null,
@@ -308,12 +308,28 @@
       "subs_gained": null,
       "date": "2026-12-20",
       "first": "ふたご座"
+    },
+    {
+      "id": "r3unWOpnN8U",
+      "seed": 20261221,
+      "format": "fortune_war",
+      "title": "【12星座占い】12月21日の運勢ランキング 1位は…？ #shorts",
+      "published": "2026-12-20T22:00:00Z",
+      "url": "https://youtube.com/shorts/r3unWOpnN8U",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null,
+      "date": "2026-12-21",
+      "first": "おうし座"
     }
   ],
   "by_format": {
     "fortune_war": {
-      "videos": 19,
-      "views": 13527,
+      "videos": 20,
+      "views": 13609,
       "avg_view_pct": 67.1,
       "subs_gained": 8
     }
