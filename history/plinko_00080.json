@@ -1,0 +1,35 @@
+{
+  "format": "plinko",
+  "seed": 80,
+  "title": "90 balls, one peg board - which slot wins? #shorts",
+  "description": "Balls fall through a field of pegs and pile up. Which slot wins? It always ends as a bell curve.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "GUESS THE SHAPE",
+  "duration": 20.95,
+  "finish_t": 17.95,
+  "bounces": 13351,
+  "params": {
+    "seed": 80,
+    "attempt": 0,
+    "rows": 8,
+    "n_balls": 90,
+    "hue0": 0.5666771245622868,
+    "hue_span": 0.3,
+    "bounce_jitter": 0.04819226674747469,
+    "fmt": "plinko"
+  },
+  "uploaded": {
+    "id": "fUnnwb-FuXw",
+    "url": "https://youtube.com/shorts/fUnnwb-FuXw",
+    "at": "2026-12-20T08:13:01.945591+00:00",
+    "privacy": "private",
+    "publish_at": "2026-12-21T23:00:00Z"
+  }
+}

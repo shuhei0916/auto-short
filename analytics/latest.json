@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "channel": {
     "subscribers": 162,
-    "views": 212540
+    "views": 213775
   },
   "videos": [
     {
@@ -754,7 +754,7 @@
       "title": "5 rubber bands vs a falling sword #shorts",
       "published": "2026-12-12T15:00:00Z",
       "url": "https://youtube.com/shorts/nGxU3ju0HsU",
-      "views": 26408,
+      "views": 26407,
       "likes": 195,
       "comments": 0,
       "avg_view_pct": 98.4,
@@ -768,7 +768,7 @@
       "title": "8 balls, 1 gap - who survives? #shorts",
       "published": "2026-12-12T23:00:00Z",
       "url": "https://youtube.com/shorts/9fkItIQetRc",
-      "views": 1173,
+      "views": 1174,
       "likes": 11,
       "comments": 2,
       "avg_view_pct": 68.6,
@@ -824,7 +824,7 @@
       "title": "Can one ball break 160 rings? #shorts",
       "published": "2026-12-14T23:00:00Z",
       "url": "https://youtube.com/shorts/a9G-n-QIWk8",
-      "views": 3780,
+      "views": 3776,
       "likes": 28,
       "comments": 0,
       "avg_view_pct": 89.8,
@@ -838,7 +838,7 @@
       "title": "Smaller every bounce... #shorts",
       "published": "2026-12-15T15:00:00Z",
       "url": "https://youtube.com/shorts/87fng1QKS8Y",
-      "views": 3202,
+      "views": 3208,
       "likes": 18,
       "comments": 2,
       "avg_view_pct": 114.0,
@@ -852,7 +852,7 @@
       "title": "5 rubber bands vs a falling sword #shorts",
       "published": "2026-12-15T23:00:00Z",
       "url": "https://youtube.com/shorts/6lrnlyVfBBs",
-      "views": 1069,
+      "views": 1070,
       "likes": 9,
       "comments": 0,
       "avg_view_pct": 84.2,
@@ -866,7 +866,7 @@
       "title": "Last ball inside wins - pick your colour #shorts",
       "published": "2026-12-16T15:00:00Z",
       "url": "https://youtube.com/shorts/GjORuy4MEKs",
-      "views": 1295,
+      "views": 1300,
       "likes": 10,
       "comments": 0,
       "avg_view_pct": 71.6,
@@ -880,7 +880,7 @@
       "title": "Ricochet tank battle - comment your colour #shorts",
       "published": "2026-12-16T23:00:00Z",
       "url": "https://youtube.com/shorts/eA6ffvedOfs",
-      "views": 1048,
+      "views": 1050,
       "likes": 4,
       "comments": 0,
       "avg_view_pct": 81.3,
@@ -894,7 +894,7 @@
       "title": "Tip first it cuts, hilt first it bounces (5 bands) #shorts",
       "published": "2026-12-17T15:00:00Z",
       "url": "https://youtube.com/shorts/8A6NHTPfp_w",
-      "views": 1208,
+      "views": 1216,
       "likes": 17,
       "comments": 1,
       "avg_view_pct": 80.5,
@@ -908,7 +908,7 @@
       "title": "6 rings vs 1 ball - how long does it take? #shorts",
       "published": "2026-12-17T23:00:00Z",
       "url": "https://youtube.com/shorts/EuCexMphOes",
-      "views": 2331,
+      "views": 2343,
       "likes": 17,
       "comments": 0,
       "avg_view_pct": 82.0,
@@ -922,7 +922,7 @@
       "title": "Boing or snap? A sword falls through 5 rubber bands #shorts",
       "published": "2026-12-18T15:00:00Z",
       "url": "https://youtube.com/shorts/KzMgt8mRIUE",
-      "views": 1232,
+      "views": 1253,
       "likes": 12,
       "comments": 0,
       "avg_view_pct": null,
@@ -936,7 +936,7 @@
       "title": "When it flows, the song comes through #shorts",
       "published": "2026-12-18T23:00:00Z",
       "url": "https://youtube.com/shorts/A313FFyeH9w",
-      "views": 1052,
+      "views": 1056,
       "likes": 5,
       "comments": 0,
       "avg_view_pct": null,
@@ -950,8 +950,8 @@
       "title": "6 rubber bands vs a falling sword #shorts",
       "published": "2026-12-19T15:00:00Z",
       "url": "https://youtube.com/shorts/LoqWt_CdEww",
-      "views": 914,
-      "likes": 9,
+      "views": 1132,
+      "likes": 7,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -964,8 +964,8 @@
       "title": "How many bounces until it fills the circle? #shorts",
       "published": "2026-12-19T23:00:00Z",
       "url": "https://youtube.com/shorts/Ep2wNj75udc",
-      "views": 0,
-      "likes": 0,
+      "views": 860,
+      "likes": 4,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -998,60 +998,88 @@
       "avg_view_pct": null,
       "avg_view_s": null,
       "subs_gained": null
+    },
+    {
+      "id": "m5tCNP7QSQ8",
+      "seed": 79,
+      "format": "sword",
+      "title": "6 rubber bands vs a falling sword #shorts",
+      "published": "2026-12-21T15:00:00Z",
+      "url": "https://youtube.com/shorts/m5tCNP7QSQ8",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null
+    },
+    {
+      "id": "fUnnwb-FuXw",
+      "seed": 80,
+      "format": "plinko",
+      "title": "90 balls, one peg board - which slot wins? #shorts",
+      "published": "2026-12-21T23:00:00Z",
+      "url": "https://youtube.com/shorts/fUnnwb-FuXw",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null
     }
   ],
   "by_format": {
     "ring_escape": {
       "videos": 19,
-      "views": 59757,
+      "views": 59769,
       "avg_view_pct": 85.3,
       "subs_gained": 71
     },
     "ball_grow": {
       "videos": 19,
-      "views": 65502,
+      "views": 66362,
       "avg_view_pct": 94.0,
       "subs_gained": 75
     },
     "plinko": {
-      "videos": 15,
+      "videos": 16,
       "views": 20227,
       "avg_view_pct": 77.3,
       "subs_gained": 16
     },
     "shrinking_circle": {
       "videos": 3,
-      "views": 5980,
+      "views": 5986,
       "avg_view_pct": 103.4,
       "subs_gained": 3
     },
     "sword": {
-      "videos": 7,
-      "views": 52177,
+      "videos": 8,
+      "views": 52424,
       "avg_view_pct": 95.6,
       "subs_gained": 56
     },
     "elimination": {
       "videos": 3,
-      "views": 3649,
+      "views": 3655,
       "avg_view_pct": 75.0,
       "subs_gained": 1
     },
     "many_rings": {
       "videos": 2,
-      "views": 5128,
+      "views": 5124,
       "avg_view_pct": 88.9,
       "subs_gained": 10
     },
     "tank_battle": {
       "videos": 1,
-      "views": 1048,
+      "views": 1050,
       "avg_view_pct": 81.3,
       "subs_gained": 0
     },
     "ring_drop": {
       "videos": 1,
-      "views": 1052,
+      "views": 1056,
       "avg_view_pct": null,
       "subs_gained": 0
     },
