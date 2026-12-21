@@ -45,16 +45,34 @@ def test_rotation_picks_the_adopted_lab_formats():
 
 
 def test_sword_posts_every_other_seed_from_70():
-    """sword was the hit (2026-12-14): one of the two daily slots is sword."""
-    n = len(cli.OTHERS_FROM_70)
-    seeds = range(cli.SWORD_EVERY_OTHER_FROM, cli.SWORD_EVERY_OTHER_FROM + 4 * n)
+    """sword was the hit (2026-12-14): one of the two daily slots is sword (seeds 70-82)."""
+    seeds = range(cli.SWORD_EVERY_OTHER_FROM, cli.SWORD_EVERY_THIRD_FROM)
     fmts = [cli.format_for(s) for s in seeds]
-    assert fmts[1::2] == ["sword"] * (2 * n)
+    assert fmts[1::2] == ["sword"] * len(fmts[1::2])
     others = fmts[0::2]
     assert "sword" not in others
-    # the other slot still cycles evenly through every other daily format
-    assert sorted(others) == sorted(list(cli.OTHERS_FROM_70) * 2)
+    assert others == list(cli.OTHERS_FROM_70[: len(others)])
+    # the seeds already posted keep their format
+    assert [cli.format_for(s) for s in range(76, 83)] == [
+        "ball_grow", "sword", "jelly_blocks", "sword", "plinko", "sword", "many_rings"]
+
+
+def test_sword_posts_every_third_seed_from_83():
+    """2026-12-21: sword views fell to the others' level; owner asked for 1 in 3 again."""
+    assert cli.SWORD_EVERY_THIRD_FROM == 83
+    n = len(cli.OTHERS_FROM_70)
+    seeds = range(cli.SWORD_EVERY_THIRD_FROM, cli.SWORD_EVERY_THIRD_FROM + 6 * n)
+    fmts = [cli.format_for(s) for s in seeds]
+    assert fmts[2::3] == ["sword"] * (2 * n)
+    others = [f for i, f in enumerate(fmts) if i % 3 != 2]
+    assert "sword" not in others
+    # the other slots cycle evenly, carrying on from seed 82 (many_rings)
+    assert sorted(others) == sorted(list(cli.OTHERS_FROM_70) * 4)
     assert all(a != b for a, b in zip(others, others[1:]))
+    assert fmts[:4] == ["shrinking_circle", "elimination", "sword", "tank_battle"]
+    # no two swords back to back across the switch
+    allf = [cli.format_for(s) for s in range(70, 100)]
+    assert all(not (a == b == "sword") for a, b in zip(allf, allf[1:]))
 
 
 def test_the_three_new_formats_join_the_other_slot_from_70():

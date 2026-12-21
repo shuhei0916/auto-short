@@ -78,19 +78,29 @@ OTHERS_FROM_70 = (
     "tank_battle", "ring_escape", "ring_drop", "ball_grow", "jelly_blocks",
     "plinko", "many_rings", "shrinking_circle", "elimination",
 )
+# 2026-12-21: sword's daily posts fell to the level of the other formats, so the owner
+# asked to go back to one sword in three posts. Seeds before this keep their format.
+SWORD_EVERY_THIRD_FROM = 83
 
 
 def format_for(seed: int) -> str:
     """Formats alternate by seed so each gets equal exposure for comparison.
 
     From seed 70 every odd seed is sword (one of the two daily slots) and the even
-    seeds cycle through the remaining formats.
+    seeds cycle through the remaining formats. From seed 83 every third seed is sword
+    and the others continue the same cycle where seed 82 left it.
     """
     if seed < SWORD_EVERY_OTHER_FROM:
         return FORMATS[seed % len(FORMATS)]
-    if seed % 2:
+    if seed < SWORD_EVERY_THIRD_FROM:
+        if seed % 2:
+            return "sword"
+        return OTHERS_FROM_70[(seed - SWORD_EVERY_OTHER_FROM) // 2 % len(OTHERS_FROM_70)]
+    k = seed - SWORD_EVERY_THIRD_FROM
+    if k % 3 == 2:
         return "sword"
-    return OTHERS_FROM_70[(seed - SWORD_EVERY_OTHER_FROM) // 2 % len(OTHERS_FROM_70)]
+    start = (SWORD_EVERY_THIRD_FROM - SWORD_EVERY_OTHER_FROM + 1) // 2  # others used before 83
+    return OTHERS_FROM_70[(start + k - k // 3) % len(OTHERS_FROM_70)]
 
 
 def make(seed: int, out_dir: Path, fmt: str | None = None, history: Path = HISTORY_DIR) -> Path:
