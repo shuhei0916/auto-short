@@ -1,8 +1,8 @@
 {
   "generated": "2026-12-22",
   "channel": {
-    "subscribers": 169,
-    "views": 227095
+    "subscribers": 170,
+    "views": 236522
   },
   "videos": [
     {
@@ -838,7 +838,7 @@
       "title": "Smaller every bounce... #shorts",
       "published": "2026-12-15T15:00:00Z",
       "url": "https://youtube.com/shorts/87fng1QKS8Y",
-      "views": 3246,
+      "views": 3247,
       "likes": 18,
       "comments": 2,
       "avg_view_pct": 113.8,
@@ -866,7 +866,7 @@
       "title": "Last ball inside wins - pick your colour #shorts",
       "published": "2026-12-16T15:00:00Z",
       "url": "https://youtube.com/shorts/GjORuy4MEKs",
-      "views": 1351,
+      "views": 1353,
       "likes": 10,
       "comments": 0,
       "avg_view_pct": 71.1,
@@ -880,7 +880,7 @@
       "title": "Ricochet tank battle - comment your colour #shorts",
       "published": "2026-12-16T23:00:00Z",
       "url": "https://youtube.com/shorts/eA6ffvedOfs",
-      "views": 1088,
+      "views": 1093,
       "likes": 4,
       "comments": 0,
       "avg_view_pct": 81.6,
@@ -894,7 +894,7 @@
       "title": "Tip first it cuts, hilt first it bounces (5 bands) #shorts",
       "published": "2026-12-17T15:00:00Z",
       "url": "https://youtube.com/shorts/8A6NHTPfp_w",
-      "views": 1268,
+      "views": 1269,
       "likes": 17,
       "comments": 1,
       "avg_view_pct": 80.6,
@@ -908,7 +908,7 @@
       "title": "6 rings vs 1 ball - how long does it take? #shorts",
       "published": "2026-12-17T23:00:00Z",
       "url": "https://youtube.com/shorts/EuCexMphOes",
-      "views": 2421,
+      "views": 2422,
       "likes": 20,
       "comments": 0,
       "avg_view_pct": 91.1,
@@ -922,7 +922,7 @@
       "title": "Boing or snap? A sword falls through 5 rubber bands #shorts",
       "published": "2026-12-18T15:00:00Z",
       "url": "https://youtube.com/shorts/KzMgt8mRIUE",
-      "views": 1323,
+      "views": 1328,
       "likes": 13,
       "comments": 0,
       "avg_view_pct": 81.9,
@@ -936,7 +936,7 @@
       "title": "When it flows, the song comes through #shorts",
       "published": "2026-12-18T23:00:00Z",
       "url": "https://youtube.com/shorts/A313FFyeH9w",
-      "views": 1174,
+      "views": 1175,
       "likes": 5,
       "comments": 0,
       "avg_view_pct": 72.0,
@@ -950,7 +950,7 @@
       "title": "6 rubber bands vs a falling sword #shorts",
       "published": "2026-12-19T15:00:00Z",
       "url": "https://youtube.com/shorts/LoqWt_CdEww",
-      "views": 1274,
+      "views": 1278,
       "likes": 10,
       "comments": 0,
       "avg_view_pct": 107.2,
@@ -964,7 +964,7 @@
       "title": "How many bounces until it fills the circle? #shorts",
       "published": "2026-12-19T23:00:00Z",
       "url": "https://youtube.com/shorts/Ep2wNj75udc",
-      "views": 1243,
+      "views": 1249,
       "likes": 4,
       "comments": 0,
       "avg_view_pct": 68.3,
@@ -978,7 +978,7 @@
       "title": "Can the sword cut all 5 rubber bands? #shorts",
       "published": "2026-12-20T15:00:00Z",
       "url": "https://youtube.com/shorts/1CnwHwpV88A",
-      "views": 18555,
+      "views": 18979,
       "likes": 86,
       "comments": 2,
       "avg_view_pct": null,
@@ -992,7 +992,7 @@
       "title": "Soft jelly blocks squish into a perfect fit #shorts",
       "published": "2026-12-20T23:00:00Z",
       "url": "https://youtube.com/shorts/1L9ceUUADSs",
-      "views": 1016,
+      "views": 1023,
       "likes": 1,
       "comments": 0,
       "avg_view_pct": null,
@@ -1006,9 +1006,9 @@
       "title": "6 rubber bands vs a falling sword #shorts",
       "published": "2026-12-21T15:00:00Z",
       "url": "https://youtube.com/shorts/m5tCNP7QSQ8",
-      "views": 1038,
-      "likes": 8,
-      "comments": 0,
+      "views": 1077,
+      "likes": 9,
+      "comments": 1,
       "avg_view_pct": null,
       "avg_view_s": null,
       "subs_gained": null
@@ -1020,8 +1020,8 @@
       "title": "90 balls, one peg board - which slot wins? #shorts",
       "published": "2026-12-21T23:00:00Z",
       "url": "https://youtube.com/shorts/fUnnwb-FuXw",
-      "views": 435,
-      "likes": 5,
+      "views": 813,
+      "likes": 4,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -1068,42 +1068,56 @@
       "avg_view_pct": null,
       "avg_view_s": null,
       "subs_gained": null
+    },
+    {
+      "id": "BnauYc8D-hE",
+      "seed": 84,
+      "format": "elimination",
+      "title": "Last ball inside wins - pick your colour #shorts",
+      "published": "2026-12-23T23:00:00Z",
+      "url": "https://youtube.com/shorts/BnauYc8D-hE",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null
     }
   ],
   "by_format": {
     "ring_escape": {
       "videos": 19,
-      "views": 59877,
+      "views": 59878,
       "avg_view_pct": 85.7,
       "subs_gained": 71
     },
     "ball_grow": {
       "videos": 19,
-      "views": 66775,
+      "views": 66781,
       "avg_view_pct": 93.5,
       "subs_gained": 75
     },
     "plinko": {
       "videos": 16,
-      "views": 20725,
+      "views": 21103,
       "avg_view_pct": 77.3,
       "subs_gained": 16
     },
     "shrinking_circle": {
       "videos": 4,
-      "views": 6047,
+      "views": 6048,
       "avg_view_pct": 103.4,
       "subs_gained": 3
     },
     "sword": {
       "videos": 9,
-      "views": 72389,
+      "views": 72862,
       "avg_view_pct": 95.4,
       "subs_gained": 56
     },
     "elimination": {
-      "videos": 3,
-      "views": 3740,
+      "videos": 4,
+      "views": 3742,
       "avg_view_pct": 74.8,
       "subs_gained": 1
     },
@@ -1115,19 +1129,19 @@
     },
     "tank_battle": {
       "videos": 1,
-      "views": 1088,
+      "views": 1093,
       "avg_view_pct": 81.6,
       "subs_gained": 0
     },
     "ring_drop": {
       "videos": 1,
-      "views": 1174,
+      "views": 1175,
       "avg_view_pct": 72.0,
       "subs_gained": 1
     },
     "jelly_blocks": {
       "videos": 1,
-      "views": 1016,
+      "views": 1023,
       "avg_view_pct": null,
       "subs_gained": 0
     }
