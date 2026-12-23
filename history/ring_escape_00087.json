@@ -1,0 +1,79 @@
+{
+  "format": "ring_escape",
+  "seed": 87,
+  "title": "7 rings vs 1 ball - how long does it take? #shorts",
+  "description": "Every bounce plays a note. Every gap it finds destroys a ring.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "7 RINGS. ONE BALL.",
+  "duration": 25.57,
+  "finish_t": 23.75,
+  "bounces": 39,
+  "params": {
+    "seed": 87,
+    "attempt": 0,
+    "n_rings": 7,
+    "radii": [
+      120.0,
+      181.66666666666666,
+      243.33333333333331,
+      305.0,
+      366.66666666666663,
+      428.3333333333333,
+      490.0
+    ],
+    "gaps": [
+      0.9906192373650518,
+      0.8747391353803713,
+      0.8013101607776651,
+      0.7488092137163112,
+      0.7085650096613191,
+      0.6762800396606345,
+      0.6495346252940138
+    ],
+    "omegas": [
+      1.2043968170737953,
+      -1.2363235808710438,
+      1.3579393707647338,
+      -1.2318415470029647,
+      1.4554034782617025,
+      -1.1117114798464207,
+      1.2528509420530711
+    ],
+    "phases": [
+      3.3505271626545374,
+      3.6415911369018596,
+      5.562989569952741,
+      4.170555258066371,
+      2.1381110606057083,
+      3.6009538814475377,
+      3.615933570552792
+    ],
+    "thickness": 9.0,
+    "gravity": 1800.0,
+    "ball_r": 16.0,
+    "v0": [
+      28.18883142125271,
+      -499.20475737226724
+    ],
+    "speedup": 1.012,
+    "vmax": 1500.0,
+    "hue0": 0.38541810776931185,
+    "hue_span": 0.25,
+    "fmt": "ring_escape",
+    "growth": 0.0
+  },
+  "uploaded": {
+    "id": "EeBoudc5rmk",
+    "url": "https://youtube.com/shorts/EeBoudc5rmk",
+    "at": "2026-12-23T23:47:11.288089+00:00",
+    "privacy": "private",
+    "publish_at": "2026-12-25T15:00:00Z"
+  }
+}
