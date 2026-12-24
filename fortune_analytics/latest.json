@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "channel": {
     "subscribers": 16,
     "views": 15702
@@ -188,7 +188,7 @@
       "title": "【12星座占い】12月13日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-12T22:00:00Z",
       "url": "https://youtube.com/shorts/su5hqGUnDlM",
-      "views": 1577,
+      "views": 1578,
       "likes": 7,
       "comments": 0,
       "avg_view_pct": 70.4,
@@ -255,8 +255,8 @@
       "views": 1044,
       "likes": 3,
       "comments": 0,
-      "avg_view_pct": 61.8,
-      "avg_view_s": 21.0,
+      "avg_view_pct": 61.6,
+      "avg_view_s": 20.0,
       "subs_gained": 1,
       "date": "2026-12-17",
       "first": "ふたご座"
@@ -303,7 +303,7 @@
       "views": 1015,
       "likes": 1,
       "comments": 0,
-      "avg_view_pct": 59.5,
+      "avg_view_pct": 59.4,
       "avg_view_s": 20.0,
       "subs_gained": 0,
       "date": "2026-12-20",
@@ -316,7 +316,7 @@
       "title": "【12星座占い】12月21日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-20T22:00:00Z",
       "url": "https://youtube.com/shorts/r3unWOpnN8U",
-      "views": 448,
+      "views": 449,
       "likes": 0,
       "comments": 0,
       "avg_view_pct": 56.9,
@@ -332,12 +332,12 @@
       "title": "【12星座占い】12月22日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-21T22:00:00Z",
       "url": "https://youtube.com/shorts/Unhb9wZ35SM",
-      "views": 124,
+      "views": 126,
       "likes": 0,
       "comments": 0,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null,
+      "avg_view_pct": 60.6,
+      "avg_view_s": 20.0,
+      "subs_gained": 0,
       "date": "2026-12-22",
       "first": "おひつじ座"
     },
@@ -348,7 +348,7 @@
       "title": "【12星座占い】12月23日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-22T22:00:00Z",
       "url": "https://youtube.com/shorts/YeuMp1rUAY8",
-      "views": 50,
+      "views": 55,
       "likes": 0,
       "comments": 0,
       "avg_view_pct": null,
@@ -364,7 +364,7 @@
       "title": "【12星座占い】12月24日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-23T22:00:00Z",
       "url": "https://youtube.com/shorts/YZx0VrWSH-M",
-      "views": 0,
+      "views": 155,
       "likes": 0,
       "comments": 0,
       "avg_view_pct": null,
@@ -393,8 +393,8 @@
   "by_format": {
     "fortune_war": {
       "videos": 24,
-      "views": 15745,
-      "avg_view_pct": 66.8,
+      "views": 15909,
+      "avg_view_pct": 66.7,
       "subs_gained": 10
     }
   },
@@ -524,6 +524,12 @@
       "views": 647,
       "subscribersGained": 2,
       "subscribersLost": 1
+    },
+    {
+      "day": "2026-12-21",
+      "views": 113,
+      "subscribersGained": 0,
+      "subscribersLost": 0
     }
   ]
 }
