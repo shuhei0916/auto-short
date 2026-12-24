@@ -1,0 +1,34 @@
+{
+  "format": "ring_drop",
+  "seed": 89,
+  "title": "3,000 rings, one ball... wait for the flow #shorts",
+  "description": "Stuck inside, the music is muffled. When it flows, the song comes through.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "SOUND ON. WAIT FOR THE FLOW.",
+  "duration": 21.9,
+  "finish_t": 19.3,
+  "bounces": 366,
+  "params": {
+    "attempt": 20,
+    "n": 3000,
+    "song": true,
+    "bpm": 126.0,
+    "t_drop": 6.364583333333132,
+    "big_streak": 1670,
+    "open_from": 19.295833333335207
+  },
+  "uploaded": {
+    "id": "j9nrkcouO5s",
+    "url": "https://youtube.com/shorts/j9nrkcouO5s",
+    "at": "2026-12-24T23:33:26.733581+00:00",
+    "privacy": "private",
+    "publish_at": "2026-12-26T15:00:00Z"
+  }
+}
