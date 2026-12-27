@@ -1,0 +1,35 @@
+{
+  "format": "plinko",
+  "seed": 93,
+  "title": "Watch the pile grow into a bell curve #shorts",
+  "description": "Balls fall through a field of pegs and pile up. Which slot wins? It always ends as a bell curve.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "WHICH SLOT WINS?",
+  "duration": 18.45,
+  "finish_t": 15.45,
+  "bounces": 3030,
+  "params": {
+    "seed": 93,
+    "attempt": 0,
+    "rows": 10,
+    "n_balls": 90,
+    "hue0": 0.9402344832396605,
+    "hue_span": 0.3,
+    "bounce_jitter": 0.10856133773300364,
+    "fmt": "plinko"
+  },
+  "uploaded": {
+    "id": "WeSNPKy1S7o",
+    "url": "https://youtube.com/shorts/WeSNPKy1S7o",
+    "at": "2026-12-27T08:51:52.125233+00:00",
+    "privacy": "private",
+    "publish_at": "2026-12-28T15:00:00Z"
+  }
+}
