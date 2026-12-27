@@ -1,8 +1,8 @@
 {
   "generated": "2026-12-27",
   "channel": {
-    "subscribers": 202,
-    "views": 286981
+    "subscribers": 206,
+    "views": 289807
   },
   "videos": [
     {
@@ -824,7 +824,7 @@
       "title": "Can one ball break 160 rings? #shorts",
       "published": "2026-12-14T23:00:00Z",
       "url": "https://youtube.com/shorts/a9G-n-QIWk8",
-      "views": 3823,
+      "views": 3824,
       "likes": 26,
       "comments": 0,
       "avg_view_pct": 89.2,
@@ -1034,7 +1034,7 @@
       "title": "Can the sword cut all 5 rubber bands? #shorts",
       "published": "2026-12-22T15:00:00Z",
       "url": "https://youtube.com/shorts/rgrF_yaTyDM",
-      "views": 1445,
+      "views": 1446,
       "likes": 18,
       "comments": 0,
       "avg_view_pct": 93.0,
@@ -1062,7 +1062,7 @@
       "title": "Smaller every bounce... #shorts",
       "published": "2026-12-23T15:00:00Z",
       "url": "https://youtube.com/shorts/Ax6JreAghOc",
-      "views": 1173,
+      "views": 1176,
       "likes": 2,
       "comments": 1,
       "avg_view_pct": 89.6,
@@ -1076,7 +1076,7 @@
       "title": "Last ball inside wins - pick your colour #shorts",
       "published": "2026-12-23T23:00:00Z",
       "url": "https://youtube.com/shorts/BnauYc8D-hE",
-      "views": 1171,
+      "views": 1173,
       "likes": 9,
       "comments": 0,
       "avg_view_pct": 79.6,
@@ -1090,8 +1090,8 @@
       "title": "Tip first it cuts, hilt first it bounces (5 bands) #shorts",
       "published": "2026-12-24T15:00:00Z",
       "url": "https://youtube.com/shorts/8DZzElENvgg",
-      "views": 39781,
-      "likes": 379,
+      "views": 42519,
+      "likes": 392,
       "comments": 2,
       "avg_view_pct": 92.4,
       "avg_view_s": 27.0,
@@ -1104,7 +1104,7 @@
       "title": "4 tanks, 1 survivor - pick yours #shorts",
       "published": "2026-12-24T23:00:00Z",
       "url": "https://youtube.com/shorts/Ia0OUzEk_UI",
-      "views": 1029,
+      "views": 1037,
       "likes": 7,
       "comments": 0,
       "avg_view_pct": 68.2,
@@ -1118,7 +1118,7 @@
       "title": "7 rings vs 1 ball - how long does it take? #shorts",
       "published": "2026-12-25T15:00:00Z",
       "url": "https://youtube.com/shorts/EeBoudc5rmk",
-      "views": 1050,
+      "views": 1055,
       "likes": 7,
       "comments": 0,
       "avg_view_pct": null,
@@ -1132,7 +1132,7 @@
       "title": "Tip first it cuts, hilt first it bounces (5 bands) #shorts",
       "published": "2026-12-25T23:00:00Z",
       "url": "https://youtube.com/shorts/fazJqXSn1U8",
-      "views": 1329,
+      "views": 1344,
       "likes": 28,
       "comments": 0,
       "avg_view_pct": null,
@@ -1146,8 +1146,8 @@
       "title": "3,000 rings, one ball... wait for the flow #shorts",
       "published": "2026-12-26T15:00:00Z",
       "url": "https://youtube.com/shorts/j9nrkcouO5s",
-      "views": 1039,
-      "likes": 10,
+      "views": 1057,
+      "likes": 11,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -1160,7 +1160,7 @@
       "title": "Bigger every bounce... until there is no room left #shorts",
       "published": "2026-12-26T23:00:00Z",
       "url": "https://youtube.com/shorts/N0lr4nq5jrw",
-      "views": 1028,
+      "views": 1029,
       "likes": 6,
       "comments": 0,
       "avg_view_pct": null,
@@ -1174,8 +1174,8 @@
       "title": "The sword keeps bouncing until it lands tip first #shorts",
       "published": "2026-12-27T15:00:00Z",
       "url": "https://youtube.com/shorts/47eMqSESji8",
-      "views": 0,
-      "likes": 0,
+      "views": 765,
+      "likes": 10,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -1227,13 +1227,13 @@
   "by_format": {
     "ring_escape": {
       "videos": 20,
-      "views": 61034,
+      "views": 61039,
       "avg_view_pct": 85.7,
       "subs_gained": 71
     },
     "ball_grow": {
       "videos": 20,
-      "views": 67952,
+      "views": 67953,
       "avg_view_pct": 93.5,
       "subs_gained": 75
     },
@@ -1245,37 +1245,37 @@
     },
     "shrinking_circle": {
       "videos": 4,
-      "views": 7259,
+      "views": 7262,
       "avg_view_pct": 101.0,
       "subs_gained": 3
     },
     "sword": {
       "videos": 13,
-      "views": 116035,
-      "avg_view_pct": 95.7,
+      "views": 119554,
+      "avg_view_pct": 95.6,
       "subs_gained": 83
     },
     "elimination": {
       "videos": 4,
-      "views": 4952,
+      "views": 4954,
       "avg_view_pct": 76.4,
       "subs_gained": 1
     },
     "many_rings": {
       "videos": 3,
-      "views": 6497,
+      "views": 6498,
       "avg_view_pct": 84.7,
       "subs_gained": 10
     },
     "tank_battle": {
       "videos": 2,
-      "views": 2147,
+      "views": 2155,
       "avg_view_pct": 75.7,
       "subs_gained": 0
     },
     "ring_drop": {
       "videos": 2,
-      "views": 2260,
+      "views": 2278,
       "avg_view_pct": 77.9,
       "subs_gained": 1
     },
