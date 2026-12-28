@@ -316,8 +316,8 @@
       "title": "【12星座占い】12月21日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-20T22:00:00Z",
       "url": "https://youtube.com/shorts/r3unWOpnN8U",
-      "views": 452,
-      "likes": 0,
+      "views": 453,
+      "likes": 1,
       "comments": 0,
       "avg_view_pct": 56.4,
       "avg_view_s": 19.0,
@@ -380,10 +380,10 @@
       "title": "【12星座占い】12月25日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-24T22:00:00Z",
       "url": "https://youtube.com/shorts/6tMdrtYNLSc",
-      "views": 637,
+      "views": 641,
       "likes": 4,
       "comments": 0,
-      "avg_view_pct": 65.6,
+      "avg_view_pct": 65.7,
       "avg_view_s": 22.0,
       "subs_gained": 0,
       "date": "2026-12-25",
@@ -396,10 +396,10 @@
       "title": "【12星座占い】12月26日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-25T22:00:00Z",
       "url": "https://youtube.com/shorts/httegI9-dF8",
-      "views": 1030,
+      "views": 1031,
       "likes": 3,
       "comments": 1,
-      "avg_view_pct": 65.8,
+      "avg_view_pct": 66.0,
       "avg_view_s": 22.0,
       "subs_gained": 2,
       "date": "2026-12-26",
@@ -412,12 +412,12 @@
       "title": "【12星座占い】12月27日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-26T22:00:00Z",
       "url": "https://youtube.com/shorts/0mYROmwYZnY",
-      "views": 164,
+      "views": 170,
       "likes": 3,
       "comments": 0,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null,
+      "avg_view_pct": 65.3,
+      "avg_view_s": 22.0,
+      "subs_gained": 0,
       "date": "2026-12-27",
       "first": "てんびん座"
     },
@@ -428,7 +428,7 @@
       "title": "【12星座占い】12月28日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-27T22:00:00Z",
       "url": "https://youtube.com/shorts/33Jl9THjJ8E",
-      "views": 1131,
+      "views": 1213,
       "likes": 4,
       "comments": 0,
       "avg_view_pct": null,
@@ -444,7 +444,7 @@
       "title": "【12星座占い】12月29日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-28T22:00:00Z",
       "url": "https://youtube.com/shorts/MyKGaWVeMEw",
-      "views": 0,
+      "views": 359,
       "likes": 0,
       "comments": 0,
       "avg_view_pct": null,
@@ -473,7 +473,7 @@
   "by_format": {
     "fortune_war": {
       "videos": 29,
-      "views": 19009,
+      "views": 19462,
       "avg_view_pct": 66.6,
       "subs_gained": 12
     }
@@ -625,7 +625,7 @@
     },
     {
       "day": "2026-12-24",
-      "views": 596,
+      "views": 593,
       "subscribersGained": 1,
       "subscribersLost": 0
     },
@@ -634,6 +634,12 @@
       "views": 1053,
       "subscribersGained": 2,
       "subscribersLost": 0
+    },
+    {
+      "day": "2026-12-26",
+      "views": 232,
+      "subscribersGained": 0,
+      "subscribersLost": 1
     }
   ]
 }
