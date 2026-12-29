@@ -2,7 +2,7 @@
   "generated": "2026-12-29",
   "channel": {
     "subscribers": 19,
-    "views": 19103
+    "views": 20140
   },
   "videos": [
     {
@@ -396,7 +396,7 @@
       "title": "【12星座占い】12月26日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-25T22:00:00Z",
       "url": "https://youtube.com/shorts/httegI9-dF8",
-      "views": 1035,
+      "views": 1036,
       "likes": 3,
       "comments": 1,
       "avg_view_pct": 66.0,
@@ -412,7 +412,7 @@
       "title": "【12星座占い】12月27日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-26T22:00:00Z",
       "url": "https://youtube.com/shorts/0mYROmwYZnY",
-      "views": 177,
+      "views": 175,
       "likes": 3,
       "comments": 0,
       "avg_view_pct": 65.3,
@@ -428,7 +428,7 @@
       "title": "【12星座占い】12月28日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-27T22:00:00Z",
       "url": "https://youtube.com/shorts/33Jl9THjJ8E",
-      "views": 1243,
+      "views": 1259,
       "likes": 4,
       "comments": 0,
       "avg_view_pct": null,
@@ -444,7 +444,7 @@
       "title": "【12星座占い】12月29日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-28T22:00:00Z",
       "url": "https://youtube.com/shorts/MyKGaWVeMEw",
-      "views": 955,
+      "views": 973,
       "likes": 4,
       "comments": 0,
       "avg_view_pct": null,
@@ -468,12 +468,28 @@
       "subs_gained": null,
       "date": "2026-12-30",
       "first": "さそり座"
+    },
+    {
+      "id": "Cg9khv_bn_o",
+      "seed": 20261231,
+      "format": "fortune_war",
+      "title": "【12星座占い】12月31日の運勢ランキング 1位は…？ #shorts",
+      "published": "2026-12-30T22:00:00Z",
+      "url": "https://youtube.com/shorts/Cg9khv_bn_o",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null,
+      "date": "2026-12-31",
+      "first": "かに座"
     }
   ],
   "by_format": {
     "fortune_war": {
-      "videos": 29,
-      "views": 20110,
+      "videos": 30,
+      "views": 20143,
       "avg_view_pct": 66.6,
       "subs_gained": 12
     }
