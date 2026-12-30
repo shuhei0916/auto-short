@@ -1,0 +1,30 @@
+{
+  "format": "tank_battle",
+  "seed": 99,
+  "title": "4 tanks, 1 survivor - pick yours #shorts",
+  "description": "Four neon tanks, ricochet shells, five hits each. Last tank driving wins.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "PICK YOUR TANK",
+  "duration": 22.9,
+  "finish_t": 20.07,
+  "bounces": 57,
+  "params": {
+    "attempt": 0,
+    "n_tanks": 4,
+    "hp": 5
+  },
+  "uploaded": {
+    "id": "jwS5jQUwO2Y",
+    "url": "https://youtube.com/shorts/jwS5jQUwO2Y",
+    "at": "2026-12-30T00:49:03.365698+00:00",
+    "privacy": "private",
+    "publish_at": "2026-12-31T15:00:00Z"
+  }
+}
