@@ -2,7 +2,7 @@
   "generated": "2026-12-31",
   "channel": {
     "subscribers": 21,
-    "views": 21641
+    "views": 21835
   },
   "videos": [
     {
@@ -396,10 +396,10 @@
       "title": "【12星座占い】12月26日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-25T22:00:00Z",
       "url": "https://youtube.com/shorts/httegI9-dF8",
-      "views": 1037,
+      "views": 1038,
       "likes": 3,
       "comments": 1,
-      "avg_view_pct": 65.3,
+      "avg_view_pct": 65.2,
       "avg_view_s": 22.0,
       "subs_gained": 2,
       "date": "2026-12-26",
@@ -428,11 +428,11 @@
       "title": "【12星座占い】12月28日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-27T22:00:00Z",
       "url": "https://youtube.com/shorts/33Jl9THjJ8E",
-      "views": 1438,
+      "views": 1440,
       "likes": 4,
       "comments": 0,
-      "avg_view_pct": 77.0,
-      "avg_view_s": 26.0,
+      "avg_view_pct": 76.3,
+      "avg_view_s": 25.0,
       "subs_gained": 3,
       "date": "2026-12-28",
       "first": "さそり座"
@@ -444,11 +444,11 @@
       "title": "【12星座占い】12月29日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-28T22:00:00Z",
       "url": "https://youtube.com/shorts/MyKGaWVeMEw",
-      "views": 1122,
+      "views": 1132,
       "likes": 5,
       "comments": 0,
-      "avg_view_pct": 75.8,
-      "avg_view_s": 25.0,
+      "avg_view_pct": 73.1,
+      "avg_view_s": 24.0,
       "subs_gained": 0,
       "date": "2026-12-29",
       "first": "いて座"
@@ -460,12 +460,12 @@
       "title": "【12星座占い】12月30日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-29T22:00:00Z",
       "url": "https://youtube.com/shorts/ttk_ja8f6c0",
-      "views": 1211,
+      "views": 1220,
       "likes": 6,
       "comments": 0,
-      "avg_view_pct": null,
-      "avg_view_s": null,
-      "subs_gained": null,
+      "avg_view_pct": 64.3,
+      "avg_view_s": 21.0,
+      "subs_gained": 0,
       "date": "2026-12-30",
       "first": "さそり座"
     },
@@ -476,7 +476,7 @@
       "title": "【12星座占い】12月31日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-30T22:00:00Z",
       "url": "https://youtube.com/shorts/Cg9khv_bn_o",
-      "views": 140,
+      "views": 144,
       "likes": 1,
       "comments": 0,
       "avg_view_pct": null,
@@ -500,13 +500,29 @@
       "subs_gained": null,
       "date": "2027-01-01",
       "first": "やぎ座"
+    },
+    {
+      "id": "47646Ht3G3I",
+      "seed": 20270102,
+      "format": "fortune_war",
+      "title": "【12星座占い】1月2日の運勢ランキング 1位は…？ #shorts",
+      "published": "2027-01-01T22:00:00Z",
+      "url": "https://youtube.com/shorts/47646Ht3G3I",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null,
+      "date": "2027-01-02",
+      "first": "てんびん座"
     }
   ],
   "by_format": {
     "fortune_war": {
-      "videos": 31,
-      "views": 21839,
-      "avg_view_pct": 67.8,
+      "videos": 32,
+      "views": 21865,
+      "avg_view_pct": 67.4,
       "subs_gained": 15
     }
   },
@@ -675,13 +691,19 @@
     },
     {
       "day": "2026-12-27",
-      "views": 1070,
+      "views": 1066,
       "subscribersGained": 3,
       "subscribersLost": 2
     },
     {
       "day": "2026-12-28",
       "views": 1278,
+      "subscribersGained": 0,
+      "subscribersLost": 0
+    },
+    {
+      "day": "2026-12-29",
+      "views": 1199,
       "subscribersGained": 0,
       "subscribersLost": 0
     }
