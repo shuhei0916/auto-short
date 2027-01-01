@@ -2,7 +2,7 @@
   "generated": "2027-01-01",
   "channel": {
     "subscribers": 21,
-    "views": 21835
+    "views": 21883
   },
   "videos": [
     {
@@ -188,7 +188,7 @@
       "title": "【12星座占い】12月13日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-12T22:00:00Z",
       "url": "https://youtube.com/shorts/su5hqGUnDlM",
-      "views": 1583,
+      "views": 1584,
       "likes": 7,
       "comments": 0,
       "avg_view_pct": 70.4,
@@ -364,7 +364,7 @@
       "title": "【12星座占い】12月24日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-23T22:00:00Z",
       "url": "https://youtube.com/shorts/YZx0VrWSH-M",
-      "views": 241,
+      "views": 242,
       "likes": 1,
       "comments": 0,
       "avg_view_pct": 61.2,
@@ -444,7 +444,7 @@
       "title": "【12星座占い】12月29日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-28T22:00:00Z",
       "url": "https://youtube.com/shorts/MyKGaWVeMEw",
-      "views": 1151,
+      "views": 1160,
       "likes": 5,
       "comments": 0,
       "avg_view_pct": 73.1,
@@ -460,7 +460,7 @@
       "title": "【12星座占い】12月30日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-29T22:00:00Z",
       "url": "https://youtube.com/shorts/ttk_ja8f6c0",
-      "views": 1230,
+      "views": 1235,
       "likes": 6,
       "comments": 0,
       "avg_view_pct": 64.3,
@@ -492,8 +492,8 @@
       "title": "【12星座占い】1月1日の運勢ランキング 1位は…？ #shorts",
       "published": "2026-12-31T22:00:00Z",
       "url": "https://youtube.com/shorts/4LdSWIWveDg",
-      "views": 496,
-      "likes": 0,
+      "views": 514,
+      "likes": 1,
       "comments": 0,
       "avg_view_pct": null,
       "avg_view_s": null,
@@ -516,12 +516,28 @@
       "subs_gained": null,
       "date": "2027-01-02",
       "first": "てんびん座"
+    },
+    {
+      "id": "o3a-8MhsF9A",
+      "seed": 20270103,
+      "format": "fortune_war",
+      "title": "【12星座占い】1月3日の運勢ランキング 1位は…？ #shorts",
+      "published": "2027-01-02T22:00:00Z",
+      "url": "https://youtube.com/shorts/o3a-8MhsF9A",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_pct": null,
+      "avg_view_s": null,
+      "subs_gained": null,
+      "date": "2027-01-03",
+      "first": "しし座"
     }
   ],
   "by_format": {
     "fortune_war": {
-      "videos": 32,
-      "views": 22394,
+      "videos": 33,
+      "views": 22428,
       "avg_view_pct": 67.4,
       "subs_gained": 15
     }
