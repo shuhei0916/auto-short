@@ -1,0 +1,55 @@
+{
+  "format": "ball_grow",
+  "seed": 104,
+  "title": "The ball grows every bounce - guess the final count #shorts",
+  "description": "Every bounce plays a note and makes the ball bigger. It ends when there is no room left.\nA new simulation every day.\n\n#shorts #satisfying #simulation #bouncingball #physics",
+  "tags": [
+    "satisfying",
+    "simulation",
+    "bouncing ball",
+    "physics",
+    "asmr",
+    "shorts"
+  ],
+  "hook": "IT GROWS EVERY BOUNCE",
+  "duration": 31.75,
+  "finish_t": 29.92,
+  "bounces": 75,
+  "params": {
+    "seed": 104,
+    "attempt": 0,
+    "n_rings": 1,
+    "radii": [
+      440.0
+    ],
+    "gaps": [
+      0.0
+    ],
+    "omegas": [
+      0.0
+    ],
+    "phases": [
+      0.0
+    ],
+    "thickness": 10.0,
+    "gravity": 1800.0,
+    "ball_r": 18.0,
+    "v0": [
+      -396.06188136097876,
+      -305.18025187223697
+    ],
+    "speedup": 1.01,
+    "vmax": 1500.0,
+    "hue0": 0.993081199556512,
+    "hue_span": 0.0,
+    "fmt": "ball_grow",
+    "growth": 5.550195864075644
+  },
+  "uploaded": {
+    "id": "EQMQBehoKA0",
+    "url": "https://youtube.com/shorts/EQMQBehoKA0",
+    "at": "2027-01-01T09:49:15.484604+00:00",
+    "privacy": "private",
+    "publish_at": "2027-01-02T23:00:00Z"
+  }
+}
